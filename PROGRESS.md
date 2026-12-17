@@ -646,6 +646,15 @@ browser harness cannot show; the user's `npm run tauri dev` is the check. If it 
 solid, the next steps are `hudWindow` (clearer, but always dark-tinted) or no material at
 all, the window fully transparent with only CSS glass.
 
+*Decision, same day.* The user saw no difference in light mode with `underWindowBackground`.
+That fits: every macOS material is a strong milky white in light appearance, as Finder's
+sidebar is; swapping one light material for another barely changes it, and neither Apple
+nor Tauri offers any control over how strong it is. The browser screenshots show the CSS
+itself letting the desktop through, so the remaining whiteness is the material. Offered: no
+material in light themes (clear but unblurred), the dark material everywhere (see-through
+but smoky), or the Mac's own. **The user chose the Mac's own.** So light themes stay as Apple
+draws them; do not try further materials for this without a new reason.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one
