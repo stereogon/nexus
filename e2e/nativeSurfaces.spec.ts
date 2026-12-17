@@ -122,3 +122,14 @@ test("the sidebar's text is the full text colour in Native, the open item's name
 
   await expect(page.locator('.lecture-row[data-open="true"] button.open')).toHaveCSS("color", resolved);
 });
+
+// The canvas lays the pages on the window itself; a solid bed in the middle of the glass
+// read as a slab (the user, 2026-12-17).
+test("the document lies on the window's glass in Native, with no card of its own", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+
+  await expect(page.locator(".viewer")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(page.locator(".viewer-bed")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(page.locator(".viewer")).toHaveCSS("box-shadow", "none");
+});

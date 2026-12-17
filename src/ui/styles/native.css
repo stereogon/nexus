@@ -145,8 +145,12 @@
   box-shadow: var(--panel-shadow);
 }
 
+/* The document is no card: as the canvas draws it, the pages lie on the window itself, the
+   Mac's glass between them, and the header's controls float over them. A solid bed here
+   read as a slab in the middle of the glass (the user, 2026-12-17). */
 :root[data-layout="native"] .viewer {
-  background: var(--viewer-bed);
+  background: transparent;
+  box-shadow: none;
 }
 
 :root[data-layout="native"] .sidebar-foot,
@@ -199,16 +203,18 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--viewer-bed);
+  /* macOS 26's scroll edge: the window's own colour, dense behind the title and fading to
+     nothing, so a page passing under never sits behind the title's text. The theme's
+     chrome, not the old solid bed. */
+  background: var(--chrome);
   opacity: 0.85;
   /* The blur is on this layer, never on the bar: an element with a backdrop-filter becomes
      the containing block of every `position: fixed` thing inside it, and the page tone
      menu, opened from the bar, was then placed against the bar and out of sight. */
   -webkit-backdrop-filter: blur(18px) saturate(170%);
   backdrop-filter: blur(18px) saturate(170%);
-  /* Strong behind the title, fading towards the pages, as macOS's scroll edge does. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 
 :root[data-layout="native"] .viewer-bed {

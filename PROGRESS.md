@@ -655,6 +655,32 @@ material in light themes (clear but unblurred), the dark material everywhere (se
 but smoky), or the Mac's own. **The user chose the Mac's own.** So light themes stay as Apple
 draws them; do not try further materials for this without a new reason.
 
+**2026-12-17 · Native: the document on the glass, as the canvas has it**
+The user: *"i don't like how we are keeping a solid color in the center panel … check the
+design to see what we decided."* The canvas's Native note decided it: "the toolbar has no
+bar; its controls are glass pills and circles over the content", and every Native artboard
+lays the pages on the window itself with no card around the document. The trial had given
+`.viewer` a solid bed and a shadow, so it read as a slab in the middle of the glass. Now
+`.viewer` and the bed are transparent, with no shadow; the pages keep their own shadow, so
+they still stand off the glass.
+
+With nothing under the header, a page scrolled up behind the title made it unreadable (white
+on white in Midnight). The header now has macOS 26's scroll edge: the theme's chrome at
+0.85, solid for the top 72% of the header and fading to nothing, behind the blur. Over
+glass with no page under it, it is a soft wash, not a strip.
+
+Verified: gate green. A Native journey checks the viewer and bed have no fill and the
+viewer no shadow. Screenshots over a stand-in desktop in Paper, Midnight and Sepia, with a
+page scrolled under the header, looked at.
+
+**A slip, owned.** The previous commit (`02ad420`, a PROGRESS-only note) was made on a red
+gate: the commit was chained with `;` rather than `&&`. The red step was Playwright, one
+test, `diagramChart.spec.ts` "Diagram opens a block to paste Mermaid into…", timing out at
+20.8s under the gate's load. It cannot have been caused by a PROGRESS change, and 25 of 25
+reruns of that file passed, so it is a **flaky test, not yet diagnosed**: the Mermaid render
+sometimes misses its wait under full-suite load. Not papered over with a retry or a longer
+timeout (§4); it wants its cause found. Commits since are chained with `&&`.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one
