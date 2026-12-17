@@ -18,6 +18,8 @@
 @import "./layouts.css";
 @import "./typefaces.css";
 @import "./native.css";
+@import "./nativeSurfaces.css";
+@import "./deskDrawing.css";
 @import "./sidebar.css";
 @import "./folders.css";
 @import "./vault.css";

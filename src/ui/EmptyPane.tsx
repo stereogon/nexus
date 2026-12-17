@@ -20,6 +20,7 @@
  */
 import { useState } from "react";
 
+import { DeskDrawing } from "./DeskDrawing";
 import { PixelGhost } from "./PixelGhost";
 
 /**
@@ -69,6 +70,7 @@ export function EmptyPane({
   return (
     <div className="pane-empty">
       <PixelGhost />
+      <DeskDrawing />
 
       <p className="pane-empty-line">{line}</p>
 

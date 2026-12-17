@@ -1,0 +1,151 @@
+/**
+ * The Native empty pane's drawing (`DeskDrawing.tsx`): a page tilted one way, a note
+ * tilted the other, and the accent's dotted thread from a highlight to the note's
+ * citation. Measured from the canvas's NativeEmpty artboard; coloured by the theme.
+ */
+:root[data-layout="native"] .desk-drawing {
+  position: relative;
+  display: block;
+  width: 440px;
+  height: 260px;
+}
+
+.desk-shadow {
+  position: absolute;
+  left: 50px;
+  top: 226px;
+  width: 340px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));
+}
+
+.desk-page,
+.desk-note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  box-shadow: var(--desk-shadow);
+}
+
+/* The page is white in every theme, as the viewer's pages are. */
+.desk-page {
+  left: 30px;
+  top: 20px;
+  width: 250px;
+  height: 176px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  transform: rotate(-5deg);
+}
+
+.desk-note {
+  left: 204px;
+  top: 78px;
+  width: 214px;
+  height: 160px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--desk-shadow), 0 0 0 0.5px var(--border-strong);
+  transform: rotate(3deg);
+}
+
+.desk-line {
+  display: block;
+  width: 86%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-strong);
+}
+
+.desk-page .desk-line {
+  background: #d5d5da;
+}
+
+.desk-page .desk-heading {
+  width: 55%;
+  height: 10px;
+  margin-bottom: 6px;
+  background: #2c2c30;
+}
+
+.desk-short {
+  width: 64%;
+}
+
+.desk-marked {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.desk-page .desk-highlight {
+  width: 70%;
+  height: 10px;
+  background: var(--semantic-key);
+  opacity: 0.75;
+}
+
+.desk-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--semantic-key);
+  color: var(--semantic-key-ink);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.desk-boxes {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.desk-boxes span {
+  width: 46px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 1.5px solid #8a8a90;
+  border-radius: 5px;
+}
+
+.desk-thread {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  stroke: var(--accent);
+  fill: var(--accent);
+}
+
+.desk-thread path {
+  fill: none;
+}
+
+.desk-note-title {
+  margin-bottom: 2px;
+  font-family: var(--font-prose);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.desk-cite {
+  align-self: flex-start;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 22px;
+}

@@ -541,6 +541,35 @@ desktop behind it; the screenshots used a stand-in gradient, and the user's own
 Verified: gate green. The Native journey also checks `body` is transparent and that the
 pages' scroller starts above the header's foot. Sabotage below.
 
+**2026-12-17 · Native, the rest of the window**
+The user: *"light themes are not showing as much transparency … start working on the rest
+of the things and refine the existing styles."*
+
+- **Light themes show more of the material.** The theme's tint over the Mac's material is
+  `--native-tint`: 0.2 in light themes, 0.5 in dark. A light chrome is close to the
+  material's own pale grey, so at half strength it all but hid it.
+- **⌘P, Settings, Details, the library and the empty pane** are drawn from the canvas's
+  Native rows, in `nativeSurfaces.css`: dialogs as near-opaque glass with a soft scrim; ⌘P's
+  chosen row filled with the accent; Settings' sections as grouped cards; Details floating
+  over the right of the window instead of narrowing the document and the notes (it had
+  wrapped the note's title letter by letter); the library on one surface with capsule chips;
+  the empty pane on the window's glass with the canvas's page-and-note drawing
+  (`DeskDrawing.tsx`, `deskDrawing.css`) in place of the ghost, which the other layouts keep.
+
+Tradeoffs, on purpose:
+- Styles only. Where the canvas changed a structure, Details as a centred sheet and Settings
+  as a window with a list of sections, the material is taken and the structure is not: both
+  would change behaviour (focus, dismissal) that Classic and Islands share. Still open if
+  Native is kept.
+- The sheets are 95% opaque, not the canvas's 80%. Playwright's WebKit draws no
+  `backdrop-filter` at all (checked with a bare probe page), so the blur cannot be seen in a
+  screenshot here, and a sheet whose words depended on a blur working would be unreadable
+  wherever it does not. The real app's WKWebView does blur.
+
+Verified: gate green. `nativeSurfaces.spec.ts`: the drawing shows in Native and the ghost in
+Classic; Details leaves the notes' width unchanged and is absolutely placed; ⌘P's chosen row
+is the accent. Screenshots of every surface, light and dark, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

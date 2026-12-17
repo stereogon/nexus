@@ -29,7 +29,10 @@
   --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.12);
   --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
   /* The sidebar, a step lighter than the window's glass around it. */
-  --sidebar-glass: rgba(255, 255, 255, 0.42);
+  --sidebar-glass: rgba(255, 255, 255, 0.16);
+  /* How much of the theme's chrome is laid over the Mac's material. Light themes take
+     less: their chrome is near the material's own pale grey, so at half it hid it. */
+  --native-tint: 0.2;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
 }
 
@@ -40,6 +43,7 @@
   --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.45);
   --panel-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.45);
   --sidebar-glass: rgba(255, 255, 255, 0.05);
+  --native-tint: 0.5;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
 }
 
@@ -50,7 +54,7 @@
   --font-prose: "New York", ui-serif, Georgia, serif;
 }
 
-/* See-through to the Mac's material, tinted by the theme's chrome at half strength so a
+/* See-through to the Mac's material, tinted by the theme's chrome (`--native-tint`) so a
    theme still colours the window. */
 :root[data-layout="native"] body {
   background: transparent;
@@ -68,7 +72,7 @@
   inset: 0;
   z-index: -1;
   background: var(--chrome);
-  opacity: 0.5;
+  opacity: var(--native-tint);
   pointer-events: none;
 }
 
@@ -135,10 +139,6 @@
 
 :root[data-layout="native"] .viewer {
   background: var(--viewer-bed);
-}
-
-:root[data-layout="native"] .side-panel {
-  margin: 0 var(--native-gap) var(--native-gap) 0;
 }
 
 :root[data-layout="native"] .sidebar-foot,
