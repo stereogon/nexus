@@ -14,7 +14,7 @@
  * - controls in the bars, the page controls and search are glass: translucent, blurred,
  *   rounded to a capsule.
  *
- * Two kinds of glass. Behind the window is macOS's own sidebar material: the window is
+ * Two kinds of glass. Behind the window is macOS's own material (`underWindowBackground`, the clearest in light mode, kept when the window is not focused): the window is
  * transparent (`tauri.conf.json`), so wherever this layout leaves the page see-through, the
  * desktop shows, blurred by the Mac, and the theme only tints it. In front of the page is
  * CSS glass (`backdrop-filter`): the toolbar and the page controls blur the pages that
@@ -32,12 +32,12 @@
   --glass-hover: rgba(0, 0, 0, 0.05);
   --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
   /* The sidebar, a step lighter than the window's glass around it. */
-  --sidebar-glass: rgba(255, 255, 255, 0.08);
+  --sidebar-glass: rgba(255, 255, 255, 0.04);
   --sidebar-selection: rgba(0, 0, 0, 0.08);
   /* How much of the theme's chrome is laid over the Mac's material. Light themes take
      less: their chrome is near the material's own pale grey, so at half it hid it, and the
-     user asked for more of the glass again at a fifth (2026-12-17). */
-  --native-tint: 0.1;
+     user asked for more of the glass at a fifth and again at a tenth (2026-12-17). */
+  --native-tint: 0.04;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
 }
 

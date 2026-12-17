@@ -630,6 +630,22 @@ the theme's look instead, through the stepped-up greys.
 Verified: gate green. A Native journey checks the open item's name is the theme's text
 colour. Screenshots of the sidebar over a stand-in desktop in Paper and Sepia, looked at.
 
+**2026-12-17 · Native: a clearer material**
+The user, after the tenth: *"it is still too opaque for me."* The CSS tint was no longer the
+main cause; macOS's `sidebar` material is itself close to opaque in light mode, and with
+`followsWindowActiveState` it turns fully opaque whenever the window is not focused.
+- Material `sidebar` → `underWindowBackground`, the clearer one macOS draws behind window
+  content; state `followsWindowActiveState` → `active`, so the glass stays when another app
+  is in front. That is unlike most Mac apps, on purpose: the user wants to see the glass.
+- Light tint a tenth → 0.04, the sidebar's white wash 0.08 → 0.04.
+
+Both names checked against `tauri-utils` 2.10.2 (`WindowEffect::UnderWindowBackground`,
+`WindowEffectState::Active`, camelCase); the build script parses the config and built
+offline. **Not verified by eye**: the material exists only in the real window, which the
+browser harness cannot show; the user's `npm run tauri dev` is the check. If it is still too
+solid, the next steps are `hudWindow` (clearer, but always dark-tinted) or no material at
+all, the window fully transparent with only CSS glass.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one
