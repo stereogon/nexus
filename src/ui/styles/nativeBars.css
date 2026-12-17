@@ -1,0 +1,186 @@
+/**
+ * The Native layout's bars (2026-12-17), measured from the canvas's Native artboards: the
+ * window's search capsule, the document's and the notes' headers, and the floating page
+ * controls. Each choice is a capsule; the view's own buttons share one glass capsule
+ * (`.bar-cluster`, `display: contents` in the other layouts) with round buttons inside;
+ * Close stands apart as a single glass circle. Nothing in a bar shrinks: the title gives
+ * way, with an ellipsis, before a control is squeezed.
+ */
+.bar-cluster {
+  display: contents;
+}
+
+:root[data-layout="native"] .window-bar button.window-search,
+:root[data-layout="native"] .viewer-bar .segmented,
+:root[data-layout="native"] .bar-cluster,
+:root[data-layout="native"] .viewer-bar > button.chrome-icon,
+:root[data-layout="native"] .notes-bar > button.chrome-icon,
+:root[data-layout="native"] .page-controls {
+  border: 0.5px solid var(--glass-edge);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+:root[data-layout="native"] .window-bar button.window-search {
+  border-radius: 999px;
+}
+
+:root[data-layout="native"] .viewer-bar,
+:root[data-layout="native"] .notes-bar {
+  gap: 10px;
+}
+
+/* Title over its folders, as the canvas sets them. */
+:root[data-layout="native"] .viewer-title {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  font-family: var(--font-ui);
+  line-height: 1.25;
+}
+
+:root[data-layout="native"] .viewer-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+:root[data-layout="native"] .viewer-title .viewer-place {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+:root[data-layout="native"] .viewer-place-slash {
+  display: none;
+}
+
+/* A capsule, 36 high, holding 28-high choices or 36-round buttons. */
+:root[data-layout="native"] .viewer-bar .segmented,
+:root[data-layout="native"] .bar-cluster {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 18px;
+}
+
+:root[data-layout="native"] .notes-bar .bar-cluster {
+  margin-left: auto;
+}
+
+:root[data-layout="native"] .viewer-bar .segmented button {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+:root[data-layout="native"] .viewer-bar .segmented button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-layout="native"] .bar-cluster button.chrome-icon,
+:root[data-layout="native"] .bar-cluster .notes-pages-button {
+  flex: 0 0 auto;
+  height: 32px;
+  margin: 0;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text);
+}
+
+:root[data-layout="native"] .bar-cluster button.chrome-icon {
+  width: 32px;
+}
+
+:root[data-layout="native"] .bar-cluster .notes-pages-button {
+  padding: 0 10px;
+}
+
+:root[data-layout="native"] .viewer-bar > button.chrome-icon,
+:root[data-layout="native"] .notes-bar > button.chrome-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  color: var(--text);
+}
+
+/* Inside glass a hover is a faint wash, and a toggle that is on is the accent's colour,
+   as the canvas's Notes button is; no fill of its own on top of the glass. */
+:root[data-layout="native"] .bar-cluster button.chrome-icon:hover:not(:disabled),
+:root[data-layout="native"] .bar-cluster .notes-pages-button:hover,
+:root[data-layout="native"] .page-controls button.chrome-icon:hover:not(:disabled),
+:root[data-layout="native"] .page-controls button.page-fit:hover {
+  border-color: transparent;
+  background: var(--glass-hover);
+}
+
+:root[data-layout="native"] .bar-cluster button.chrome-icon[aria-pressed="true"],
+:root[data-layout="native"] .bar-cluster .notes-pages-button[aria-expanded="true"] {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* The page controls: one capsule over the page, 30-round buttons, the numbers in the
+   interface's face. */
+:root[data-layout="native"] .page-controls {
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border-radius: 20px;
+}
+
+:root[data-layout="native"] .page-controls button.chrome-icon {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 15px;
+  color: var(--text);
+}
+
+:root[data-layout="native"] .page-controls input {
+  width: 34px;
+  border-color: transparent;
+  background: var(--glass-hover);
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+:root[data-layout="native"] .viewer-total,
+:root[data-layout="native"] .viewer-scale {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+:root[data-layout="native"] .page-controls button.page-fit {
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+:root[data-layout="native"] .page-controls button.page-fit[aria-pressed="true"] {
+  color: var(--accent);
+}

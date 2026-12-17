@@ -104,7 +104,12 @@ describe("where the document is", () => {
   it("says which folders it is in, before its title", () => {
     show();
 
-    expect(screen.getByText("CS454 / Week 3 /")).toBeDefined();
+    // The slash is its own span (the Native layout hides it), so the folders are matched
+    // on their element's whole text, and the title must follow them.
+    const place = screen.getByText((_, element) => element?.className === "viewer-place");
+
+    expect(place.textContent).toBe("CS454 / Week 3 /");
+    expect(place.nextElementSibling?.textContent).toBe("Raft Consensus");
   });
 
   it("says nothing of folders for a document at the top of the vault", () => {

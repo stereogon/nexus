@@ -24,9 +24,12 @@
 :root[data-layout="native"] {
   --native-gap: 8px;
   --native-radius: 16px;
-  --glass: rgba(255, 255, 255, 0.6);
-  --glass-edge: rgba(255, 255, 255, 0.7);
-  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.12);
+  /* The canvas's glass (`.glass` on its Native artboards): a white wash, a bright top edge,
+     a hairline and a soft drop. */
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.1);
+  --glass-hover: rgba(0, 0, 0, 0.05);
   --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
   /* The sidebar, a step lighter than the window's glass around it. */
   --sidebar-glass: rgba(255, 255, 255, 0.16);
@@ -37,10 +40,12 @@
 }
 
 :root[data-layout="native"][data-scheme="dark"] {
-  /* Dark enough over a white page that the controls' light text still reads on it. */
-  --glass: rgba(28, 28, 32, 0.74);
+  /* The canvas's grey, at 0.74 rather than 0.62: over a white page its light text then
+     reads at about 5:1, where 0.62 left it near 3. */
+  --glass: rgba(58, 58, 62, 0.74);
   --glass-edge: rgba(255, 255, 255, 0.14);
-  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.45);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.45);
+  --glass-hover: rgba(255, 255, 255, 0.07);
   --panel-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.45);
   --sidebar-glass: rgba(255, 255, 255, 0.05);
   --native-tint: 0.5;
@@ -83,15 +88,6 @@
   z-index: 2;
   background: transparent;
   border-bottom: none;
-}
-
-:root[data-layout="native"] .window-bar button.window-search {
-  border: 0.5px solid var(--glass-edge);
-  border-radius: 999px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
 }
 
 /* The gap between floating panels is the divider's, so dragging still works in it. */
@@ -196,66 +192,4 @@
   margin-top: -52px;
   padding-top: 76px;
   background: transparent;
-}
-
-:root[data-layout="native"] .viewer-title {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-/* Glass in the bars: a capsule for each choice, circles for the icon buttons. */
-:root[data-layout="native"] .viewer-bar .segmented {
-  padding: 3px;
-  border: 0.5px solid var(--glass-edge);
-  border-radius: 999px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-}
-
-:root[data-layout="native"] .viewer-bar .segmented button {
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12.5px;
-}
-
-:root[data-layout="native"] .viewer-bar .segmented button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: none;
-}
-
-:root[data-layout="native"] .viewer-bar button.chrome-icon,
-:root[data-layout="native"] .notes-bar button.chrome-icon {
-  width: 32px;
-  height: 32px;
-  border: 0.5px solid var(--glass-edge);
-  border-radius: 999px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-}
-
-:root[data-layout="native"] .viewer-bar button.chrome-icon[aria-pressed="true"],
-:root[data-layout="native"] .notes-bar button.chrome-icon[aria-pressed="true"] {
-  color: var(--accent);
-}
-
-/* The page controls, floating over the page, are the clearest glass: the page shows
-   through them, blurred. */
-:root[data-layout="native"] .page-controls {
-  padding: 4px 8px;
-  border: 0.5px solid var(--glass-edge);
-  border-radius: 999px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-}
-
-:root[data-layout="native"] .page-controls button.chrome-icon {
-  border-radius: 999px;
 }

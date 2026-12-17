@@ -56,3 +56,25 @@ test("⌘P's chosen row is filled with the accent in Native", async ({ page }) =
 
   await expect(chosen).toHaveCSS("background-color", accent);
 });
+
+test("in a narrow window the bar's buttons keep their round shape and the title gives way", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+  const bar = page.locator(".viewer-bar");
+
+  // The view's buttons sit together in one capsule, round, and Close stands apart.
+  await expect(bar.locator(".bar-cluster button.chrome-icon")).toHaveCount(3);
+  for (const button of await bar.locator(".bar-cluster button.chrome-icon").all()) {
+    const box = await button.boundingBox();
+
+    expect(box?.width).toBe(32);
+    expect(box?.height).toBe(32);
+  }
+  const close = await bar.getByRole("button", { name: "Close document" }).boundingBox();
+
+  expect(close?.width).toBe(36);
+  expect(close?.height).toBe(36);
+  // The title is cut short rather than the controls.
+  await expect(page.locator(".viewer-name")).toHaveCSS("text-overflow", "ellipsis");
+});

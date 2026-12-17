@@ -570,6 +570,28 @@ Verified: gate green. `nativeSurfaces.spec.ts`: the drawing shows in Native and 
 Classic; Details leaves the notes' width unchanged and is absolutely placed; ⌘P's chosen row
 is the accent. Screenshots of every surface, light and dark, looked at.
 
+**2026-12-17 · Native bars, matched to the canvas**
+The user, with a screenshot of the running app: *"is this how the buttons are supposed to
+look? … match all the elements."* They were not. In a narrow viewer each icon button had
+been its own glass pill, squeezed by flexbox into a tall oval; the canvas puts the view's
+buttons in **one** glass capsule with round buttons inside, and Close apart as a single
+glass circle. Now:
+- `.bar-cluster` groups them in `PdfToolbar` and `NotesHeader`; `display: contents` in
+  Classic and Islands, so those lay out exactly as before.
+- Every bar control is `flex: 0 0 auto`; the title gives way instead, with an ellipsis. It
+  sits over its folders (15px bold, 11px meta), as the canvas sets it, so the title text is
+  in its own span (`.viewer-name`) and the slash after the folders is a span hidden here
+  (`.viewer-place-slash`), leaving the bar's text unchanged for every other layout.
+- Measured from the canvas: capsules 36 high and 18 round, choices 28 high at 13px/500 with
+  the chosen one in the accent, buttons 32 round in the capsule, Close 36, the page controls
+  40 high with 30-round buttons and their numbers in the interface's face, and the glass's
+  bright top edge and hairline (`--glass-shadow`).
+- Bar styles moved out of `native.css` into `nativeBars.css`.
+
+Verified: gate green. A journey at 1000px wide: three buttons in the capsule, each 32×32,
+Close 36×36, the title set to ellipsis. Screenshots of the bars and page controls up close
+in Paper, Midnight and Sepia, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

@@ -52,8 +52,13 @@ export function PdfToolbar({
   return (
     <div className="viewer-bar pane-head" data-tauri-drag-region="">
       <span className="viewer-title" data-tauri-drag-region="">
-        {place !== "" && <span className="viewer-place">{`${place} /`}</span>}
-        {title}
+        {place !== "" && (
+          <span className="viewer-place">
+            {place}
+            <span className="viewer-place-slash"> /</span>
+          </span>
+        )}
+        <span className="viewer-name">{title}</span>
       </span>
 
       <div aria-label="Tool" className="segmented" role="group">
@@ -100,65 +105,69 @@ export function PdfToolbar({
         </button>
       </div>
 
-      <button
-        aria-expanded={tones !== null}
-        aria-haspopup="menu"
-        aria-label="Page tone"
-        aria-pressed={tone !== "printed"}
-        className="chrome-icon"
-        data-opens="page-tone"
-        onClick={(event) => {
-          const control = event.currentTarget;
+      {/* The view's own controls, one glass capsule in the Native layout; `display:
+          contents` elsewhere, so Classic and Islands lay them out as before. */}
+      <div className="bar-cluster">
+        <button
+          aria-expanded={tones !== null}
+          aria-haspopup="menu"
+          aria-label="Page tone"
+          aria-pressed={tone !== "printed"}
+          className="chrome-icon"
+          data-opens="page-tone"
+          onClick={(event) => {
+            const control = event.currentTarget;
 
-          setTones((open) => (open === null ? under(control, "right", 220) : null));
-        }}
-        title="Page tone"
-        type="button"
-      >
-        <MoonIcon />
-      </button>
-      {tones !== null && (
-        <PopMenu
-          at={tones}
-          items={TONES.map(({ name, label }) => ({
-            label,
-            checked: name === tone,
-            icon: (
-              <span aria-hidden="true" className="page-tone-chip" data-tone={name}>
-                A
-              </span>
-            ),
-            onSelect: () => {
-              choosePageTone(name);
-            },
-          }))}
-          label="Page tone"
-          note="Photos and scans change with the page."
-          onDismiss={() => {
-            setTones(null);
+            setTones((open) => (open === null ? under(control, "right", 220) : null));
           }}
-          opener="page-tone"
-        />
-      )}
-      <button aria-label="Find in document" className="chrome-icon" onClick={onFind} title="Find (⌘F)" type="button">
-        <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeWidth="1.4" viewBox="0 0 16 16" width="16">
-          <circle cx="7" cy="7" r="4.5" />
-          <path d="M10.4 10.4l3.2 3.2" />
-        </svg>
-      </button>
-      <button
-        aria-label="Notes"
-        aria-pressed={notesOpen}
-        className="chrome-icon"
-        onClick={onNotes}
-        title={"Show or hide the notes (⌘\\)"}
-        type="button"
-      >
-        <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeWidth="1.4" viewBox="0 0 16 16" width="16">
-          <rect height="10" rx="2" width="12" x="2" y="3" />
-          <path d="M10 3v10" />
-        </svg>
-      </button>
+          title="Page tone"
+          type="button"
+        >
+          <MoonIcon />
+        </button>
+        {tones !== null && (
+          <PopMenu
+            at={tones}
+            items={TONES.map(({ name, label }) => ({
+              label,
+              checked: name === tone,
+              icon: (
+                <span aria-hidden="true" className="page-tone-chip" data-tone={name}>
+                  A
+                </span>
+              ),
+              onSelect: () => {
+                choosePageTone(name);
+              },
+            }))}
+            label="Page tone"
+            note="Photos and scans change with the page."
+            onDismiss={() => {
+              setTones(null);
+            }}
+            opener="page-tone"
+          />
+        )}
+        <button aria-label="Find in document" className="chrome-icon" onClick={onFind} title="Find (⌘F)" type="button">
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeLinecap="round" strokeWidth="1.4" viewBox="0 0 16 16" width="16">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.4 10.4l3.2 3.2" />
+          </svg>
+        </button>
+        <button
+          aria-label="Notes"
+          aria-pressed={notesOpen}
+          className="chrome-icon"
+          onClick={onNotes}
+          title={"Show or hide the notes (⌘\\)"}
+          type="button"
+        >
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" strokeWidth="1.4" viewBox="0 0 16 16" width="16">
+            <rect height="10" rx="2" width="12" x="2" y="3" />
+            <path d="M10 3v10" />
+          </svg>
+        </button>
+      </div>
       <button aria-label="Close document" className="chrome-icon" onClick={onClose} title="Close" type="button">
         <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" viewBox="0 0 14 14" width="14">
           <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
