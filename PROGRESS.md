@@ -592,6 +592,26 @@ Verified: gate green. A journey at 1000px wide: three buttons in the capsule, ea
 Close 36×36, the title set to ellipsis. Screenshots of the bars and page controls up close
 in Paper, Midnight and Sepia, looked at.
 
+**2026-12-17 · Native: the page tone menu and the note's pages opened out of sight**
+The user: *"the document theme button, and the button on the notes section which showed
+all the pages in the note, is not working."* Both open a `position: fixed` panel from inside
+a bar, and in Native both bars' controls had been given `backdrop-filter`. An element with a
+backdrop-filter becomes the **containing block** of its fixed descendants, so each panel was
+placed against its capsule (the page tone menu against the whole header too, since
+`24a9b39`) and clipped out of view. Not caught because the existing journeys for both run in
+Classic, and the Native screenshots never opened them.
+
+Fixed at the cause: the blur is drawn on a pseudo-element behind the capsule
+(`.bar-cluster::before`) and behind the header (`.viewer-bar::before`), so neither container
+carries the filter. The other glass in Native (search, Settings, Details, the library's
+chips, the page controls, the lone buttons) holds nothing fixed; checked by listing every
+fixed-position style and where it renders. Rule for later: **glass on anything that can
+contain a popup goes on a pseudo-element.**
+
+Verified: gate green. A Native journey opens the page tone menu, finds its items in the
+viewport, chooses one, then opens the note's pages and finds the panel wholly in view.
+Sabotage: with the blur back on `.bar-cluster` itself, it fails.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

@@ -78,3 +78,25 @@ test("in a narrow window the bar's buttons keep their round shape and the title 
   // The title is cut short rather than the controls.
   await expect(page.locator(".viewer-name")).toHaveCSS("text-overflow", "ellipsis");
 });
+
+// Anything with a `backdrop-filter` becomes the containing block of its `position: fixed`
+// descendants, so a menu opened from inside a glass capsule was placed against the capsule
+// and clipped out of sight (2026-12-17). The glass is drawn on a pseudo-element instead.
+test("the bars' menus open where they can be used: the page tone menu and the note's pages", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+
+  await page.getByRole("button", { name: "Page tone" }).click();
+  const tones = page.getByRole("menu", { name: "Page tone" });
+
+  await expect(tones).toBeVisible();
+  await expect(tones.getByRole("menuitemradio").first()).toBeInViewport();
+  await tones.getByRole("menuitemradio").nth(1).click();
+  await expect(page.getByRole("button", { name: "Page tone" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: /Pages in this note|^Pages/u }).click();
+  const pages = page.getByRole("dialog", { name: /^Pages in / });
+
+  await expect(pages).toBeVisible();
+  await expect(pages).toBeInViewport({ ratio: 1 });
+});

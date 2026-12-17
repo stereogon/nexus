@@ -19,8 +19,32 @@
   border: 0.5px solid var(--glass-edge);
   background: var(--glass);
   box-shadow: var(--glass-shadow);
+}
+
+/* The blur. On the capsule's own layer, not the capsule, for the cluster: a backdrop-filter
+   makes its element the containing block of every `position: fixed` descendant, and the
+   cluster holds the page tone menu and the note's pages panel, which were then placed
+   against the capsule and clipped out of sight. The rest hold nothing that floats. */
+:root[data-layout="native"] .window-bar button.window-search,
+:root[data-layout="native"] .viewer-bar .segmented,
+:root[data-layout="native"] .bar-cluster::before,
+:root[data-layout="native"] .viewer-bar > button.chrome-icon,
+:root[data-layout="native"] .notes-bar > button.chrome-icon,
+:root[data-layout="native"] .page-controls {
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
+}
+
+:root[data-layout="native"] .bar-cluster {
+  position: relative;
+}
+
+:root[data-layout="native"] .bar-cluster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
 }
 
 :root[data-layout="native"] .window-bar button.window-search {
