@@ -612,6 +612,24 @@ Verified: gate green. A Native journey opens the page tone menu, finds its items
 viewport, chooses one, then opens the note's pages and finds the panel wholly in view.
 Sabotage: with the blur back on `.bar-cluster` itself, it fails.
 
+**2026-12-17 · Native: more glass in light themes, a clearer sidebar**
+The user: *"for light mode, can you increase the transparent effect a little? also can we
+make the fonts in the sidebar a little more visible somehow?"*
+- Light themes' tint over the Mac's material goes from a fifth to a tenth
+  (`--native-tint: 0.1`), and the sidebar's own white wash from 0.16 to 0.08. Dark unchanged.
+- In the Native sidebar each grey steps up one token (faint reads as meta, meta as
+  secondary, a row's name as the full text colour), by redefining the tokens on `.sidebar`
+  so every rule in `sidebar.css` follows without a rule of its own.
+- The open item is marked as the Mac's sidebar marks a selection, a grey fill
+  (`--sidebar-selection`) with its name in the full text colour at 600; the accent stays on
+  its icon. The accent's colour on its pale wash read faintly over glass, worst in Sepia.
+
+Tradeoff: less tint means the theme colours the window less; the sidebar's text carries
+the theme's look instead, through the stepped-up greys.
+
+Verified: gate green. A Native journey checks the open item's name is the theme's text
+colour. Screenshots of the sidebar over a stand-in desktop in Paper and Sepia, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

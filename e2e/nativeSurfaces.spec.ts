@@ -100,3 +100,25 @@ test("the bars' menus open where they can be used: the page tone menu and the no
   await expect(pages).toBeVisible();
   await expect(pages).toBeInViewport({ ratio: 1 });
 });
+
+// On glass the theme's faint greys and the accent-on-wash selection read too faintly, the
+// user found (2026-12-17): in Native the sidebar's text steps up and the open item's name is
+// the full text colour.
+test("the sidebar's text is the full text colour in Native, the open item's name included", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+  const text = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--text").trim());
+  const resolved = await page.evaluate((colour) => {
+    const probe = document.createElement("span");
+
+    probe.style.color = colour;
+    document.body.append(probe);
+    const value = getComputedStyle(probe).color;
+
+    probe.remove();
+
+    return value;
+  }, text);
+
+  await expect(page.locator('.lecture-row[data-open="true"] button.open')).toHaveCSS("color", resolved);
+});

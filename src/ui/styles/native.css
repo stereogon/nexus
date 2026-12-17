@@ -32,10 +32,12 @@
   --glass-hover: rgba(0, 0, 0, 0.05);
   --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
   /* The sidebar, a step lighter than the window's glass around it. */
-  --sidebar-glass: rgba(255, 255, 255, 0.16);
+  --sidebar-glass: rgba(255, 255, 255, 0.08);
+  --sidebar-selection: rgba(0, 0, 0, 0.08);
   /* How much of the theme's chrome is laid over the Mac's material. Light themes take
-     less: their chrome is near the material's own pale grey, so at half it hid it. */
-  --native-tint: 0.2;
+     less: their chrome is near the material's own pale grey, so at half it hid it, and the
+     user asked for more of the glass again at a fifth (2026-12-17). */
+  --native-tint: 0.1;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
 }
 
@@ -48,6 +50,7 @@
   --glass-hover: rgba(255, 255, 255, 0.07);
   --panel-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.45);
   --sidebar-glass: rgba(255, 255, 255, 0.05);
+  --sidebar-selection: rgba(255, 255, 255, 0.1);
   --native-tint: 0.5;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
 }
@@ -108,6 +111,15 @@
   box-shadow: var(--sidebar-edge), var(--panel-shadow);
 }
 
+/* On glass the theme's faintest greys wash out, the user found (2026-12-17). Inside the
+   sidebar each grey steps up one: faint reads as meta, meta as secondary, and a row's
+   name is the full text colour. Tokens, so every rule in sidebar.css follows. */
+:root[data-layout="native"] .sidebar {
+  --text-faint: var(--text-meta);
+  --text-meta: var(--text-secondary);
+  --row-text: var(--text);
+}
+
 :root[data-layout="native"] .sidebar-rail {
   margin: 0 var(--native-gap) var(--native-gap) var(--native-gap);
   border: none;
@@ -153,8 +165,16 @@
   font-weight: 400;
 }
 
+/* The open item as the Mac's sidebar marks a selection: a grey fill and the name in full
+   text. The accent's own colour on its pale wash read too faintly over glass; the accent
+   stays on the item's icon. */
+:root[data-layout="native"] .lecture-row[data-open="true"] {
+  background: var(--sidebar-selection);
+}
+
 :root[data-layout="native"] .lecture-row[data-open="true"] button.open {
-  font-weight: 500;
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* The pages scroll up under the document's header, which is glass: what passes under it
