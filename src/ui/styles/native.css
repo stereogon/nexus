@@ -1,0 +1,203 @@
+/**
+ * The Native layout (2026-12-17, at the user's request, to try out): the window drawn as
+ * Apple's own apps are on macOS 26, from the canvas's Native rows. Keyed on `data-layout`
+ * on the root (`useWindowLayout`), as Islands is in `layouts.css`, so no pane's own
+ * stylesheet knows about it, and any theme can be drawn in it.
+ *
+ * What it changes:
+ * - the Mac's own faces, San Francisco for the interface and New York for the notes, unless
+ *   Mono is chosen;
+ * - the window bar gives up its strip: transparent, on the same bed as the document, with
+ *   the sidebar rising into it so the window's buttons sit on the sidebar;
+ * - the sidebar, the notes and the side panels are rounded panels floating on the bed;
+ * - the panes' headers lose their fills and hairlines, so a window reads as one surface;
+ * - controls in the bars, the page controls and search are glass: translucent, blurred,
+ *   rounded to a capsule.
+ *
+ * The glass is CSS (`backdrop-filter`), an imitation of macOS 26's material: the web view
+ * cannot reach AppKit's. It blurs what is under it in the window, the page included; it
+ * cannot show the desktop. A transparent window with the Mac's own vibrancy is a separate,
+ * later step, recorded in PROGRESS.md.
+ */
+
+:root[data-layout="native"] {
+  --native-gap: 8px;
+  --native-radius: 16px;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.1);
+  --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-layout="native"][data-scheme="dark"] {
+  --glass: rgba(64, 64, 70, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.4);
+  --panel-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* The Mac's faces. A chosen Mono still wins: it is the person's, over the layout's. */
+:root[data-layout="native"]:not([data-font="mono"]) {
+  --font-brand: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-prose: "New York", ui-serif, Georgia, serif;
+}
+
+/* One bed under the whole window, the document's own. */
+:root[data-layout="native"] .app {
+  background: var(--viewer-bed);
+}
+
+/* The bar keeps its place and its controls, without a strip of its own. Above the panes,
+   so the sidebar rising behind it cannot cover the sidebar's toggle. */
+:root[data-layout="native"] .window-bar {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border-bottom: none;
+}
+
+:root[data-layout="native"] .window-bar button.window-search {
+  border: 0.5px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* The gap between floating panels is the divider's, so dragging still works in it. */
+:root[data-layout="native"] .pane-divider {
+  flex: 0 0 var(--native-gap);
+}
+
+/* The sidebar floats inset from the window's edge and rises into the bar, 8px from the
+   top, so the window's buttons and the sidebar's toggle sit on it. */
+:root[data-layout="native"] .sidebar {
+  position: relative;
+  margin: -32px 0 var(--native-gap) var(--native-gap);
+  padding-top: 32px;
+  border: none;
+  border-radius: var(--native-radius);
+  box-shadow: var(--panel-shadow);
+}
+
+:root[data-layout="native"] .sidebar-rail,
+:root[data-layout="native"] .side-panel {
+  margin-bottom: var(--native-gap);
+  border: none;
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+}
+
+:root[data-layout="native"] .sidebar-rail {
+  margin-left: var(--native-gap);
+  margin-right: var(--native-gap);
+}
+
+:root[data-layout="native"] .side-panel {
+  margin: 0 var(--native-gap) var(--native-gap) var(--native-gap);
+}
+
+:root[data-layout="native"] .sidebar-foot {
+  border-top: none;
+}
+
+:root[data-layout="native"] .lecture-row,
+:root[data-layout="native"] .lecture-row button.open {
+  border-radius: 8px;
+}
+
+:root[data-layout="native"] .lecture-row button.open {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+:root[data-layout="native"] .lecture-row[data-open="true"] button.open {
+  font-weight: 500;
+}
+
+/* The document's header sits on the bed, the title in the system's semibold. */
+:root[data-layout="native"] .viewer-bar {
+  background: transparent;
+  border-bottom: none;
+}
+
+:root[data-layout="native"] .viewer-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* The notes are a panel floating beside the document. */
+:root[data-layout="native"] .notes-pane {
+  margin: 0 var(--native-gap) var(--native-gap) 0;
+  overflow: hidden;
+  border-left: none;
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+}
+
+:root[data-layout="native"] .notes-pane.alone {
+  margin-left: var(--native-gap);
+}
+
+:root[data-layout="native"] .notes-bar {
+  border-bottom: none;
+}
+
+/* Glass in the bars: a capsule for the tool choice, circles for the icon buttons. */
+:root[data-layout="native"] .viewer-bar .segmented {
+  padding: 3px;
+  border: 0.5px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+:root[data-layout="native"] .viewer-bar .segmented button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+}
+
+:root[data-layout="native"] .viewer-bar .segmented button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-layout="native"] .viewer-bar button.chrome-icon,
+:root[data-layout="native"] .notes-bar button.chrome-icon {
+  width: 32px;
+  height: 32px;
+  border: 0.5px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+:root[data-layout="native"] .viewer-bar button.chrome-icon[aria-pressed="true"],
+:root[data-layout="native"] .notes-bar button.chrome-icon[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+/* The page controls, floating over the page, are the clearest glass: the page shows
+   through them, blurred. */
+:root[data-layout="native"] .page-controls {
+  padding: 4px 8px;
+  border: 0.5px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+:root[data-layout="native"] .page-controls button.chrome-icon {
+  border-radius: 999px;
+}

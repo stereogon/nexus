@@ -1,6 +1,7 @@
 /**
- * The window's layout, Classic or Islands (2026-11-14, the canvas's Layouts row): chosen in
- * Settings, drawn at once, and the one this device chose is the one it opens in.
+ * The window's layout, Classic or Islands (2026-11-14, the canvas's Layouts row), or Native
+ * (2026-12-17, the canvas's Native rows): chosen in Settings, drawn at once, and the one this
+ * device chose is the one it opens in.
  */
 import { expect, test, type Page } from "@playwright/test";
 
@@ -67,4 +68,43 @@ test("the error panel opens as an island too, apart from the pane beside it", as
   const own = await panel.boundingBox();
 
   expect((own?.x ?? 0) - ((notes?.x ?? 0) + (notes?.width ?? 0))).toBeGreaterThanOrEqual(6);
+});
+
+test("choosing Native floats the sidebar into the bar, draws glass, and uses the Mac's faces", async ({ page }) => {
+  await openNexus(page);
+  await openLecture(page, READING.title);
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  await layout(page).getByRole("radio", { name: /Native/u }).click();
+  await page.keyboard.press("Escape");
+
+  await expect(page.locator("html")).toHaveAttribute("data-layout", "native");
+  expect(await radius(page, ".sidebar")).toBe("16px");
+  expect(await radius(page, ".notes-pane")).toBe("14px");
+  // The sidebar rises into the bar, inset from the window's top and left edges.
+  const sidebar = await page.locator(".sidebar").boundingBox();
+  const bar = await page.locator(".window-bar").boundingBox();
+
+  expect(sidebar?.y ?? 0).toBe(8);
+  expect(sidebar?.x ?? 0).toBe(8);
+  expect(sidebar?.y ?? 0).toBeLessThan((bar?.y ?? 0) + (bar?.height ?? 0));
+  // The bar's toggle stays clickable over the sidebar beneath it.
+  await page.getByRole("button", { name: "Hide sidebar" }).click();
+  await expect(page.locator(".sidebar")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show sidebar" }).click();
+  // The page controls are glass: blurred, and rounded to a capsule.
+  const glass = await page
+    .locator(".page-controls")
+    .evaluate((element) => {
+      const style = getComputedStyle(element);
+
+      return style.getPropertyValue("-webkit-backdrop-filter") || style.getPropertyValue("backdrop-filter");
+    });
+
+  expect(glass).toContain("blur");
+  // The interface in San Francisco, not Plex.
+  const face = await page.locator("body").evaluate((element) => getComputedStyle(element).fontFamily);
+
+  expect(face).toContain("-apple-system");
+  expect(face).not.toContain("Plex");
 });

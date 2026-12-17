@@ -96,12 +96,12 @@
 }
 
 /* ---------------------------------------------------------------------------------
-   Choosing a layout in Settings (`LayoutChoices`): two cards side by side, each a small
+   Choosing a layout in Settings (`LayoutChoices`): three cards side by side, each a small
    picture of its layout over its name and a line about it.
    --------------------------------------------------------------------------------- */
 .layout-choices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -196,4 +196,34 @@
 .layout-picture[data-layout="islands"] .layout-picture-panes > span {
   border-radius: 3px;
   box-shadow: 0 0 0 1px var(--border);
+}
+
+/* Native (`native.css`): the bed under everything, the sidebar a rounded panel floating on
+   it from the top of the window, the bar gone into it. */
+.layout-picture[data-layout="native"] {
+  background: var(--viewer-bed);
+}
+
+.layout-picture[data-layout="native"] .layout-picture-bar {
+  flex-basis: 3px;
+  border-bottom: none;
+}
+
+.layout-picture[data-layout="native"] .layout-picture-panes {
+  gap: 3px;
+  padding: 0 3px 3px;
+  margin-top: -1px;
+}
+
+.layout-picture[data-layout="native"] .layout-picture-panes > span:first-child {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.layout-picture[data-layout="native"] .layout-picture-panes > span:nth-child(2) {
+  background: transparent;
+}
+
+.layout-picture[data-layout="native"] .layout-picture-panes > span:last-child {
+  border-radius: 4px;
 }

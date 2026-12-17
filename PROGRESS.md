@@ -478,6 +478,37 @@ a rail at the window's edge at most 48px wide, Settings at its foot opening the 
 the library opened from it and shown pressed; gone again with the sidebar. The hiding journey
 now measures the title's start from the window's edge. Sabotage: without the rail, it fails.
 
+**2026-12-17 · A Native layout, to try out**
+The user, after the canvas's Native rows (2026-12-16): *"lets try out a screen"*, to see
+the native look in the running app before deciding on it. Built as a third window layout
+beside Classic and Islands, chosen in Settings › Layout, so nothing changes for anyone who
+does not choose it and any theme can be drawn in it. Stored as `native` in
+`window-layout.txt` (`lecture_fs::window_layout`); an older build reading that word falls
+back to Classic, as for any word it does not know.
+
+All of it is `src/ui/styles/native.css`, keyed on `data-layout="native"` as Islands is:
+the Mac's faces (San Francisco, New York for the notes) unless Mono is chosen; the window
+bar without a strip of its own; the sidebar floating 8px in from the window's edges and
+rising into the bar, so the window's buttons and the sidebar's toggle sit on it; the notes,
+rail and side panels as floating panels; the bars' controls, search and the page controls
+as glass (`backdrop-filter`), rounded to capsules and circles.
+
+Tradeoffs, on purpose:
+- §3's four typefaces are not used in this layout. It is opt-in and a trial, and the System
+  font choice already sets them aside; if Native becomes the default, §3 needs amending.
+- The glass is CSS: it blurs what is under it in the window, the page included, never the
+  desktop. Real macOS material needs a transparent window and AppKit's vibrancy
+  (`macOSPrivateApi`, which the App Store does not allow) or macOS 26's glass, which Tauri
+  does not offer as far as checked here and which would mean `unsafe` AppKit calls (§4).
+  Neither is done; both need the user's word.
+- Not drawn natively yet: ⌘P search, the library, the Details panel and Settings keep their
+  current look inside the Native frame. The canvas's Native rows show where they would go.
+
+Verified: gate green. A journey in `windowLayout.spec.ts`: Native chosen, the sidebar 16px
+round at (8, 8) inside the bar, its toggle still working over it, the notes 14px round, the
+page controls blurred, the body in -apple-system and not Plex. The Rust round trip covers
+`native`. Sabotage: with `native.css` left out of `index.css`, the journey fails.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

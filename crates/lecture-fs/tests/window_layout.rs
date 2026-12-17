@@ -15,6 +15,9 @@ fn a_recorded_layout_comes_back() {
     remember(&base, WindowLayout::Islands).unwrap();
     assert_eq!(recall(&base), WindowLayout::Islands);
 
+    remember(&base, WindowLayout::Native).unwrap();
+    assert_eq!(recall(&base), WindowLayout::Native);
+
     remember(&base, WindowLayout::Classic).unwrap();
     assert_eq!(recall(&base), WindowLayout::Classic);
 }
@@ -42,6 +45,10 @@ fn the_stored_word_is_what_the_window_sends() {
     assert_eq!(
         serde_json::from_str::<WindowLayout>("\"classic\"").unwrap(),
         WindowLayout::Classic
+    );
+    assert_eq!(
+        serde_json::to_string(&WindowLayout::Native).unwrap(),
+        "\"native\""
     );
     assert!(serde_json::from_str::<WindowLayout>("\"floating\"").is_err());
 }

@@ -1,5 +1,6 @@
-//! Which layout this device draws the window in: Classic, the panes edge to edge, or
-//! Islands, each pane a rounded island on one base (2026-11-14, at the user's request).
+//! Which layout this device draws the window in: Classic, the panes edge to edge;
+//! Islands, each pane a rounded island on one base (2026-11-14, at the user's request); or
+//! Native, drawn after Apple's own apps (2026-12-17, at the user's request, to try out).
 //!
 //! `window-layout.txt` in `~/Library/Application Support/Nexus/`, beside [`crate::theme`] and
 //! [`crate::pane_width`] and for the same reasons: §3 puts per-device state outside the vault.
@@ -28,6 +29,8 @@ pub enum WindowLayout {
     Classic,
     /// Each pane a rounded island on one base that fills the window.
     Islands,
+    /// As Apple's own apps are drawn: a floating sidebar, glass controls, the Mac's fonts.
+    Native,
 }
 
 impl WindowLayout {
@@ -37,13 +40,14 @@ impl WindowLayout {
         match self {
             Self::Classic => "classic",
             Self::Islands => "islands",
+            Self::Native => "native",
         }
     }
 
     /// The layout `word` names, or `None` if it names none.
     #[must_use]
     pub fn from_word(word: &str) -> Option<Self> {
-        [Self::Classic, Self::Islands]
+        [Self::Classic, Self::Islands, Self::Native]
             .into_iter()
             .find(|layout| layout.word() == word)
     }

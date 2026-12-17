@@ -1,5 +1,5 @@
 //! Reading and recording how wide this device shows the notes and the sidebar, and which
-//! window layout it uses (Classic or Islands, 2026-11-14).
+//! window layout it uses (Classic or Islands, 2026-11-14; Native, 2026-12-17).
 //!
 //! Two commands, matching `last_theme` / `remember_theme`, and infallible for the same
 //! reasons: the window is already drawn at the width being recorded, so a failed write
@@ -25,7 +25,7 @@ pub fn remember_pane_width(pane: Pane, width: u32) {
     }
 }
 
-/// The layout this device last chose: Classic or Islands.
+/// The layout this device last chose: Classic, Islands or Native.
 #[tauri::command]
 #[must_use]
 pub fn last_window_layout() -> WindowLayout {

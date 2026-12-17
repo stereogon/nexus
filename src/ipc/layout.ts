@@ -1,6 +1,6 @@
 /**
  * How wide this device shows the notes and the sidebar, and which layout it draws the window
- * in (Classic or Islands, 2026-11-14).
+ * in (Classic or Islands, 2026-11-14; Native, 2026-12-17).
  *
  * Per-device state (§3), kept beside the theme in Application Support rather than in the
  * vault or browser storage: a laptop screen and an external monitor want different widths,
@@ -27,7 +27,7 @@ export async function rememberPaneWidth(pane: Pane, width: number): Promise<void
 }
 
 /** The window's layout, named as `lecture_fs::window_layout::WindowLayout` names it. */
-export const WINDOW_LAYOUTS = ["classic", "islands"] as const;
+export const WINDOW_LAYOUTS = ["classic", "islands", "native"] as const;
 
 export type WindowLayout = (typeof WINDOW_LAYOUTS)[number];
 
