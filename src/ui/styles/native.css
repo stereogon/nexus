@@ -14,26 +14,33 @@
  * - controls in the bars, the page controls and search are glass: translucent, blurred,
  *   rounded to a capsule.
  *
- * The glass is CSS (`backdrop-filter`), an imitation of macOS 26's material: the web view
- * cannot reach AppKit's. It blurs what is under it in the window, the page included; it
- * cannot show the desktop. A transparent window with the Mac's own vibrancy is a separate,
- * later step, recorded in PROGRESS.md.
+ * Two kinds of glass. Behind the window is macOS's own sidebar material: the window is
+ * transparent (`tauri.conf.json`), so wherever this layout leaves the page see-through, the
+ * desktop shows, blurred by the Mac, and the theme only tints it. In front of the page is
+ * CSS glass (`backdrop-filter`): the toolbar and the page controls blur the pages that
+ * scroll under them. Classic and Islands paint `body` solid, so they never show either.
  */
 
 :root[data-layout="native"] {
   --native-gap: 8px;
   --native-radius: 16px;
-  --glass: rgba(255, 255, 255, 0.62);
+  --glass: rgba(255, 255, 255, 0.6);
   --glass-edge: rgba(255, 255, 255, 0.7);
-  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.1);
-  --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.12);
+  --panel-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.1);
+  /* The sidebar, a step lighter than the window's glass around it. */
+  --sidebar-glass: rgba(255, 255, 255, 0.42);
+  --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
 }
 
 :root[data-layout="native"][data-scheme="dark"] {
-  --glass: rgba(64, 64, 70, 0.55);
-  --glass-edge: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.4);
+  /* Dark enough over a white page that the controls' light text still reads on it. */
+  --glass: rgba(28, 28, 32, 0.74);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.45);
   --panel-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.45);
+  --sidebar-glass: rgba(255, 255, 255, 0.05);
+  --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
 }
 
 /* The Mac's faces. A chosen Mono still wins: it is the person's, over the layout's. */
@@ -43,9 +50,26 @@
   --font-prose: "New York", ui-serif, Georgia, serif;
 }
 
-/* One bed under the whole window, the document's own. */
+/* See-through to the Mac's material, tinted by the theme's chrome at half strength so a
+   theme still colours the window. */
+:root[data-layout="native"] body {
+  background: transparent;
+}
+
 :root[data-layout="native"] .app {
-  background: var(--viewer-bed);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+:root[data-layout="native"] .app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--chrome);
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 /* The bar keeps its place and its controls, without a strip of its own. Above the panes,
@@ -72,35 +96,55 @@
 }
 
 /* The sidebar floats inset from the window's edge and rises into the bar, 8px from the
-   top, so the window's buttons and the sidebar's toggle sit on it. */
+   top, so the window's buttons and the sidebar's toggle sit on it. Glass: the window's
+   material shows through it. */
 :root[data-layout="native"] .sidebar {
   position: relative;
   margin: -32px 0 var(--native-gap) var(--native-gap);
   padding-top: 32px;
   border: none;
   border-radius: var(--native-radius);
-  box-shadow: var(--panel-shadow);
+  background: var(--sidebar-glass);
+  box-shadow: var(--sidebar-edge), var(--panel-shadow);
 }
 
-:root[data-layout="native"] .sidebar-rail,
+:root[data-layout="native"] .sidebar-rail {
+  margin: 0 var(--native-gap) var(--native-gap) var(--native-gap);
+  border: none;
+  border-radius: 14px;
+  background: var(--sidebar-glass);
+  box-shadow: var(--sidebar-edge), var(--panel-shadow);
+}
+
+/* The document, the notes and the panels are solid cards on the glass, 8px from the
+   window's right and bottom edges. */
+:root[data-layout="native"] .reading,
+:root[data-layout="native"] .panes > .pane {
+  margin: 0 var(--native-gap) var(--native-gap) 0;
+}
+
+:root[data-layout="native"] .viewer,
+:root[data-layout="native"] .notes-pane,
+:root[data-layout="native"] .panes > .pane,
 :root[data-layout="native"] .side-panel {
-  margin-bottom: var(--native-gap);
+  overflow: hidden;
   border: none;
   border-radius: 14px;
   box-shadow: var(--panel-shadow);
 }
 
-:root[data-layout="native"] .sidebar-rail {
-  margin-left: var(--native-gap);
-  margin-right: var(--native-gap);
+:root[data-layout="native"] .viewer {
+  background: var(--viewer-bed);
 }
 
 :root[data-layout="native"] .side-panel {
-  margin: 0 var(--native-gap) var(--native-gap) var(--native-gap);
+  margin: 0 var(--native-gap) var(--native-gap) 0;
 }
 
-:root[data-layout="native"] .sidebar-foot {
+:root[data-layout="native"] .sidebar-foot,
+:root[data-layout="native"] .notes-bar {
   border-top: none;
+  border-bottom: none;
 }
 
 :root[data-layout="native"] .lecture-row,
@@ -117,10 +161,41 @@
   font-weight: 500;
 }
 
-/* The document's header sits on the bed, the title in the system's semibold. */
+/* The pages scroll up under the document's header, which is glass: what passes under it
+   is blurred, with a little of the bed laid over so the title still reads. Whatever sits
+   between the header and the pages (a notice, find) stays above them too. */
+:root[data-layout="native"] .viewer > .viewer-bar,
+:root[data-layout="native"] .viewer > .notice,
+:root[data-layout="native"] .viewer > .find-bar,
+:root[data-layout="native"] .viewer > .note,
+:root[data-layout="native"] .viewer > .failure {
+  position: relative;
+  z-index: 5;
+}
+
 :root[data-layout="native"] .viewer-bar {
   background: transparent;
   border-bottom: none;
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+
+:root[data-layout="native"] .viewer-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--viewer-bed);
+  opacity: 0.85;
+  /* Strong behind the title, fading towards the pages, as macOS's scroll edge does. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+
+:root[data-layout="native"] .viewer-bed {
+  margin-top: -52px;
+  padding-top: 76px;
+  background: transparent;
 }
 
 :root[data-layout="native"] .viewer-title {
@@ -128,24 +203,7 @@
   font-weight: 700;
 }
 
-/* The notes are a panel floating beside the document. */
-:root[data-layout="native"] .notes-pane {
-  margin: 0 var(--native-gap) var(--native-gap) 0;
-  overflow: hidden;
-  border-left: none;
-  border-radius: 14px;
-  box-shadow: var(--panel-shadow);
-}
-
-:root[data-layout="native"] .notes-pane.alone {
-  margin-left: var(--native-gap);
-}
-
-:root[data-layout="native"] .notes-bar {
-  border-bottom: none;
-}
-
-/* Glass in the bars: a capsule for the tool choice, circles for the icon buttons. */
+/* Glass in the bars: a capsule for each choice, circles for the icon buttons. */
 :root[data-layout="native"] .viewer-bar .segmented {
   padding: 3px;
   border: 0.5px solid var(--glass-edge);

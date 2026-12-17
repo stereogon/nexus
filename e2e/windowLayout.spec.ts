@@ -102,6 +102,13 @@ test("choosing Native floats the sidebar into the bar, draws glass, and uses the
     });
 
   expect(glass).toContain("blur");
+  // The window is see-through, so macOS's material behind it shows.
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  // The pages scroll up under the document's glass header rather than stopping below it.
+  const header = await page.locator(".viewer-bar").boundingBox();
+  const pages = await page.locator(".viewer-bed").boundingBox();
+
+  expect(pages?.y ?? Infinity).toBeLessThan((header?.y ?? 0) + (header?.height ?? 0));
   // The interface in San Francisco, not Plex.
   const face = await page.locator("body").evaluate((element) => getComputedStyle(element).fontFamily);
 

@@ -6,6 +6,7 @@
  * on the system theme are not a conflict anyone should have to reconcile.
  */
 import { invoke } from "@tauri-apps/api/core";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import * as z from "zod";
 
 import { THEME_NAMES, type ThemeName } from "../ui/themes";
@@ -29,4 +30,14 @@ export async function lastTheme(): Promise<ThemeName> {
 /** Records the chosen theme. Failing to record it costs the next launch, nothing more. */
 export async function rememberTheme(theme: ThemeName): Promise<void> {
   await invoke("remember_theme", { name: theme });
+}
+
+/**
+ * Sets the window's own appearance to the theme's scheme (2026-12-17). macOS draws its
+ * materials, the Native layout's sidebar among them, light or dark by the window's
+ * appearance, not by the page's colours; a dark theme on a Mac in light mode would sit its
+ * light text on light glass. Failing to set it costs only that, as recording does.
+ */
+export async function matchWindowAppearance(scheme: "light" | "dark"): Promise<void> {
+  await getCurrentWindow().setTheme(scheme);
 }

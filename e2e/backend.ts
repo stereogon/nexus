@@ -75,6 +75,8 @@ export function backend(fixture: Fixture): (command: string, args?: InvokeArgs) 
     // it an empty body, answering `undefined` — caught by reading the result.)
     remember_vault: () => null,
     remember_theme: () => null,
+    // The window's appearance, set to the theme's scheme (`matchWindowAppearance`).
+    "plugin:window|set_theme": () => null,
     last_font: () => font,
     remember_font: (args) => {
       font = z.object({ font: z.enum(FONTS) }).parse(args).font;

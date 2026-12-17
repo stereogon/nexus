@@ -509,6 +509,38 @@ round at (8, 8) inside the bar, its toggle still working over it, the notes 14px
 page controls blurred, the body in -apple-system and not Plex. The Rust round trip covers
 `native`. Sabotage: with `native.css` left out of `index.css`, the journey fails.
 
+**2026-12-17 · Native, see-through**
+The user, trying the layout: *"i don't see any translusence right now … add the glass
+morphism thing as well."* The glass had nothing behind it to blur: the bed was flat
+colour, the sidebar opaque, and the pages stopped below the toolbar. Screenshots, taken
+this time and looked at, showed exactly that.
+
+Now, in Native only:
+- **The window is transparent**, with macOS's own `sidebar` material behind it
+  (`tauri.conf.json`: `transparent`, `windowEffects`, `macOSPrivateApi`; the `tauri`
+  feature `macos-private-api`, which built offline with nothing fetched). `body` and
+  `.app` are see-through, tinted by the theme's chrome at half strength; the sidebar is a
+  lighter wash on that. Classic and Islands paint `body` solid, as before, so they show
+  none of it.
+- **The window's appearance follows the theme** (`matchWindowAppearance`, permission
+  `core:window:allow-set-theme`): the Mac draws its material light or dark by the window,
+  not by the page, so Midnight on a light-mode Mac would otherwise sit light text on light
+  glass.
+- **The pages scroll under the document's header**, which is CSS glass: blurred, with the
+  bed laid over it fading downward, as macOS's scroll edge does.
+- **The dark glass is darker** (0.74), so the page controls' light text reads over a white
+  page; it did not before.
+
+Tradeoff, on purpose: `macOSPrivateApi` makes Nexus ineligible for the Mac App Store. It is
+one config line and one feature to take out, and the earlier entry named it as the cost.
+The user asked for the real translucency, which only this delivers; CSS cannot see past the
+window. Not verified here: the real material, since the harness is a browser with no
+desktop behind it; the screenshots used a stand-in gradient, and the user's own
+`npm run tauri dev` is the check of the real thing.
+
+Verified: gate green. The Native journey also checks `body` is transparent and that the
+pages' scroller starts above the header's foot. Sabotage below.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

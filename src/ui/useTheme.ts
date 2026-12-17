@@ -7,8 +7,8 @@
  */
 import { useCallback, useEffect, useState } from "react";
 
-import { lastTheme, rememberTheme } from "../ipc/theme";
-import { applyTheme, resolve, type ThemeName } from "./themes";
+import { lastTheme, matchWindowAppearance, rememberTheme } from "../ipc/theme";
+import { applyTheme, resolve, THEMES, type ThemeName } from "./themes";
 
 export function useTheme(): {
   readonly theme: ThemeName;
@@ -36,7 +36,11 @@ export function useTheme(): {
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
 
     const apply = () => {
-      applyTheme(document.documentElement, resolve(theme, dark.matches));
+      const palette = resolve(theme, dark.matches);
+
+      applyTheme(document.documentElement, palette);
+      // The window's own appearance follows, so macOS's materials match the theme.
+      void matchWindowAppearance(THEMES[palette].scheme);
     };
 
     apply();

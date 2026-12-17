@@ -60,7 +60,7 @@ tempfile = "3.27.0"
 # decides which files. Enabled deliberately and with permission (§2): it pulls `http-range`,
 # which is how the protocol answers a range request -- the thing that makes the viewer's
 # loading genuinely lazy rather than reading a whole lecture to show page one.
-tauri = { version = "2", features = ["protocol-asset"] }
+tauri = { version = "2", features = ["protocol-asset", "macos-private-api"] }
 tauri-build = { version = "2", features = [] }
 # The folder picker, which is a platform capability rather than something to reimplement.
 tauri-plugin-dialog = "2"
