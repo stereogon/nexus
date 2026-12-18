@@ -7508,3 +7508,34 @@ them. `BlueOak-1.0.0` (`minimatch@10.2.6`) is a permissive, OSI-approved licence
 Build-time-only packages still get recorded, because `vite build` output is what would
 ship and the distinction between a bundled and a build-only dependency is easy to get
 wrong once there is something to ship.
+
+**2026-12-18 · Native: an icon toolbar, compact as Acrobat's, that can be hidden**
+The user, of the document's bar: "instead of text, lets use icons, so the buttons can be
+made smaller like a toolbar in adobe acrobat, which maybe we can toggle on or off". Asked
+what the toggle should do, the user chose hiding the toolbar.
+
+*Icons.* Select, Box, Scroll and Page each carry an icon and a word. The word is the button's
+name (`aria-label`) and its tooltip in every layout. Classic and Islands still show the word,
+so they are unchanged; Native shows the icon in its place: a text cursor, a dashed frame,
+pages one under another, a single page. Native's capsules are compact: 30px high (was 36),
+choices 30×24 (were 28 high with words), the view's round buttons 26 (were 32), Close 30 (was
+36). The canvas drew words at the larger size, so this departs from it at the user's asking,
+and the Native size journey's expected sizes moved with it, saying so.
+
+*Hiding.* ⌥⌘T, the Mac's Show/Hide Toolbar, or a switch in Settings → Layout ("Toolbar over
+documents", Shown or Hidden). It hides the tools and view controls and leaves the document's
+name and Close, and every tool is still a key away (⌘F, ⌘\, ⌥-drag for a box). The chord is
+matched on the key's code, since with ⌥ held the character is "†". Remembered on this device
+as `toolbar.txt` beside the theme and the page tone (§3), by the same path: the
+`lecture_fs::toolbar` module with its own round-trip tests, `last_toolbar` /
+`remember_toolbar` commands, `src/ipc/toolbar.ts` with Zod, and a store that writes
+`data-toolbar` on the document. Anything unreadable means shown, so the tools cannot be lost
+with no way back. The hide rule lives in `toolbar.css`, loaded after the layouts: under
+Native the capsule's own `display` had the same specificity and won while it loaded first,
+which the journey caught.
+
+Verified: gate green. Rust: `toolbar` round-trip, unreadable-means-shown, and wire-word tests.
+Journeys: Native's four choices are icons, 24px high, named by their words, with the word
+hidden; Classic keeps the words; ⌥⌘T hides the tool group and Find while the name and Close
+stay; Settings' switch reads Hidden, brings the tools back, and ⌥⌘T hides them again.
+Screenshots of the compact bar and of it hidden, looked at.

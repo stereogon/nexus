@@ -80,13 +80,14 @@ test("in a narrow window the bar's buttons keep their round shape and the title 
   for (const button of await bar.locator(".bar-cluster button.chrome-icon").all()) {
     const box = await button.boundingBox();
 
-    expect(box?.width).toBe(32);
-    expect(box?.height).toBe(32);
+    // 26, compact as Acrobat's toolbar is, by the user's choice (2026-12-18; it was 32).
+    expect(box?.width).toBe(26);
+    expect(box?.height).toBe(26);
   }
   const close = await bar.getByRole("button", { name: "Close document" }).boundingBox();
 
-  expect(close?.width).toBe(36);
-  expect(close?.height).toBe(36);
+  expect(close?.width).toBe(30);
+  expect(close?.height).toBe(30);
   // The title is cut short rather than the controls.
   await expect(page.locator(".viewer-name")).toHaveCSS("text-overflow", "ellipsis");
 });

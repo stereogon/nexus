@@ -1,0 +1,13 @@
+/* A document's toolbar (2026-12-18). Its choices carry an icon and a word: the word shows
+   in the Classic and Islands layouts, as before, and Native shows the icon in its place
+   (`nativeBars.css`). */
+.seg-icon {
+  display: none;
+}
+
+/* Hidden with ⌥⌘T or in Settings, like Acrobat's: the tools and view controls go, the
+   document's name and Close stay, and every tool is still a key away (⌘F, ⌘\, ⌥-drag). */
+:root[data-toolbar="hidden"] .viewer-bar > .segmented,
+:root[data-toolbar="hidden"] .viewer-bar > .bar-cluster {
+  display: none;
+}

@@ -22,6 +22,8 @@
 @import "./nativeBars.css";
 @import "./nativeSurfaces.css";
 @import "./nativeDetails.css";
+/* After the layouts: hiding the toolbar must win over any layout's display for its parts. */
+@import "./toolbar.css";
 @import "./deskDrawing.css";
 @import "./sidebar.css";
 @import "./folders.css";

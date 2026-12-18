@@ -181,3 +181,40 @@ export function LinkIcon() {
     </Icon>
   );
 }
+
+/** Select: a text cursor, for choosing words on a page to highlight. */
+export function TextCursorIcon() {
+  return (
+    <Icon>
+      <path d="M6 2.5h4M6 13.5h4M8 2.5v11" />
+    </Icon>
+  );
+}
+
+/** Box: a dashed frame, drawn round a diagram or a scan. */
+export function BoxSelectIcon() {
+  return (
+    <Icon>
+      <rect height="10" rx="1.5" strokeDasharray="2 2" width="11" x="2.5" y="3" />
+    </Icon>
+  );
+}
+
+/** Scroll: pages one under another. */
+export function ScrollPagesIcon() {
+  return (
+    <Icon>
+      <rect height="5" rx="1" width="8" x="4" y="1.5" />
+      <rect height="5" rx="1" width="8" x="4" y="9.5" />
+    </Icon>
+  );
+}
+
+/** Page: one page at a time. */
+export function SinglePageIcon() {
+  return (
+    <Icon>
+      <rect height="12" rx="1.2" width="9" x="3.5" y="2" />
+    </Icon>
+  );
+}

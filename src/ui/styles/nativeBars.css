@@ -85,17 +85,18 @@
   display: none;
 }
 
-/* A capsule, 36 high, holding 28-high choices or 36-round buttons. */
+/* A capsule, 30 high, holding 24-high icon choices or 26-round buttons: compact, as Acrobat's
+   toolbar is (2026-12-18; it was 36 / 28 / 32 with words, as the canvas draws it). */
 :root[data-layout="native"] .viewer-bar .segmented,
 :root[data-layout="native"] .bar-cluster {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  height: 36px;
+  height: 30px;
   box-sizing: border-box;
-  padding: 0 4px;
-  border-radius: 18px;
+  padding: 0 3px;
+  border-radius: 15px;
 }
 
 :root[data-layout="native"] .notes-bar .bar-cluster {
@@ -104,9 +105,13 @@
 
 :root[data-layout="native"] .viewer-bar .segmented button {
   flex: 0 0 auto;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border-radius: 12px;
   color: var(--text);
   font-size: 13px;
   font-weight: 500;
@@ -121,16 +126,16 @@
 :root[data-layout="native"] .bar-cluster button.chrome-icon,
 :root[data-layout="native"] .bar-cluster .notes-pages-button {
   flex: 0 0 auto;
-  height: 32px;
+  height: 26px;
   margin: 0;
   border: none;
-  border-radius: 16px;
+  border-radius: 13px;
   background: transparent;
   color: var(--text);
 }
 
 :root[data-layout="native"] .bar-cluster button.chrome-icon {
-  width: 32px;
+  width: 26px;
 }
 
 :root[data-layout="native"] .bar-cluster .notes-pages-button {
@@ -140,10 +145,19 @@
 :root[data-layout="native"] .viewer-bar > button.chrome-icon,
 :root[data-layout="native"] .notes-bar > button.chrome-icon {
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  border-radius: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
   color: var(--text);
+}
+
+/* Icons in place of the words (the user, 2026-12-18); the word stays as the name and tip. */
+:root[data-layout="native"] .viewer-bar .segmented .seg-icon {
+  display: inline-flex;
+}
+
+:root[data-layout="native"] .viewer-bar .segmented .seg-label {
+  display: none;
 }
 
 /* Inside glass a hover is a faint wash, and a toggle that is on is the accent's colour,

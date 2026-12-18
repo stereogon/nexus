@@ -40,6 +40,7 @@ mod versioned;
 
 pub mod storage;
 pub mod theme;
+pub mod toolbar;
 pub mod vault;
 pub mod vault_root;
 pub mod window_layout;

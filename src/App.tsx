@@ -45,6 +45,7 @@ import { useSidebar } from "./ui/useSidebar";
 import { useSidebarWidth } from "./ui/useSidebarWidth";
 import { useTheme } from "./ui/useTheme";
 import { loadPageTone } from "./ui/pageTone";
+import { loadToolbar, useToolbarShortcut } from "./ui/toolbar";
 import { useFont } from "./ui/useFont";
 import { useWindowLayout } from "./ui/useWindowLayout";
 import { WindowBar } from "./ui/WindowBar";
@@ -67,7 +68,9 @@ export function App() {
   // Dark pages are read by the document's bar and Settings from their own store.
   useEffect(() => {
     void loadPageTone();
+    void loadToolbar();
   }, []);
+  useToolbarShortcut();
   const notice = useNotice();
   const forgetEditing = useCallback(() => {
     setEditing(null);

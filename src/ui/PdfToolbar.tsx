@@ -13,7 +13,7 @@
  */
 import { useState } from "react";
 
-import { MoonIcon } from "./icons";
+import { BoxSelectIcon, MoonIcon, ScrollPagesIcon, SinglePageIcon, TextCursorIcon } from "./icons";
 import type { MenuAt } from "./menuPlacement";
 import { choosePageTone, usePageTone } from "./pageTone";
 import { TONES } from "./pageTones";
@@ -67,20 +67,28 @@ export function PdfToolbar({
           onClick={() => {
             onBoxing(false);
           }}
+          aria-label="Select"
           title="Select text to highlight it"
           type="button"
         >
-          Select
+          <span className="seg-icon">
+            <TextCursorIcon />
+          </span>
+          <span className="seg-label">Select</span>
         </button>
         <button
           aria-pressed={boxing}
           onClick={() => {
             onBoxing(true);
           }}
+          aria-label="Box"
           title="Draw a box around a diagram or scan (or hold Option and drag)"
           type="button"
         >
-          Box
+          <span className="seg-icon">
+            <BoxSelectIcon />
+          </span>
+          <span className="seg-label">Box</span>
         </button>
       </div>
 
@@ -90,18 +98,28 @@ export function PdfToolbar({
           onClick={() => {
             onMode("scroll");
           }}
+          aria-label="Scroll"
+          title="Scroll through the pages"
           type="button"
         >
-          Scroll
+          <span className="seg-icon">
+            <ScrollPagesIcon />
+          </span>
+          <span className="seg-label">Scroll</span>
         </button>
         <button
           aria-pressed={mode === "page"}
           onClick={() => {
             onMode("page");
           }}
+          aria-label="Page"
+          title="One page at a time"
           type="button"
         >
-          Page
+          <span className="seg-icon">
+            <SinglePageIcon />
+          </span>
+          <span className="seg-label">Page</span>
         </button>
       </div>
 

@@ -1,5 +1,6 @@
-//! Reading and recording which theme this device uses, which font, and which tone documents'
-//! pages are drawn in (both 2026-11-14).
+//! Reading and recording which theme this device uses, which font, which tone documents'
+//! pages are drawn in (both 2026-11-14), and whether a document's toolbar is shown
+//! (2026-12-18).
 //!
 //! Two commands, matching `remember_vault` / `last_vault`: the store is per-device state
 //! outside the vault (§3), and the window asks for it on launch and writes it back when
@@ -10,6 +11,7 @@ use std::str::FromStr;
 use lecture_core::Theme;
 use lecture_fs::font::{self, Font};
 use lecture_fs::page_tone::{self, PageTone};
+use lecture_fs::toolbar::{self, Toolbar};
 use lecture_fs::{logging, theme};
 
 /// The theme this device is set to, as the name the UI uses.
@@ -67,5 +69,21 @@ pub fn last_page_tone() -> PageTone {
 pub fn remember_page_tone(tone: PageTone) {
     if let Err(error) = page_tone::remember_for_this_device(tone) {
         logging::failure("record the page tone", &error);
+    }
+}
+
+/// Whether this device shows a document's toolbar.
+#[tauri::command]
+#[must_use]
+pub fn last_toolbar() -> Toolbar {
+    toolbar::recall_for_this_device()
+}
+
+/// Records whether the toolbar is shown, infallible as [`remember_theme`] is and for the same
+/// reason.
+#[tauri::command]
+pub fn remember_toolbar(state: Toolbar) {
+    if let Err(error) = toolbar::remember_for_this_device(state) {
+        logging::failure("record whether the toolbar is shown", &error);
     }
 }

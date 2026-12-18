@@ -18,6 +18,7 @@ import { z } from "zod";
 import { FONTS } from "../src/ipc/font";
 import { WINDOW_LAYOUTS } from "../src/ipc/layout";
 import { PAGE_TONES } from "../src/ipc/pageTone";
+import { TOOLBAR_STATES } from "../src/ipc/toolbar";
 import type { LectureRow } from "../src/ipc/vault";
 import { annotationHandlers } from "./answers/annotations";
 import { folderHandlers, foldersOf, type Held } from "./answers/folders";
@@ -64,6 +65,7 @@ export function backend(fixture: Fixture): (command: string, args?: InvokeArgs) 
   let layout = fixture.layout ?? "classic";
   let font = fixture.font ?? "theme";
   let pageTone = fixture.pageTone ?? "printed";
+  let toolbar: (typeof TOOLBAR_STATES)[number] = "shown";
   // Documents whose notice was asked not to be shown again; per-device, like the positions.
   const quietNotices = new Set<string>();
 
@@ -85,6 +87,11 @@ export function backend(fixture: Fixture): (command: string, args?: InvokeArgs) 
     last_page_tone: () => pageTone,
     remember_page_tone: (args) => {
       pageTone = z.object({ tone: z.enum(PAGE_TONES) }).parse(args).tone;
+      return null;
+    },
+    last_toolbar: () => toolbar,
+    remember_toolbar: (args) => {
+      toolbar = z.object({ state: z.enum(TOOLBAR_STATES) }).parse(args).state;
       return null;
     },
     last_window_layout: () => layout,

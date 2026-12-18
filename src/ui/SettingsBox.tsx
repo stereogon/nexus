@@ -15,6 +15,7 @@ import type { Font } from "../ipc/font";
 import type { WindowLayout } from "../ipc/layout";
 import { FontChoices } from "./FontChoices";
 import { LayoutChoices } from "./LayoutChoices";
+import { ToolbarSwitch } from "./ToolbarSwitch";
 import type { MenuAt } from "./menuPlacement";
 import { PageToneChoices } from "./PageToneChoices";
 import { ThemeChoices } from "./ThemeChoices";
@@ -90,6 +91,7 @@ export function SettingsBox({
           Layout
         </h3>
         <LayoutChoices layout={layout} onChoose={onChooseLayout} />
+        <ToolbarSwitch />
       </section>
 
       <section aria-labelledby="settings-diagnostics" className="settings-section">

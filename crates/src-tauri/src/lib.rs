@@ -41,7 +41,8 @@ pub use layout::{
 pub use picker::{pick_document, pick_vault_directory};
 pub use reorganize::{apply_reorganize, preview_reorganize};
 pub use theme::{
-    last_font, last_page_tone, last_theme, remember_font, remember_page_tone, remember_theme,
+    last_font, last_page_tone, last_theme, last_toolbar, remember_font, remember_page_tone,
+    remember_theme, remember_toolbar,
 };
 pub use vault::{
     CommandError, LectureRow, ProblemRow, VaultSummary, last_vault, open_vault, remember_vault,
@@ -91,6 +92,8 @@ pub fn run() -> Result<(), tauri::Error> {
             remember_font,
             last_page_tone,
             remember_page_tone,
+            last_toolbar,
+            remember_toolbar,
             remember_window_layout,
             position::lecture_position,
             position::remember_position,
