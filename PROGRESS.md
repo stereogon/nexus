@@ -7553,3 +7553,63 @@ Verified: gate green. New journey: Native's find is absolute, a 17px-radius caps
 420px wide at the viewer's right edge, its field unboxed and focused, and it still counts
 matches; it fails with `nativeFind.css` not loaded. Screenshots in Paper and Midnight, looked
 at.
+
+**2026-12-18 · Native: everything that opens over the window, on the window's material**
+The user: "i don't think you are checking correctly, there are so many elements remaining
+like the setting panel, the diagnostics panel, you have to apply the style to them as well".
+Fair: surfaces had been restyled only as they were pointed out. This time every floating
+surface was opened in Native, in Paper and in Midnight, and photographed before anything
+changed. That found two faults besides the look, one of them mine:
+
+- *A dialog under the header (regression from a30c899).* Laying the notes on the glass had
+  made the pane `isolation: isolate` so a translucent layer could sit under its content. That
+  shut every dialog and menu the notes open (the table and chart dialogs, Turn into) inside
+  the pane's stacking context, under the document's header and notice, which sit at z-index 5.
+  The layer is gone: the pane's own background is now `color-mix` of the theme's surface with
+  transparent, at `--pane-glass` (50% light, 55% dark, as the opacity was), so no context is
+  made. The journey checks the table dialog is what is drawn near its top edge and at its
+  centre; it fails with the isolation put back (a centre-only check did not, so the top edge
+  was added).
+- *The page tone menu under the notice.* Both were z-index 5 and the notice came later. The
+  header is now 7.
+- *Sheets were a neutral grey.* `--sheet-glass` (Settings, ⌘P, the errors panel, Details) was a
+  fixed `rgba(250,250,252)` / `rgba(36,36,40)`, so on Midnight's navy Settings and the errors
+  panel were grey slabs, the mismatch the user had named in the notes. It is now the theme's
+  surface at 95%. Checked against `--surface` through a canvas in Midnight, for Settings, the
+  errors panel and a menu; fails with the grey put back.
+- *A ring round the errors panel.* It takes focus on ⌘0, rightly, and the focus ring drew round
+  the whole panel. A focused panel is no control: `.side-panel:focus` has no outline, in every
+  layout; its controls keep theirs. Fails with the ring put back.
+- *The look* (`nativeOverlays.css`): menus (`.pop-menu`, the highlight and colour menus, the
+  note's pages, heading list, table menus) and the table and chart dialogs on the sheet's
+  material at 14 and 22px corners, menu rows 30px with the hovered or chosen one in the
+  accent; the dialogs' scrim lighter, as Details' is; the toast a glass capsule rather than
+  Classic's inverted slab; the screening notice a card under the header rather than a strip
+  with an accent edge; the errors panel's close round.
+
+Not done: Settings keeps its one scrolling popover of sections. The canvas draws it as a sheet
+with a sidebar of sections (Appearance, Documents, Diagnostics), which is a change of
+structure rather than material, and was not asked for in so many words.
+
+**2026-12-18 · A paper clip on the notes**
+The user: "lets add a small clip like thing on top of the notes section ... it will look very
+creative and nice". In Native, a paper clip stands over the notes' top-left edge, as if the
+notes were clipped to the document beside them: a `::after` masked with a clip's wire and
+filled with the theme's accent, a sheen across it and a small shadow, so it is a coloured
+clip that changes with the theme. Decoration only, nothing reads or clicks it. The pane is
+`overflow: visible` in Native so the clip's top is not cut; its insides are transparent there,
+so nothing needed the corners cut, which a screenshot of the foot confirmed. `position:
+relative` without a z-index places the clip and opens no stacking context. Other layouts have
+none: they butt the pane against the bar, with no glass above it to stand on.
+
+The clip's shape is `src/ui/images/notes-clip.svg`, a mask. It was first an inline data URI,
+and the gate's style test failed on it: the test collects class names from everything in a
+sheet, so `www.w3.org` read as classes `w3` and `org`. The test now strips `url(...)` before
+collecting, as it already stripped `@import` lines for the same reason (a file extension is
+never a class); a stray `.bogus-rule` still fails it.
+
+Verified: gate green. New journeys: `nativeOverlays.spec.ts` (each check sabotaged as above)
+and `notesClip.spec.ts` (Native has the clip above the edge and uncut, Classic has none; fails
+with `notesClip.css` unloaded). The two notes and library glass journeys now read the pane's
+own background alpha. Screenshots of every surface in Paper and Midnight, before and after,
+and of the clip in both, looked at.

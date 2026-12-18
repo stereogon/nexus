@@ -23,6 +23,12 @@
   border-left: 1px solid var(--border-strong);
 }
 
+/* Focused on opening, so keys go to it and Escape works, but the panel is no control: the
+   ring round a whole panel read as a fault (the user, 2026-12-18). Its controls keep theirs. */
+.side-panel:focus {
+  outline: none;
+}
+
 .side-panel-head {
   display: flex;
   align-items: center;

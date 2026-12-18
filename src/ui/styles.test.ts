@@ -174,10 +174,12 @@ function defined(): Set<string> {
 
   for (const [, sheet] of Object.entries(STYLESHEETS)) {
     // Comments first: `.pane` inside prose is not a definition. Then statement at-rules,
-    // because `@import "./tokens.css"` otherwise contributes a class called `css`.
+    // because `@import "./tokens.css"` otherwise contributes a class called `css`. Then
+    // `url(...)`, for the same reason: the notes' clip is `url("../images/notes-clip.svg")`.
     const rules = sheet
       .replaceAll(/\/\*[\s\S]*?\*\//gu, "")
-      .replaceAll(/@[\w-]+[^;{]*;/gu, "");
+      .replaceAll(/@[\w-]+[^;{]*;/gu, "")
+      .replaceAll(/url\([^)]*\)/gu, "");
 
     for (const found of rules.matchAll(/\.(-?[_a-zA-Z][\w-]*)/gu)) {
       const name = found[1];

@@ -252,6 +252,15 @@ test("in Native the sidebar's toggle sits wholly inside the sidebar", async ({ p
   expect(sidebar.x + sidebar.width - (hide.x + hide.width)).toBeGreaterThanOrEqual(10);
 });
 
+/** A computed colour's alpha, as WebKit writes it: `rgba(r, g, b, a)` or `color(srgb r g b / a)`. */
+function alphaOf(colour: string): number {
+  const slash = /\/\s*([\d.]+)\)$/u.exec(colour);
+  const fourth = /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/u.exec(colour);
+  const found = slash?.[1] ?? fourth?.[1];
+
+  return found === undefined ? 1 : Number(found);
+}
+
 // The user, 2026-12-18: the notes' solid theme surface looked "very different from the
 // app". In Native it is laid over the window's glass at part strength, as the sidebar is.
 test("in Native the notes lie on the window's glass, nothing inside painting over it", async ({ page }) => {
@@ -260,8 +269,11 @@ test("in Native the notes lie on the window's glass, nothing inside painting ove
 
   const notes = page.locator(".notes-pane");
 
-  await expect(notes).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  expect(await notes.evaluate((pane) => Number(getComputedStyle(pane, "::before").opacity))).toBeLessThan(1);
+  // Part strength: the theme's surface mixed with nothing, so the glass shows through.
+  const alpha = alphaOf(await notes.evaluate((pane) => getComputedStyle(pane).backgroundColor));
+
+  expect(alpha).toBeGreaterThan(0);
+  expect(alpha).toBeLessThan(1);
   await expect(notes.locator(".notes-bar")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(notes.locator(".cm-editor")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
@@ -275,7 +287,9 @@ test("in Native the highlights page lies on the glass too, in a light theme as i
 
   const library = page.locator(".panes > .pane.library");
 
-  await expect(library).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   // Light materials are near-white: half strength, so the material still shows.
-  expect(await library.evaluate((pane) => Number(getComputedStyle(pane, "::before").opacity))).toBeLessThanOrEqual(0.5);
+  const alpha = alphaOf(await library.evaluate((pane) => getComputedStyle(pane).backgroundColor));
+
+  expect(alpha).toBeGreaterThan(0);
+  expect(alpha).toBeLessThanOrEqual(0.5);
 });

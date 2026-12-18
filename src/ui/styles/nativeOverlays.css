@@ -1,0 +1,84 @@
+/* Everything that opens over the Native window (2026-12-18): menus, the note's pages, the
+   colour and table menus, the table and chart dialogs, the toast and the screening notice.
+   The user found them still in Classic's solid cards after the window went to glass. One
+   material for all of them, the sheet's: the theme's own surface, nearly opaque, so what
+   they say never depends on the blur behind them. No blur of their own either: a
+   backdrop-filter would make each the containing block of anything fixed inside it. */
+
+:root[data-layout="native"] .pop-menu,
+:root[data-layout="native"] .highlight-menu,
+:root[data-layout="native"] .pages-panel,
+:root[data-layout="native"] .paint-menu,
+:root[data-layout="native"] .heading-list,
+:root[data-layout="native"] .md-table-menu,
+:root[data-layout="native"] .md-table-tools {
+  border: none;
+  border-radius: 14px;
+  background: var(--sheet-glass);
+  box-shadow: var(--sheet-shadow);
+}
+
+/* A Mac menu's rows: shorter, and the one under the pointer or keys in the accent. */
+:root[data-layout="native"] .pop-item {
+  height: 30px;
+}
+
+:root[data-layout="native"] .pop-item.active,
+:root[data-layout="native"] .pop-item:hover,
+:root[data-layout="native"] .pop-item:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:root[data-layout="native"] .pop-item.active .pop-keys,
+:root[data-layout="native"] .pop-item:hover .pop-keys,
+:root[data-layout="native"] .pop-item:focus-visible .pop-keys {
+  color: inherit;
+}
+
+/* The dialogs: a sheet over a light scrim, as Details is. */
+:root[data-layout="native"] .chart-scrim {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+:root[data-layout="native"] .chart-form,
+:root[data-layout="native"] .table-picker {
+  border: none;
+  border-radius: 22px;
+  background: var(--sheet-glass);
+  box-shadow: var(--sheet-shadow);
+}
+
+/* The toast: a glass capsule like the page controls, not Classic's inverted slab. */
+:root[data-layout="native"] .toast {
+  border-radius: 18px;
+  background: var(--sheet-glass);
+  color: var(--text);
+  box-shadow: var(--sheet-shadow);
+}
+
+/* The screening notice: a card under the header, not a strip with an accent edge. */
+:root[data-layout="native"] .viewer > .notice,
+:root[data-layout="native"] .viewer > .notice.attention {
+  margin: 4px 16px 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--sheet-glass);
+  box-shadow: var(--sheet-shadow);
+}
+
+/* The error panel's close, round as every other close in the window. */
+:root[data-layout="native"] .side-panel-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+:root[data-layout="native"] .side-panel-close:hover:not(:disabled) {
+  background: var(--glass-hover);
+}
+
+:root[data-layout="native"] .toast-dismiss {
+  color: var(--text-secondary);
+}

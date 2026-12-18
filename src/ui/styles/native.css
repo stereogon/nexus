@@ -40,7 +40,7 @@
   --native-tint: 0.04;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
   /* Light materials are near-white already: more surface than this reads as a solid. */
-  --pane-glass: 0.5;
+  --pane-glass: 50%;
 }
 
 :root[data-layout="native"][data-scheme="dark"] {
@@ -55,7 +55,7 @@
   --sidebar-selection: rgba(255, 255, 255, 0.1);
   --native-tint: 0.5;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
-  --pane-glass: 0.55;
+  --pane-glass: 55%;
 }
 
 /* The Mac's faces. A chosen Mono still wins: it is the person's, over the layout's. */
@@ -201,6 +201,12 @@
   z-index: 5;
 }
 
+/* The header over all of them: its menus (the page tone's) open down across the notice and
+   find, and were drawn beneath the notice when the two shared a layer (2026-12-18). */
+:root[data-layout="native"] .viewer > .viewer-bar {
+  z-index: 7;
+}
+
 :root[data-layout="native"] .viewer-bar {
   background: transparent;
   border-bottom: none;
@@ -263,13 +269,14 @@
 /* The notes and the highlights page on the window's glass (the user, 2026-12-18: a solid
    theme surface "very different from the app"). The theme's surface is laid over the Mac's material at part
    strength, so the same material shows through as in the sidebar, denser for reading, and
-   the theme's hue is still there. On a layer of its own, not the pane, so the text stays
-   at full strength; no blur, so nothing fixed inside is caught (see the header above). */
+   the theme's hue is still there. Mixed into the pane's own background, so the text stays
+   at full strength. It was a layer under an isolated pane until the user found the table
+   dialog opening beneath the document's header: the isolation shut every dialog and menu
+   the notes open inside the pane's stacking context. No blur, so nothing fixed inside is
+   caught either (see the header above). */
 :root[data-layout="native"] .notes-pane,
 :root[data-layout="native"] .panes > .pane.library {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
+  background: color-mix(in srgb, var(--surface) var(--pane-glass), transparent);
 }
 
 /* Its header and the editor paint the surface too; on the pane's layer, they need not. */
@@ -281,13 +288,3 @@
   background: transparent;
 }
 
-:root[data-layout="native"] .notes-pane::before,
-:root[data-layout="native"] .panes > .pane.library::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--surface);
-  opacity: var(--pane-glass);
-  pointer-events: none;
-}

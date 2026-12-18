@@ -1,0 +1,29 @@
+/* A paper clip on the notes (2026-12-18, the user's idea: "a small clip like thing on top of
+   the notes section"), as if they were clipped to the document beside them. In the theme's
+   accent, plastic-coated, so it changes with the theme; decoration only, so a pseudo-element
+   that nothing reads or clicks. Native only: it stands over the pane's top edge, which
+   needs the window's glass behind it, and the other layouts butt the pane against the bar. */
+:root[data-layout="native"] .notes-pane {
+  /* Its insides are transparent in Native, so nothing needs cutting at the corners, and
+     the clip's top half stands above the edge. */
+  overflow: visible;
+  /* Placed for the clip; no z-index, so the pane opens no stacking context and its dialogs
+     still rise over the document's header (`nativeOverlays.spec.ts`). */
+  position: relative;
+}
+
+:root[data-layout="native"] .notes-pane::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 22px;
+  z-index: 2;
+  width: 16px;
+  height: 34px;
+  transform: rotate(-8deg);
+  background: linear-gradient(100deg, var(--accent) 30%, color-mix(in srgb, var(--accent) 55%, #ffffff) 50%, var(--accent) 70%);
+  -webkit-mask: url("../images/notes-clip.svg") center / contain no-repeat;
+  mask: url("../images/notes-clip.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
