@@ -22,6 +22,11 @@
  *
  * The canvas has no artboard for the editor in either form, so this is designed here on
  * purpose rather than by default, and is recorded in `PROGRESS.md` as owing one.
+ *
+ * *(2026-12-18: the redesign canvas does draw it, in its Native artboards, as a sheet
+ * centred over a dimmed window; the user chose that for the Native layout. `details-sheet`
+ * is the hook for it in `nativeDetails.css`. It stays this same non-modal `aside`: the dim
+ * is drawn, not a wall, and the document behind can still be used.)*
  */
 import { useEffect, useRef, useState } from "react";
 
@@ -90,7 +95,7 @@ export function EditorPanel({
   }, [lecture.directory]);
 
   return (
-    <aside aria-label={lecture.kind === "note" ? "Edit note" : "Edit document"} className="side-panel" ref={panel}>
+    <aside aria-label={lecture.kind === "note" ? "Edit note" : "Edit document"} className="side-panel details-sheet" ref={panel}>
       {/* Headed by the item itself, as the canvas's Details sheet is: with a document open,
           the item being edited is often not the one on screen. */}
       <header className="side-panel-head">

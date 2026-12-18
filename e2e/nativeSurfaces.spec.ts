@@ -22,7 +22,7 @@ test("the ghost stays in Classic, with no drawing", async ({ page }) => {
   await expect(page.locator(".desk-drawing")).toBeHidden();
 });
 
-test("Details floats over the notes in Native rather than narrowing them", async ({ page }) => {
+test("Details is the canvas's centred sheet in Native, over the panes rather than narrowing them", async ({ page }) => {
   await openNexus(page, { ...standardFixture(), layout: "native" });
   await openLecture(page, READING.title);
   const before = await page.locator(".notes-pane").boundingBox();
@@ -32,7 +32,19 @@ test("Details floats over the notes in Native rather than narrowing them", async
   const after = await page.locator(".notes-pane").boundingBox();
 
   expect(after?.width).toBe(before?.width);
-  await expect(page.locator(".side-panel")).toHaveCSS("position", "absolute");
+  // The canvas's sheet (the user's choice, 2026-12-18): centred on the window, 500px wide.
+  await expect(page.locator(".side-panel")).toHaveCSS("position", "fixed");
+  const sheet = await page.locator(".side-panel").boundingBox();
+  const window = page.viewportSize();
+
+  expect(sheet?.width).toBe(500);
+  expect(Math.abs((sheet?.x ?? 0) + (sheet?.width ?? 0) / 2 - (window?.width ?? 0) / 2)).toBeLessThan(1);
+  // Delete… on the buttons' row, at its left.
+  const remove = await page.getByRole("button", { name: /^Delete this/u }).boundingBox();
+  const save = await page.getByRole("button", { name: "Save" }).boundingBox();
+
+  expect(Math.abs((remove?.y ?? 0) - (save?.y ?? 0))).toBeLessThan(1);
+  expect(remove?.x ?? 0).toBeLessThan((sheet?.x ?? 0) + 60);
 });
 
 test("⌘P's chosen row is filled with the accent in Native", async ({ page }) => {

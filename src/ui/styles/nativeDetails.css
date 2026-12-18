@@ -124,11 +124,55 @@
   font-size: 13px;
 }
 
-/* Delete apart, with no rule above it: a quiet red word under the buttons. */
+/* Delete… at the left of the buttons' row, as the canvas has it. It is outside the form, so
+   it is laid there rather than moved there; while it asks to confirm, its question and
+   buttons take their own place under the form. */
 :root[data-layout="native"] .side-panel .editor-delete {
   margin-top: 16px;
   padding-top: 0;
   border-top: none;
+}
+
+:root[data-layout="native"] .details-sheet .editor-delete:not(:has(p)) {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  margin: 0;
+}
+
+:root[data-layout="native"] .details-sheet button.editor-delete-start {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* The sheet itself (the user chose the canvas's, 2026-12-18): centred, 500px, 70px from
+   the window's top, over a light dim. The dim is the sheet's own shadow, so it is drawn and
+   not a wall: the panel stays the same non-modal aside it is in every layout. */
+:root[data-layout="native"] .side-panel.details-sheet {
+  position: fixed;
+  top: 70px;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: 500px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 90px);
+  box-sizing: border-box;
+  padding: 22px 22px 20px;
+  border-radius: 24px;
+  box-shadow: var(--sheet-shadow), 0 0 0 100vmax rgba(0, 0, 0, 0.16);
+}
+
+/* Escape and Cancel close the sheet; the canvas draws no ✕ on it. */
+:root[data-layout="native"] .details-sheet .side-panel-close {
+  display: none;
 }
 
 :root[data-layout="native"] .side-panel-head h2.details-title {

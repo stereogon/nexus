@@ -753,6 +753,27 @@ Journeys check that Details' label and value share a row with the value right-al
 unfilled, that Cancel comes before Save, and that the toggle lies inside the sidebar, 10px or
 more from its side. Screenshots of the corner (hovered) and of Details, looked at.
 
+**Decision, same day: Details is the canvas's centred sheet in Native.** The user: "i don't
+think the edit page looks like the design we decided." The canvas draws Details as a sheet
+centred over a dimmed window: 500px wide, 70px from the top, 24px corners, with Delete…,
+Cancel and Save on one row. `EditorPanel` had been a panel at the side on purpose, so the
+document stays readable while its title and number are copied off it. Asked which Native
+should use, the user chose the canvas's sheet.
+
+Done in CSS on a `details-sheet` class. The dim is the sheet's own spread shadow (0.16
+black), so it is drawn, not a wall: the panel is still the non-modal `aside` it is in every
+layout, with no focus trap. Escape and Cancel close it, and the ✕ is hidden, as the canvas
+draws none. Delete… is laid at the left of the buttons' row. While it asks to confirm, its
+question and buttons take their own place under the form (`:has(p)`).
+
+Still not the canvas's: the header has the item's icon, not a page thumbnail. The meta line
+says what and where, not the format and page count. Tags are a comma-separated field, not
+capsules. Each needs data or a control, not a style.
+
+The Details journey now checks the sheet is fixed, 500px, centred on the window, with
+Delete… level with Save at the sheet's left. Screenshots of the sheet and of its delete
+confirmation, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one
