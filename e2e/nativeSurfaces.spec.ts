@@ -180,3 +180,23 @@ test("in Native the document's header shows its glass only once the pages are sc
   });
   await expect.poll(edge).toBe(0);
 });
+
+// The user, 2026-12-18: the sidebar's toggle, New, and the foot's buttons "just do not fit"
+// -- Classic's square bordered hover and a solid accent square. The canvas draws plain
+// round icons.
+test("in Native the sidebar's buttons are plain round icons, as the canvas draws them", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+
+  const hide = page.getByRole("button", { name: "Hide sidebar" });
+
+  await hide.hover();
+  await expect(hide).toHaveCSS("border-radius", "50%");
+  await expect(hide).toHaveCSS("border-top-style", "none");
+
+  const make = page.locator("button.new-button");
+
+  await expect(make).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(make).toHaveCSS("border-radius", "50%");
+  await expect(page.locator(".sidebar-foot button.settings-control")).toHaveCSS("border-radius", "50%");
+});

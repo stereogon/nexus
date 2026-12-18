@@ -208,3 +208,41 @@
 :root[data-layout="native"] .page-controls button.page-fit[aria-pressed="true"] {
   color: var(--accent);
 }
+
+/* The sidebar's own buttons -- its toggle, New, the library and Settings at its foot -- as
+   the canvas draws them (2026-12-18): plain round icons, no fill and no border, the icon in
+   the secondary grey, a soft fill on hover. Classic's square, bordered hover and the solid
+   accent New read as another app's parts on the glass, the user found. New is 28px where the
+   canvas draws 22, so it stays an easy target beside the vault's name. */
+:root[data-layout="native"] .window-bar-lead > button.chrome-icon,
+:root[data-layout="native"] .sidebar-foot button.chrome-icon,
+:root[data-layout="native"] .sidebar-rail button.chrome-icon,
+:root[data-layout="native"] button.new-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  filter: none;
+}
+
+:root[data-layout="native"] button.new-button {
+  width: 28px;
+  height: 28px;
+}
+
+:root[data-layout="native"] .window-bar-lead > button.chrome-icon:hover:not(:disabled),
+:root[data-layout="native"] .sidebar-foot button.chrome-icon:hover:not(:disabled),
+:root[data-layout="native"] .sidebar-rail button.chrome-icon:hover:not(:disabled),
+:root[data-layout="native"] button.new-button:hover:not(:disabled) {
+  background: var(--glass-hover);
+  color: var(--text);
+  filter: none;
+}
+
+:root[data-layout="native"] .sidebar-foot button.chrome-icon[aria-pressed="true"],
+:root[data-layout="native"] .sidebar-rail button.chrome-icon[aria-pressed="true"] {
+  background: transparent;
+  color: var(--accent);
+}

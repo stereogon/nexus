@@ -717,6 +717,18 @@ solid chrome at 0.85 is gone from it. A journey checks opacity 0 at rest, 1 scro
 again at the top. Screenshots in Midnight show both states. The harness draws no blur
 (above), so the scrolled shot shows page text sharp under the title; the app blurs it.
 
+**2026-12-18 · Native: the sidebar's buttons as the canvas draws them**
+The user, with a screenshot of the hovered sidebar toggle (a white box with a border) beside
+the solid accent +: "this button just does not fit with the rest of the style, same goes for
+the highlight and the settings button." Those were Classic's: `chrome-icon`'s square,
+bordered hover and `new-button`'s accent square. The canvas draws the toggle and New as
+`gbtn`: round, transparent, no border, the icon in the secondary grey, a soft fill on hover.
+In Native the toggle, New, and the foot's library and Settings now take that look (32px; New
+28px, where the canvas draws 22, so it stays an easy target). A pressed foot button shows
+the accent colour, with no fill. A journey checks the toggle's shape and border on hover,
+New's lack of fill, and Settings' shape. Screenshots of the sidebar's top (hovered) and
+foot, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one
