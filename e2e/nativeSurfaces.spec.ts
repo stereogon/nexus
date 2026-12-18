@@ -200,3 +200,41 @@ test("in Native the sidebar's buttons are plain round icons, as the canvas draws
   await expect(make).toHaveCSS("border-radius", "50%");
   await expect(page.locator(".sidebar-foot button.settings-control")).toHaveCSS("border-radius", "50%");
 });
+
+// The user, 2026-12-18, of Details' stacked, boxed fields: it "doesn't look right". The
+// canvas's sheet is one grouped list, label at the left and value at the right, unboxed.
+test("in Native Details is a grouped list: each label beside its value, no box round it", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+  await page.getByRole("button", { name: `Edit ${READING.title}` }).click({ force: true });
+
+  const title = page.locator(".side-panel label.field").first();
+  const label = await title.locator("span").boundingBox();
+  const value = await title.locator("input").boundingBox();
+
+  // Side by side on one row, the value to the right.
+  expect(Math.abs((label?.y ?? 0) + (label?.height ?? 0) / 2 - ((value?.y ?? 0) + (value?.height ?? 0) / 2))).toBeLessThan(2);
+  expect(value?.x ?? 0).toBeGreaterThan((label?.x ?? 0) + (label?.width ?? 0));
+  await expect(title.locator("input")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(title.locator("input")).toHaveCSS("text-align", "right");
+  // Cancel before Save, as the Mac orders a sheet's buttons.
+  const cancel = await page.getByRole("button", { name: "Cancel" }).boundingBox();
+  const save = await page.getByRole("button", { name: "Save" }).boundingBox();
+
+  expect(cancel?.x ?? 0).toBeLessThan(save?.x ?? 0);
+});
+
+// The user, 2026-12-18: the toggle's circle was "outgrowing the sidebar panel".
+test("in Native the sidebar's toggle sits wholly inside the sidebar", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  const sidebar = await page.locator(".sidebar").boundingBox();
+  const hide = await page.getByRole("button", { name: "Hide sidebar" }).boundingBox();
+
+  if (sidebar === null || hide === null) {
+    throw new Error("The sidebar or its toggle is not laid out.");
+  }
+
+  expect(hide.y).toBeGreaterThanOrEqual(sidebar.y + 2);
+  // Clear of the 16px corner: its right edge at least 10px in from the sidebar's.
+  expect(sidebar.x + sidebar.width - (hide.x + hide.width)).toBeGreaterThanOrEqual(10);
+});

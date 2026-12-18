@@ -103,8 +103,8 @@
    material shows through it. */
 :root[data-layout="native"] .sidebar {
   position: relative;
-  margin: -32px 0 var(--native-gap) var(--native-gap);
-  padding-top: 32px;
+  margin: -36px 0 var(--native-gap) var(--native-gap);
+  padding-top: 36px;
   border: none;
   border-radius: var(--native-radius);
   background: var(--sidebar-glass);
@@ -125,8 +125,8 @@
      wide enough for the window's buttons to sit on it -- so hiding and showing changes only
      the width, never the top (the user, 2026-12-17: it "jumps"). */
   flex-basis: 72px;
-  margin: -32px var(--native-gap) var(--native-gap) var(--native-gap);
-  padding-top: 44px;
+  margin: -36px var(--native-gap) var(--native-gap) var(--native-gap);
+  padding-top: 48px;
   border: none;
   border-radius: 14px;
   background: var(--sidebar-glass);
@@ -237,7 +237,9 @@
   box-sizing: border-box;
   width: var(--sidebar-basis);
   margin-left: var(--native-gap);
-  padding-right: 8px;
+  /* Clear of the sidebar's 16px corner: a 28px toggle whose middle is level with the
+     window's buttons, 4px under the sidebar's top and 10px in from its side. */
+  padding-right: 10px;
   justify-content: flex-end;
 }
 

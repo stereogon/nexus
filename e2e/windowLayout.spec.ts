@@ -85,7 +85,10 @@ test("choosing Native floats the sidebar into the bar, draws glass, and uses the
   const sidebar = await page.locator(".sidebar").boundingBox();
   const bar = await page.locator(".window-bar").boundingBox();
 
-  expect(sidebar?.y ?? 0).toBe(8);
+  // 4px from the top, not the canvas's 8 (2026-12-18): the window's buttons sit where
+  // `trafficLightPosition` puts them in the 40px bar, and the toggle level with them only
+  // fits inside the sidebar's corner with the sidebar this high. 8px from the side.
+  expect(sidebar?.y ?? 0).toBe(4);
   expect(sidebar?.x ?? 0).toBe(8);
   expect(sidebar?.y ?? 0).toBeLessThan((bar?.y ?? 0) + (bar?.height ?? 0));
   // The bar's toggle stays clickable over the sidebar beneath it.

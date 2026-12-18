@@ -729,6 +729,30 @@ the accent colour, with no fill. A journey checks the toggle's shape and border 
 New's lack of fill, and Settings' shape. Screenshots of the sidebar's top (hovered) and
 foot, looked at.
 
+**2026-12-18 · Native: Details as the canvas's sheet; the toggle inside its corner**
+*Details.* The user, of the Details sheet's stacked fields in cream boxes: it "doesn't look
+right". The canvas's sheet is one grouped list: 44px rows, the label at the left (70px,
+secondary grey), the value at the right with no box, hairlines between rows. Under the list
+come the hint, then Cancel and Save as pills at the right, Cancel first as the Mac orders
+them. `nativeDetails.css` does this in CSS alone; the form is the same in every layout. A
+focused field shows the accent on its label rather than a ring round the value. The offer to
+take a number out of the title moves under the group, so the group stays whole. The group's
+ends are found as the first and last `label.field`, which holds whatever else sits between
+them in the form. Delete stays under the buttons, a red word with no rule above it. The
+canvas puts it on the buttons' row, but it is outside the form and its confirm grows in
+place, so moving it there is a markup change not made here. Tags remain a comma-separated
+field; the canvas's tag capsules are a control, not a style.
+
+*The toggle.* The user: the toggle's circle was "outgrowing the sidebar panel". It was 32px,
+centred in the 40px bar, so it began at y=4 while the sidebar began at y=8, and it crossed
+the sidebar's top edge and corner. The sidebar and rail now rise to 4px from the window's
+top. The toggle is 28px, level with the window's buttons, 2px under the sidebar's top and
+10px in from its side, clear of the 16px corner.
+
+Journeys check that Details' label and value share a row with the value right-aligned and
+unfilled, that Cancel comes before Save, and that the toggle lies inside the sidebar, 10px or
+more from its side. Screenshots of the corner (hovered) and of Details, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

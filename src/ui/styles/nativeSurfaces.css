@@ -136,21 +136,7 @@
   backdrop-filter: blur(40px) saturate(180%);
 }
 
-:root[data-layout="native"] .side-panel .editor {
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--group);
-  box-shadow: 0 0 0 0.5px var(--border);
-}
-
-/* The hint goes under the buttons, not squeezed beside them. */
-:root[data-layout="native"] .editor-actions {
-  flex-wrap: wrap;
-}
-
-:root[data-layout="native"] .editor-actions .hint {
-  flex: 1 0 100%;
-}
+/* The editor inside it is `nativeDetails.css`. */
 
 :root[data-layout="native"] .side-panel button[type="submit"],
 :root[data-layout="native"] .side-panel button.secondary,

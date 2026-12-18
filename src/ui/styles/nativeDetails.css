@@ -1,0 +1,137 @@
+/* The Native layout's Details editor, as the canvas's Details sheet draws it (2026-12-18).
+   The fields are one grouped list: 44px rows, the label at the left and the value at the
+   right with no box of its own, a hairline between rows. Under the group, the hint, then
+   Cancel and Save as pills at the right. The user found the stacked, cream-boxed fields of
+   the first pass did not look right. CSS only: the form is the same in every layout. */
+
+:root[data-layout="native"] .side-panel .editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 12px;
+}
+
+:root[data-layout="native"] .side-panel .field {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--group);
+  box-shadow: 0 0 0 0.5px var(--border);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+:root[data-layout="native"] .side-panel label.field:not(:first-of-type) {
+  border-top: 0.5px solid var(--border);
+}
+
+/* The fields are the form's only labels, so first and last of type are the group's ends,
+   whatever else sits between them in the form. */
+:root[data-layout="native"] .side-panel label.field:first-of-type {
+  border-radius: 12px 12px 0 0;
+}
+
+:root[data-layout="native"] .side-panel label.field:last-of-type {
+  border-radius: 0 0 12px 12px;
+}
+
+:root[data-layout="native"] .side-panel .field > span {
+  flex: 0 0 70px;
+  color: var(--text-secondary);
+}
+
+/* The label takes the accent while its field has focus, so focus is still shown without a
+   box round the value. */
+:root[data-layout="native"] .side-panel .field:focus-within > span {
+  color: var(--accent);
+}
+
+:root[data-layout="native"] .side-panel .field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: right;
+  outline: none;
+}
+
+:root[data-layout="native"] .side-panel .field select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: 26px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: none;
+  border-radius: 13px;
+  background: var(--glass-hover);
+}
+
+/* The offer to take a number out of the title goes under the group, not inside it. */
+:root[data-layout="native"] .side-panel .editor-offer {
+  order: 1;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* The hint under the group, then Cancel and Save at the right. */
+:root[data-layout="native"] .side-panel .editor-actions {
+  order: 2;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+:root[data-layout="native"] .side-panel .editor-actions .hint {
+  order: -1;
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 0 14px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+:root[data-layout="native"] .side-panel .editor-offer,
+:root[data-layout="native"] .side-panel .editor-actions button.secondary {
+  border: none;
+  background: var(--glass-hover);
+  color: var(--text);
+}
+
+:root[data-layout="native"] .side-panel .editor-actions button.secondary {
+  order: 1;
+  border: none;
+  background: var(--glass-hover);
+  color: var(--text);
+}
+
+:root[data-layout="native"] .side-panel .editor-actions button[type="submit"] {
+  order: 2;
+  font-weight: 600;
+}
+
+:root[data-layout="native"] .side-panel button[type="submit"],
+:root[data-layout="native"] .side-panel button.secondary,
+:root[data-layout="native"] .side-panel button.danger {
+  height: 32px;
+  font-size: 13px;
+}
+
+/* Delete apart, with no rule above it: a quiet red word under the buttons. */
+:root[data-layout="native"] .side-panel .editor-delete {
+  margin-top: 16px;
+  padding-top: 0;
+  border-top: none;
+}
+
+:root[data-layout="native"] .side-panel-head h2.details-title {
+  font-size: 17px;
+  font-weight: 700;
+}
