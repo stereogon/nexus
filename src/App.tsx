@@ -146,7 +146,12 @@ export function App() {
 
   return (
     <div className="app">
-      <WindowBar onSearch={searching.show} onToggleSidebar={sidebar.toggle} sidebarShown={sidebar.shown} />
+      <WindowBar
+        onSearch={searching.show}
+        onToggleSidebar={sidebar.toggle}
+        sidebarShown={sidebar.shown}
+        sidebarWidth={sidebarSizing.width}
+      />
 
       <div className="panes" data-sidebar={sidebar.shown ? "shown" : "hidden"} ref={panes}>
         {sidebar.shown && (

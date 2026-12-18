@@ -133,3 +133,29 @@ test("the document lies on the window's glass in Native, with no card of its own
   await expect(page.locator(".viewer-bed")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(page.locator(".viewer")).toHaveCSS("box-shadow", "none");
 });
+
+// The user, 2026-12-17: the toggle was "not at the right place", and the sidebar "jumps"
+// between a full-height panel and a shorter rail. The canvas puts the toggle at the right
+// end of the sidebar's top row; hidden, the rail keeps the sidebar's top.
+test("in Native the sidebar's toggle is on its top row, and hiding it keeps its top", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+
+  const sidebar = await page.locator(".sidebar").boundingBox();
+  const hide = await page.getByRole("button", { name: "Hide sidebar" }).boundingBox();
+
+  if (sidebar === null || hide === null) {
+    throw new Error("The sidebar or its toggle is not laid out.");
+  }
+
+  // Inside the sidebar, at its right end, in its top 44px.
+  expect(sidebar.x + sidebar.width - (hide.x + hide.width)).toBeGreaterThanOrEqual(4);
+  expect(sidebar.x + sidebar.width - (hide.x + hide.width)).toBeLessThanOrEqual(12);
+  expect(hide.y + hide.height).toBeLessThanOrEqual(sidebar.y + 44);
+
+  await page.getByRole("button", { name: "Hide sidebar" }).click();
+  const rail = await page.locator(".sidebar-rail").boundingBox();
+
+  expect(rail?.y).toBe(sidebar.y);
+  expect(rail?.height).toBe(sidebar.height);
+});

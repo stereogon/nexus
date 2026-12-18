@@ -7,7 +7,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 
-import { READING } from "./fixture";
+import { READING, standardFixture } from "./fixture";
 import { bed, dragAcross, openLecture, openNexus, pageField, settleOn, textOn } from "./nexus";
 
 const MENU = { name: "Highlight as" } as const;
@@ -139,6 +139,76 @@ test("the menu stays inside the window for text at the right margin", async ({ p
 
   expect(menu.x).toBeGreaterThanOrEqual(0);
   expect(menu.x + menu.width).toBeLessThanOrEqual(window.width);
+});
+
+test("at the window's right edge the menu moves left whole, its actions on one line", async ({ page }) => {
+  // Reported 2026-12-17 with a screenshot: notes hidden, so the page ran to the window's
+  // edge, and the menu opened there squeezed -- "Sticky note" and "Link to notes" wrapped
+  // onto two lines and it ran past the page. A fixed box shrinks to the room left of its
+  // anchor, and the squeezed width was what the placement measured. A narrower window, as
+  // in the report, so the word's right edge is near the window's.
+  await page.setViewportSize({ width: 960, height: 800 });
+  // Reported in the Native layout, where it reproduces: opened afresh in it.
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+  await page.getByRole("button", { name: "Notes", exact: true }).click();
+  // Hiding the notes re-fits the pages; jumping before that ends lands on a page that then
+  // moves. A condition, not a pause: the first page's width unchanged between two polls.
+  let width = -1;
+
+  await expect
+    .poll(async () => {
+      const now = (await page.getByLabel("Page 1", { exact: true }).boundingBox())?.width ?? -2;
+      const steady = now === width;
+
+      width = now;
+
+      return steady;
+    })
+    .toBe(true);
+  await pageField(page).fill("2");
+  await settleOn(page, 2);
+
+  await dragAcross(page, textOn(page, 2).filter({ hasText: "Margin" }));
+  // An existing highlight's menu, as reported: its Sticky note and Remove make it the wide one.
+  await page.getByRole("group", MENU).getByRole("button", { name: "Key concept" }).click();
+  // Opened afresh, not carried over from the selection's menu: measured where it first
+  // lands, at the highlight's badge by the window's edge.
+  // Scrolling closes it; then back to the page, still.
+  await bed(page).hover();
+  await page.mouse.wheel(0, 900);
+  await expect(page.getByRole("group", MENU)).toHaveCount(0);
+  await pageField(page).fill("2");
+  await settleOn(page, 2);
+  await page.getByRole("button", { name: /^Key concept: Margin/u }).click();
+
+  const menu = page.getByRole("group", MENU);
+  await expect(menu.getByRole("button", { name: "Remove" })).toBeVisible();
+  const box = await menu.boundingBox();
+  const window = page.viewportSize();
+
+  if (box === null || window === null) {
+    throw new Error("The menu is not laid out.");
+  }
+
+  expect(box.x + box.width).toBeLessThanOrEqual(window.width);
+  // One row: each action's words on a single line. Not the button's height, which is fixed,
+  // so wrapped words spill out of it without changing its box.
+  const lines = await menu.locator(".highlight-link").evaluateAll((actions) =>
+    actions.map((action) => {
+      const words = document.createRange();
+
+      words.selectNodeContents(action);
+
+      // A line is a run of boxes whose tops lie within 8px: the ⌘L hint, in another face,
+      // sits a pixel or two off the label on the same line.
+      const tops = [...words.getClientRects()].map((rect) => rect.top).sort((a, b) => a - b);
+
+      return tops.filter((top, index) => index === 0 || top - (tops[index - 1] ?? top) > 8).length;
+    }),
+  );
+
+  expect(lines).toEqual([1, 1]);
 });
 
 test("the Remove menu stays inside the window for a highlight at the right margin", async ({

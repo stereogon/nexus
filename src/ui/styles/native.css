@@ -121,7 +121,12 @@
 }
 
 :root[data-layout="native"] .sidebar-rail {
-  margin: 0 var(--native-gap) var(--native-gap) var(--native-gap);
+  /* Hidden, the sidebar leaves a rail of the same height, rising into the bar as it does,
+     wide enough for the window's buttons to sit on it -- so hiding and showing changes only
+     the width, never the top (the user, 2026-12-17: it "jumps"). */
+  flex-basis: 72px;
+  margin: -32px var(--native-gap) var(--native-gap) var(--native-gap);
+  padding-top: 44px;
   border: none;
   border-radius: 14px;
   background: var(--sidebar-glass);
@@ -221,4 +226,20 @@
   margin-top: -52px;
   padding-top: 76px;
   background: transparent;
+}
+
+/* The toggle, as the canvas draws it: at the right end of the sidebar's top row, the
+   window's buttons at the left of that row (2026-12-17). The lead is as wide as the sidebar
+   (a dragged width comes inline, from `WindowBar`) and starts where it does. Hidden, it sits
+   just past the rail, as Finder's does. */
+:root[data-layout="native"] .window-bar[data-sidebar="shown"] .window-bar-lead {
+  box-sizing: border-box;
+  width: var(--sidebar-basis);
+  margin-left: var(--native-gap);
+  padding-right: 8px;
+  justify-content: flex-end;
+}
+
+:root[data-layout="native"] .window-bar[data-sidebar="hidden"] .window-bar-lead {
+  padding-left: calc(72px + 2 * var(--native-gap) + 4px);
 }

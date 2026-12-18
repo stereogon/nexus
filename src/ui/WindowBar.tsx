@@ -6,23 +6,33 @@
  * had to make room under the window's buttons.
  *
  * The bar is where the window is dragged from; its controls are not.
+ *
+ * In the Native layout the toggle sits at the right end of the sidebar's top row, as the
+ * canvas draws it (2026-12-17), so the bar is told the sidebar's width: a dragged one, or
+ * `null` for the stylesheet's.
  */
 import { SearchIcon, SidebarIcon } from "./icons";
 
 export function WindowBar({
   sidebarShown,
+  sidebarWidth,
   onToggleSidebar,
   onSearch,
 }: {
   readonly sidebarShown: boolean;
+  readonly sidebarWidth: number | null;
   readonly onToggleSidebar: () => void;
   readonly onSearch: () => void;
 }) {
   const toggle = sidebarShown ? "Hide sidebar" : "Show sidebar";
 
   return (
-    <header className="window-bar" data-tauri-drag-region="">
-      <div className="window-bar-lead" data-tauri-drag-region="">
+    <header className="window-bar" data-sidebar={sidebarShown ? "shown" : "hidden"} data-tauri-drag-region="">
+      <div
+        className="window-bar-lead"
+        data-tauri-drag-region=""
+        style={sidebarShown && sidebarWidth !== null ? { width: sidebarWidth } : undefined}
+      >
         <button aria-label={toggle} className="chrome-icon" onClick={onToggleSidebar} title={toggle} type="button">
           <SidebarIcon />
         </button>

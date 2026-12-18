@@ -5,8 +5,13 @@
  * tweak no longer involves opening a stylesheet that also knows about PDF text layers.
  */
 
+:root {
+  /* The sidebar's width until one is dragged; the Native window bar lines up with it. */
+  --sidebar-basis: 260px;
+}
+
 .sidebar {
-  flex: 0 0 260px;
+  flex: 0 0 var(--sidebar-basis);
   min-width: 0;
   box-sizing: border-box;
   display: flex;

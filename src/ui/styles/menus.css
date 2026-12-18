@@ -80,6 +80,11 @@
   box-shadow:
     0 12px 32px rgba(30, 20, 10, 0.16),
     0 0 0 1px rgba(0, 0, 0, 0.05);
+  /* One row, always (2026-12-17). A fixed box shrinks to the room right of where it opens,
+     so near the window's edge "Sticky note" and "Link to notes" wrapped, and that squeezed
+     width was what `placeMenu` measured -- so it never moved the bar left. Unwrapped, it
+     measures its own width and is moved left whole. */
+  white-space: nowrap;
 }
 
 .highlight-bar .highlight-pick {

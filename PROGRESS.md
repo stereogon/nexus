@@ -681,6 +681,31 @@ reruns of that file passed, so it is a **flaky test, not yet diagnosed**: the Me
 sometimes misses its wait under full-suite load. Not papered over with a retry or a longer
 timeout (§4); it wants its cause found. Commits since are chained with `&&`.
 
+**2026-12-17 · The highlight bar on one line; Native's sidebar toggle where the canvas has it**
+*The highlight bar.* The user sent a screenshot: at the window's right edge the bar had
+"Sticky note" and "Link to notes" wrapped onto two lines and ran past the page. A
+`position: fixed` box shrinks to the room right of where it opens, and that squeezed width
+was what `placeMenu` measured, so it never moved the bar left. The bar is now
+`white-space: nowrap`: it measures its real width and is moved left whole. A journey
+marks the right-margin word in a 960px Native window with the notes hidden, then scrolls
+away and back so the highlight's own menu opens afresh at its badge. It checks that the bar
+fits and that each action's words sit on one line. It counts the lines of text, not the
+button's height: that height is fixed, so wrapped words spill out without changing the box.
+Without the fix it reads two lines each; with it, one. Two earlier drafts of this journey
+passed without the fix and proved nothing: one opened a fresh selection's narrower menu, and
+one compared button heights. That journey also showed `settleOn` assumed the bed's 24px top
+padding; Native's is 76px (pages scroll under the header). It now reads the padding.
+
+*The sidebar toggle.* The user: the toggle "is not at the right place", and the sidebar
+"jumps" between full height when shown and a shorter panel when hidden. The canvas puts Hide
+sidebar at the right end of the sidebar's top row, the window's buttons at the left of it.
+In Native the window bar's lead is now as wide as the sidebar and ends the toggle 8px inside
+its right edge. The bar is told a dragged width (`WindowBar`'s `sidebarWidth`); otherwise
+it uses `--sidebar-basis`, the one 260px the sidebar itself uses. Hidden, the rail rises
+into the bar exactly as the sidebar does, 72px wide so the window's buttons sit on it, and
+the toggle sits just past it, as Finder's does. Showing and hiding changes only the width.
+A journey checks the toggle's place and that the rail keeps the sidebar's top and height.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

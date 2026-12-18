@@ -108,11 +108,13 @@ export async function settleOn(page: Page, number: number): Promise<void> {
     .poll(async () => {
       const top = (await sheet.boundingBox())?.y;
       const bedTop = (await bed(page).boundingBox())?.y;
+      // The bed's own top padding sits between its edge and the first pixel of a page; read,
+      // not assumed, since the Native layout deepens it so pages scroll under its header.
+      const padding = await bed(page).evaluate((element) => parseFloat(getComputedStyle(element).paddingTop));
 
-      return top === undefined || bedTop === undefined ? Number.POSITIVE_INFINITY : top - bedTop;
+      return top === undefined || bedTop === undefined ? Number.POSITIVE_INFINITY : top - bedTop - padding;
     })
-    // The bed's own top padding sits between its edge and the first pixel of a page.
-    .toBeLessThan(32);
+    .toBeLessThan(8);
   // Then still: unchanged across two animation frames, so the last pixels of a glide are
   // not mistaken for its end.
   await expect
