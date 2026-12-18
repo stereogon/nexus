@@ -264,3 +264,17 @@ test("in Native the notes lie on the window's glass, nothing inside painting ove
   await expect(notes.locator(".notes-bar")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(notes.locator(".cm-editor")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
+
+// The user, 2026-12-18: "the highlight page also needs this", and in light themes too.
+test("in Native the highlights page lies on the glass too, in a light theme as in a dark", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+  await expect(page.locator("html")).toHaveAttribute("data-scheme", "light");
+  await page.getByRole("button", { name: /Highlights|Library/u }).first().click();
+
+  const library = page.locator(".panes > .pane.library");
+
+  await expect(library).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  // Light materials are near-white: half strength, so the material still shows.
+  expect(await library.evaluate((pane) => Number(getComputedStyle(pane, "::before").opacity))).toBeLessThanOrEqual(0.5);
+});

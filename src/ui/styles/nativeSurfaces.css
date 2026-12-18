@@ -219,3 +219,13 @@
   background: var(--glass);
   box-shadow: var(--glass-shadow);
 }
+
+/* The highlights page's way back: a glass pill like the chips beside it, not Classic's solid
+   button on the glass (2026-12-18). */
+:root[data-layout="native"] .library-head button.secondary {
+  border: 0.5px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  color: var(--text);
+}
