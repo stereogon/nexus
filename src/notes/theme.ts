@@ -25,7 +25,9 @@ const editorTheme = EditorView.theme({
     flex: "1 1 auto",
     minWidth: "0",
     color: "var(--text)",
-    backgroundColor: "var(--surface)",
+    // A token, not the surface itself, so a layout can lay the notes on something else
+    // (Native lays them on the window's glass, 2026-12-18).
+    backgroundColor: "var(--editor-ground)",
   },
   "&.cm-focused": { outline: "none" },
   // A thin, quiet scrollbar, as the window's lists have (`shell.css`), rather than a full

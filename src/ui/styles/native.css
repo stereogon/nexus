@@ -39,6 +39,7 @@
      user asked for more of the glass at a fifth and again at a tenth (2026-12-17). */
   --native-tint: 0.04;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
+  --notes-glass: 0.78;
 }
 
 :root[data-layout="native"][data-scheme="dark"] {
@@ -53,6 +54,7 @@
   --sidebar-selection: rgba(255, 255, 255, 0.1);
   --native-tint: 0.5;
   --sidebar-edge: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  --notes-glass: 0.55;
 }
 
 /* The Mac's faces. A chosen Mono still wins: it is the person's, over the layout's. */
@@ -255,4 +257,34 @@
   :root[data-layout="native"] .viewer-bar::before {
     transition: none;
   }
+}
+
+/* The notes on the window's glass (the user, 2026-12-18: a solid theme surface "very
+   different from the app"). The theme's surface is laid over the Mac's material at part
+   strength, so the same material shows through as in the sidebar, denser for reading, and
+   the theme's hue is still there. On a layer of its own, not the pane, so the text stays
+   at full strength; no blur, so nothing fixed inside is caught (see the header above). */
+:root[data-layout="native"] .notes-pane {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* Its header and the editor paint the surface too; on the pane's layer, they need not. */
+:root[data-layout="native"] .notes-pane {
+  --editor-ground: transparent;
+}
+
+:root[data-layout="native"] .notes-pane > .notes-bar {
+  background: transparent;
+}
+
+:root[data-layout="native"] .notes-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  opacity: var(--notes-glass);
+  pointer-events: none;
 }

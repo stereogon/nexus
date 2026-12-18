@@ -15,6 +15,11 @@
   display: flex;
 }
 
+:root {
+  /* What the notes' editor is drawn on (`src/notes/theme.ts`); Native clears it. */
+  --editor-ground: var(--surface);
+}
+
 .notes-pane {
   flex: 0 0 40%;
   min-width: 300px;

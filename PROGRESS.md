@@ -774,6 +774,24 @@ The Details journey now checks the sheet is fixed, 500px, centred on the window,
 Delete… level with Save at the sheet's left. Screenshots of the sheet and of its delete
 confirmation, looked at.
 
+**2026-12-18 · Native: the notes on the window's glass**
+The user: the rest "looks pretty good", but the notes' background is "too different from …
+the other thing's colour … is there a way to make it look like part of the app". The notes
+pane was the theme's solid surface (Midnight's navy) among the Mac's grey glass. The canvas
+draws the notes on a solid too, though in the Mac's own neutral, so this departs from it at
+the user's asking. In Native the pane is transparent, and the theme's surface is laid on a
+`::before` at `--notes-glass`: 0.78 in light themes, 0.55 in dark. The same material shows
+through as in the sidebar, denser for reading, and the theme's hue stays. The header and
+CodeMirror's editor painted the surface again over it; both are clear in Native. The
+editor's fill now comes from a token, `--editor-ground` (the surface by default, set in
+`notes.css`, read by `src/notes/theme.ts`), which Native clears inside the notes pane. The
+first try targeted CodeMirror's `.cm-editor` class, and the style test refused it as a class
+no component of ours uses. The token is the honest route. No
+blur on the layer, so nothing fixed inside is caught. A journey checks the pane, its header
+and the editor have no fill of their own and the layer is under full strength. Screenshots
+in Midnight and Paper over the stand-in desktop, looked at. The stand-in is far brighter
+than a real one, and the harness draws no material.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

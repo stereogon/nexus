@@ -250,3 +250,17 @@ test("in Native the sidebar's toggle sits wholly inside the sidebar", async ({ p
   // Clear of the 16px corner: its right edge at least 10px in from the sidebar's.
   expect(sidebar.x + sidebar.width - (hide.x + hide.width)).toBeGreaterThanOrEqual(10);
 });
+
+// The user, 2026-12-18: the notes' solid theme surface looked "very different from the
+// app". In Native it is laid over the window's glass at part strength, as the sidebar is.
+test("in Native the notes lie on the window's glass, nothing inside painting over it", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+
+  const notes = page.locator(".notes-pane");
+
+  await expect(notes).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  expect(await notes.evaluate((pane) => Number(getComputedStyle(pane, "::before").opacity))).toBeLessThan(1);
+  await expect(notes.locator(".notes-bar")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(notes.locator(".cm-editor")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
