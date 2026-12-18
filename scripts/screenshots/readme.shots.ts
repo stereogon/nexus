@@ -1,11 +1,15 @@
 /**
- * The README's screenshots, drawn from the sample fixture into `docs/screenshots/`.
+ * The README's screenshots, drawn from the sample fixture into `docs/screenshots/`: the Native
+ * layout in the Lagoon theme, every one (the user, 2026-12-18). Lagoon has no dark form, so
+ * the dark workspace that was here gave its place to the highlights page. Each is laid into
+ * a poster (`poster.html`) under a headline, to be the README's marketing pictures.
  */
 import { expect, test, type Page } from "@playwright/test";
 
 import type { Annotation } from "../../src/ipc/annotations";
 import { READING, standardFixture } from "../../e2e/fixture";
 import { openLecture, openNexus } from "../../e2e/nexus";
+import { poster } from "./poster";
 
 const OUT = "docs/screenshots";
 
@@ -40,6 +44,7 @@ const NOTES = [
 async function open(page: Page): Promise<void> {
   await openNexus(page, {
     ...standardFixture(),
+    layout: "native",
     notes: { [READING.directory]: NOTES },
     annotations: { [READING.directory]: [highlight("hl-key", "key", 0.25, 0.35), highlight("hl-exam", "exam", 0.1, 0.28)] },
   });
@@ -60,35 +65,50 @@ async function rest(page: Page): Promise<void> {
   await page.waitForTimeout(400);
 }
 
-test("workspace, light", async ({ page }) => {
+const LAGOON = /^Lagoon/u;
+
+test("workspace", async ({ page }) => {
   await open(page);
-  await theme(page, /^Paper/u);
+  await theme(page, LAGOON);
   await rest(page);
-  await page.screenshot({ path: `${OUT}/workspace-light.png` });
+  await poster(page, `${OUT}/workspace.jpg`, {
+    headline: "Read on the left. Write on the right.",
+    line: "Highlight a page, link it to your notes, and jump back to that exact spot. Plain files in a folder you choose; nothing leaves your Mac.",
+  });
 });
 
-test("workspace, dark", async ({ page }) => {
+test("highlights", async ({ page }) => {
   await open(page);
-  await theme(page, /Midnight/u);
+  await theme(page, LAGOON);
+  await page.getByRole("button", { name: /Highlights|Library/u }).first().click();
   await rest(page);
-  await page.screenshot({ path: `${OUT}/workspace-dark.png` });
+  await poster(page, `${OUT}/highlights.jpg`, {
+    headline: "Every highlight, in one place.",
+    line: "Key ideas, definitions, exam points and questions from every document, gathered on one page and filtered in a click.",
+  });
 });
 
 test("themes", async ({ page }) => {
   await open(page);
-  await theme(page, /^Funky$/u);
+  await theme(page, LAGOON);
   await page.getByRole("button", { name: "Settings" }).click();
   await rest(page);
-  await page.screenshot({ path: `${OUT}/themes.png` });
+  await poster(page, `${OUT}/themes.jpg`, {
+    headline: "Twenty-five themes. Make it yours.",
+    line: "Each in its own colours, light and dark, with fonts and page tones from Printed to Night.",
+  });
 });
 
 test("search", async ({ page }) => {
   await open(page);
-  await theme(page, /Sky/u);
+  await theme(page, LAGOON);
   await page.keyboard.press("Meta+p");
   await page.keyboard.type("process");
   await rest(page);
-  await page.screenshot({ path: `${OUT}/search.png` });
+  await poster(page, `${OUT}/search.jpg`, {
+    headline: "⌘P finds anything.",
+    line: "Documents, notes and folders, as you type, and open where the words are.",
+  });
 });
 
 const WRITING = [
@@ -107,11 +127,14 @@ const WRITING = [
 ].join("\n");
 
 test("notes", async ({ page }) => {
-  await openNexus(page, { ...standardFixture(), notes: { [READING.directory]: WRITING } });
+  await openNexus(page, { ...standardFixture(), layout: "native", notes: { [READING.directory]: WRITING } });
   await openLecture(page, READING.title);
   await expect(page.locator(".md-paint").first()).toBeVisible();
-  await theme(page, /Cyberpunk/u);
+  await theme(page, LAGOON);
   await page.getByRole("button", { name: "Notes only" }).click();
   await rest(page);
-  await page.screenshot({ path: `${OUT}/notes.png` });
+  await poster(page, `${OUT}/notes.jpg`, {
+    headline: "Notes that look the part.",
+    line: "Coloured words, callouts, tables, formulas and code, written in plain Markdown.",
+  });
 });

@@ -1,0 +1,115 @@
+<!doctype html>
+<!--
+  The README's posters (2026-12-18): an app screenshot in a Mac window, on Lagoon's colours,
+  under a headline. Filled in by `poster.ts`; local fonts only, no network.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nexus poster</title>
+<link rel="stylesheet" href="/src/ui/fonts.css">
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1600px;
+    height: 1000px;
+    overflow: hidden;
+    position: relative;
+    font-family: "IBM Plex Sans", -apple-system, sans-serif;
+    color: #ffffff;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(178, 240, 232, 0.45), transparent 42%),
+      radial-gradient(circle at 92% 26%, rgba(255, 255, 255, 0.22), transparent 38%),
+      radial-gradient(circle at 50% 120%, rgba(6, 40, 44, 0.55), transparent 60%),
+      linear-gradient(158deg, #0a474d 0%, #0e727a 48%, #4fa9aa 100%);
+  }
+  /* A faint ring of light behind the window, so it lifts off the backdrop. */
+  .glow {
+    position: absolute;
+    left: 50%;
+    top: 300px;
+    width: 1500px;
+    height: 900px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(214, 250, 246, 0.35), transparent);
+    filter: blur(20px);
+  }
+  header {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  h1 {
+    margin: 22px 0 0;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-shadow: 0 2px 24px rgba(0, 40, 44, 0.35);
+  }
+  p {
+    width: 900px;
+    margin: 18px auto 0;
+    font-size: 21px;
+    line-height: 1.45;
+    color: rgba(240, 252, 251, 0.86);
+  }
+  /* The window: the app's picture with the Mac's corners, buttons and shadow. It runs off the
+     foot of the poster, as product shots do. */
+  .window {
+    position: absolute;
+    left: 50%;
+    top: 318px;
+    width: 1240px;
+    transform: translateX(-50%);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #e1eeef;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.12),
+      0 40px 90px rgba(2, 30, 33, 0.5),
+      0 12px 30px rgba(2, 30, 33, 0.3);
+  }
+  .window img { display: block; width: 100%; }
+  .lights {
+    position: absolute;
+    top: 13px;
+    left: 18px;
+    display: flex;
+    gap: 8px;
+  }
+  .lights span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18); }
+  .lights span:nth-child(1) { background: #ff5f57; }
+  .lights span:nth-child(2) { background: #febc2e; }
+  .lights span:nth-child(3) { background: #28c840; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <header>
+    <span class="brand"><img src="/crates/src-tauri/icons/128x128@2x.png" alt="">Nexus</span>
+    <h1 id="headline"></h1>
+    <p id="line"></p>
+  </header>
+  <div class="window">
+    <img id="shot" alt="">
+    <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</body>
+</html>

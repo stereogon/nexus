@@ -7613,3 +7613,19 @@ and `notesClip.spec.ts` (Native has the clip above the edge and uncut, Classic h
 with `notesClip.css` unloaded). The two notes and library glass journeys now read the pane's
 own background alpha. Screenshots of every surface in Paper and Midnight, before and after,
 and of the clip in both, looked at.
+
+**2026-12-18 · The README's pictures: Lagoon, Native, and made into posters**
+The user: "update all the screenshots with the new theme, use lagoon theme", then "also make
+screenshots like marketting thingy ... something that can be considered marketing material
+and attract attention". All five are now the Native layout in Lagoon. Lagoon has no dark form,
+so the Midnight workspace gave its place to the highlights page, which the README had not
+shown. Each is laid into a poster (`scripts/screenshots/poster.html` and `poster.ts`): the
+shot in a Mac window (its corners, the three window buttons, a deep shadow) running off the
+foot, on Lagoon's teal under the Nexus badge, a Bricolage headline and one line, all from the
+bundled fonts and icon. The copy claims only what the app does; "each with its own accent and
+highlight colours" was cut, since only some themes swap a highlight colour. The raw shot
+never touches the disk. Posters are JPEG at quality 90: as PNG they were nearly 4 MB each, as
+JPEG about 0.5 MB, with text crisp at full size. `workspace-light.png` and
+`workspace-dark.png` (the Paper and Midnight shots) are removed; they stay in history.
+
+Verified: gate green; the five posters drawn and looked at, one cropped at full resolution.

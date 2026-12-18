@@ -25,28 +25,21 @@ in a folder you choose. Nothing leaves your Mac.
 > [What works today](#what-works-today) and [Not built yet](#not-built-yet) for an honest
 > picture.
 
-![A document on the left with highlights, and its notes on the right with a citation, to-dos, a code block and a formula, in the Paper theme](docs/screenshots/workspace-light.png)
+![Nexus, "Read on the left. Write on the right.": a document with highlights on the left and its notes on the right, with a citation, to-dos, code and a formula, in the Lagoon theme](docs/screenshots/workspace.jpg)
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/workspace-dark.png" alt="The same workspace in the Midnight theme; the page stays white"></td>
-    <td><img src="docs/screenshots/themes.png" alt="Settings open on the Funky theme, showing all twenty-five themes, the fonts and the page tones"></td>
+    <td><img src="docs/screenshots/highlights.jpg" alt="Nexus, &quot;Every highlight, in one place.&quot;: the highlights page, with filters by kind and by folder"></td>
+    <td><img src="docs/screenshots/themes.jpg" alt="Nexus, &quot;Twenty-five themes. Make it yours.&quot;: Settings open, showing every theme, the fonts and the page tones"></td>
   </tr>
   <tr>
-    <td align="center">Midnight, one of the dark themes. The page stays white.</td>
-    <td align="center">Twenty-five themes, chosen in Settings.</td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/search.png" alt="The ⌘P search window over the workspace"></td>
-    <td><img src="docs/screenshots/notes.png" alt="Notes on their own in the Cyberpunk 2077 theme: coloured words, a key-concept highlight, a Tip callout and a table"></td>
-  </tr>
-  <tr>
-    <td align="center">⌘P searches documents, notes and folders.</td>
-    <td align="center">Notes only, in Cyberpunk 2077: colours, a callout, a table.</td>
+    <td><img src="docs/screenshots/search.jpg" alt="Nexus, &quot;⌘P finds anything.&quot;: the search window over the workspace"></td>
+    <td><img src="docs/screenshots/notes.jpg" alt="Nexus, &quot;Notes that look the part.&quot;: notes on their own, with coloured words, a highlight, a Tip callout and a table"></td>
   </tr>
 </table>
 
-The screenshots use the test suite's sample vault, not real notes. They are retaken with
+The screenshots use the test suite's sample vault, not real notes, in the Native layout and
+the Lagoon theme. They are retaken, posters and all, with
 `npx playwright test -c scripts/screenshots/screenshots.config.ts`.
 
 ---
