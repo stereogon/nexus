@@ -7539,3 +7539,17 @@ Journeys: Native's four choices are icons, 24px high, named by their words, with
 hidden; Classic keeps the words; ⌥⌘T hides the tool group and Find while the name and Close
 stay; Settings' switch reads Hidden, brings the tools back, and ⌥⌘T hides them again.
 Screenshots of the compact bar and of it hidden, looked at.
+
+**2026-12-18 · Native: find in the document is a glass capsule**
+The user, with a screenshot of ⌘F under Native: "search in document looks bad". Classic's find
+is a strip across the whole viewer in `--chrome` with a boxed field, which on the glass read
+as a black band over the page. Under Native (`nativeFind.css`) it is now one glass capsule,
+34px high, floating at the viewer's right under the toolbar, as the page controls float at the
+foot: the field has no box or ring of its own, focus is the capsule's edge in the accent, and
+the arrows and close are 26px round buttons with the glass hover. Classic is unchanged. Not on
+the canvas, which draws no find in a document; it follows the canvas's capsules.
+
+Verified: gate green. New journey: Native's find is absolute, a 17px-radius capsule under
+420px wide at the viewer's right edge, its field unboxed and focused, and it still counts
+matches; it fails with `nativeFind.css` not loaded. Screenshots in Paper and Midnight, looked
+at.

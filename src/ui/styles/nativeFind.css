@@ -1,0 +1,71 @@
+/* Find in the document (⌘F) in the Native layout (2026-12-18): one glass capsule floating at
+   the right under the toolbar, as the page controls float at the foot, rather than Classic's
+   strip across the viewer, which the user found looked bad on the glass. The field has no
+   box of its own; its buttons are round, as the toolbar's are. */
+:root[data-layout="native"] .viewer {
+  position: relative;
+}
+
+:root[data-layout="native"] .viewer > .find-bar {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  z-index: 6;
+  height: 34px;
+  box-sizing: border-box;
+  gap: 2px;
+  padding: 0 4px 0 14px;
+  border: 0.5px solid var(--glass-edge);
+  border-radius: 17px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* Focus is the capsule's edge in the accent, not a ring round the field inside it. */
+:root[data-layout="native"] .viewer > .find-bar:focus-within {
+  box-shadow: var(--glass-shadow), 0 0 0 1.5px var(--accent);
+}
+
+:root[data-layout="native"] .find-bar input {
+  width: 220px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--text);
+  font-size: 13px;
+}
+
+:root[data-layout="native"] .find-bar .find-count {
+  min-width: 0;
+  padding: 0 6px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-layout="native"] .find-bar button.quiet {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+:root[data-layout="native"] .find-bar button.quiet:hover:not(:disabled) {
+  background: var(--glass-hover);
+}
+
+:root[data-layout="native"] .find-bar button.quiet:disabled {
+  opacity: 0.35;
+}
