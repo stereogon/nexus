@@ -792,6 +792,38 @@ and the editor have no fill of their own and the layer is under full strength. S
 in Midnight and Paper over the stand-in desktop, looked at. The stand-in is far brighter
 than a real one, and the harness draws no material.
 
+*Then, same day:* "we don't do this for light theme? also i think the highlight page also
+needs this". Light did have it, at 0.78, but the Mac's light material is near-white already,
+so a white surface at 0.78 over it still read as solid. The token is now `--pane-glass`:
+0.5 in light themes, 0.55 in dark. The highlights page (`.pane.library`) takes the same
+layer, and its "Back to …" button is a glass pill like the chips beside it. A journey in the
+default light theme checks the page has no fill of its own and its layer is 0.5 or less.
+Screenshots of the notes and the highlights page in Paper and Midnight, looked at.
+*(This entry belongs to `01ff9a4` and was missed there: the script that wrote it looked for
+a line this file wraps differently, failed, and the commit went ahead without it. It is
+added with the next commit, the tags below.)*
+
+**2026-12-18 · Tags are capsules, and more than one can be added**
+The user: "we can't add more than one tag in the edit, it doesn't take commas, and pressing
+enter closes the panel itself." Tags were one text field holding "exam, consensus". Its text
+was rebuilt from the parsed list on every keystroke, so a comma just typed was trimmed away
+before the next tag could follow. Enter submitted the form, which saves and closes it.
+`TagField` keeps what is being typed apart from the tags already made, and draws the tags as
+capsules, as the canvas's Details sheet does. Enter or a comma makes a tag; leaving the field
+does too, so a tag typed but not finished is not lost to a Save click. Backspace in an empty
+field takes the last tag back, each capsule has its own remove button, and pasted
+"a, b, c" splits into tags with the unfinished end left to type on. Enter in an empty field
+still saves, as in every other field. The entry is named by the word "Tags" alone, by
+`aria-labelledby`, because the label also holds the capsules' words. Styles are in
+`tags.css` (a token field: capsules and typing in one input-shaped box), and Native lays
+them at the right of the grouped row.
+
+Verified: Vitest for `TagField` (commas, Enter not submitting, blur, Backspace, remove,
+paste, `tagsIn`). The editor test now finds the existing tag as a capsule. A journey types
+"exam, consensus", Enter, "raft", Enter, sees the panel stay with three capsules, saves, and
+finds all three on reopening. With the old field back it fails. Screenshot of the Native
+sheet with three capsules, looked at.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one

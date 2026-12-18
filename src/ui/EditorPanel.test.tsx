@@ -90,7 +90,8 @@ describe("what it says", () => {
   it("carries the item's current values into the form, with the folder it is in", () => {
     panel();
 
-    expect(field("Tags").value).toBe("exam");
+    // Tags are capsules now (2026-12-18), each with its own remove button.
+    expect(screen.getByRole("button", { name: "Remove the tag exam" })).not.toBeNull();
     expect(screen.getByLabelText<HTMLSelectElement>("Folder").value).toBe("week-2");
   });
 

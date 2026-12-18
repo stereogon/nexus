@@ -15,6 +15,7 @@ import { useState } from "react";
 
 import type { LectureEdit, LectureRow } from "../ipc/vault";
 import { parentOf, spoken } from "./folders";
+import { TagField } from "./TagField";
 
 /** A blank field clears the facet, so these start as whatever the lecture already has. */
 function startingFrom(lecture: LectureRow): LectureEdit {
@@ -133,22 +134,11 @@ export function LectureEditor({
           Take “{offer.number}” out of the title
         </button>
       )}
-      <Field
-        label="Tags"
+      <TagField
         onChange={(tags) => {
-          setDraft({
-            ...draft,
-            // Split on commas rather than offering a tag-by-tag control: typing
-            // "exam, consensus" is how someone already thinks of a tag list.
-            tags: tags
-              .split(",")
-              .map((tag) => tag.trim())
-              .filter((tag) => tag.length > 0),
-          });
+          setDraft({ ...draft, tags });
         }}
-        placeholder="exam, consensus"
-        value={draft.tags.join(", ")}
-        wide
+        tags={draft.tags}
       />
 
       <div className="editor-actions">

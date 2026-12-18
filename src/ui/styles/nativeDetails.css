@@ -37,14 +37,14 @@
   border-radius: 0 0 12px 12px;
 }
 
-:root[data-layout="native"] .side-panel .field > span {
+:root[data-layout="native"] .side-panel .field > span:first-child {
   flex: 0 0 70px;
   color: var(--text-secondary);
 }
 
 /* The label takes the accent while its field has focus, so focus is still shown without a
    box round the value. */
-:root[data-layout="native"] .side-panel .field:focus-within > span {
+:root[data-layout="native"] .side-panel .field:focus-within > span:first-child {
   color: var(--accent);
 }
 
@@ -178,4 +178,23 @@
 :root[data-layout="native"] .side-panel-head h2.details-title {
   font-size: 17px;
   font-weight: 700;
+}
+
+/* Tags: the capsules at the right of their row, as the canvas draws them, with the field to
+   add one after them; no box of its own. */
+:root[data-layout="native"] .side-panel .tag-list {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-height: 44px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+:root[data-layout="native"] .side-panel .field input.tag-entry {
+  flex: 0 1 90px;
+  min-width: 60px;
+  height: 24px;
+  padding: 0;
 }
