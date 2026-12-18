@@ -6,7 +6,7 @@
 import { expect, test } from "@playwright/test";
 
 import { READING, standardFixture } from "./fixture";
-import { openLecture, openNexus } from "./nexus";
+import { bed, openLecture, openNexus } from "./nexus";
 
 test("the empty pane shows the page-and-note drawing in Native, and the ghost elsewhere", async ({ page }) => {
   await openNexus(page, { ...standardFixture(), layout: "native" });
@@ -158,4 +158,25 @@ test("in Native the sidebar's toggle is on its top row, and hiding it keeps its 
 
   expect(rail?.y).toBe(sidebar.y);
   expect(rail?.height).toBe(sidebar.height);
+});
+
+// The user, 2026-12-18: the header's backdrop "should only appear when we scroll". At rest
+// the header sits on nothing; scrolled, its glass fades in.
+test("in Native the document's header shows its glass only once the pages are scrolled", async ({ page }) => {
+  await openNexus(page, { ...standardFixture(), layout: "native" });
+  await openLecture(page, READING.title);
+
+  const edge = () =>
+    page.locator(".viewer-bar").evaluate((bar) => Number(getComputedStyle(bar, "::before").opacity));
+
+  await expect.poll(edge).toBe(0);
+
+  await bed(page).hover();
+  await page.mouse.wheel(0, 300);
+  await expect.poll(edge).toBe(1);
+
+  await bed(page).evaluate((element) => {
+    element.scrollTop = 0;
+  });
+  await expect.poll(edge).toBe(0);
 });

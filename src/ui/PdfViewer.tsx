@@ -87,14 +87,19 @@ export function PdfViewer({
     scroller,
   );
 
+  // Whether the pages are scrolled at all: the Native header's scroll edge shows only then,
+  // as the Mac's does, and at rest the header sits on nothing (the user, 2026-12-18).
+  const [scrolled, setScrolled] = useState(false);
+
   const onScroll = useCallback(() => {
     track();
+    setScrolled((scroller.current?.scrollTop ?? 0) > 0);
 
     // The menu is positioned against the window while the pages scroll underneath it, so
     // leaving it open would park it over unrelated text. Dismissing is also the honest
     // behaviour: a selection scrolled out of sight should not keep a menu on screen.
     dismissMenu();
-  }, [dismissMenu, track]);
+  }, [dismissMenu, track, scroller]);
 
   /**
    * Anything that moves the page out from under the menu closes it.
@@ -140,7 +145,7 @@ export function PdfViewer({
   });
 
   return (
-    <section className="viewer">
+    <section className="viewer" data-scrolled={scrolled}>
       <PdfToolbar
         boxing={boxing}
         mode={mode}

@@ -208,16 +208,17 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* macOS 26's scroll edge: the window's own colour, dense behind the title and fading to
-     nothing, so a page passing under never sits behind the title's text. The theme's
-     chrome, not the old solid bed. */
-  background: var(--chrome);
-  opacity: 0.85;
+  /* macOS 26's scroll edge, and only while the pages are scrolled (the user, 2026-12-18): at
+     rest the header sits on nothing. Scrolled, it is the same glass as the capsules -- their
+     tint, their blur -- fading downward, so a page passing under never hides the title. */
+  background: var(--glass);
+  opacity: 0;
+  transition: opacity 0.2s ease;
   /* The blur is on this layer, never on the bar: an element with a backdrop-filter becomes
      the containing block of every `position: fixed` thing inside it, and the page tone
      menu, opened from the bar, was then placed against the bar and out of sight. */
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
   mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
@@ -242,4 +243,14 @@
 
 :root[data-layout="native"] .window-bar[data-sidebar="hidden"] .window-bar-lead {
   padding-left: calc(72px + 2 * var(--native-gap) + 4px);
+}
+
+:root[data-layout="native"] .viewer[data-scrolled="true"] > .viewer-bar::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-layout="native"] .viewer-bar::before {
+    transition: none;
+  }
 }

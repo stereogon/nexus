@@ -706,6 +706,17 @@ into the bar exactly as the sidebar does, 72px wide so the window's buttons sit 
 the toggle sits just past it, as Finder's does. Showing and hiding changes only the width.
 A journey checks the toggle's place and that the rail keeps the sidebar's top and height.
 
+**2026-12-18 · Native: the header's glass only while scrolled**
+The user, with a screenshot of the header's band over the first page: it "should only appear
+when we scroll … and it should be the same transparent thing that is everywhere else." The
+viewer now carries `data-scrolled`, set from the bed's `scrollTop` in the existing scroll
+handler. At rest the header's `::before` is at opacity 0, so the title and capsules sit
+straight on the window. Scrolled, it fades in over 0.2s (none under reduced motion) as the
+capsules' glass: `--glass`, blur 28px saturate 180%, masked to fade downward. The theme's
+solid chrome at 0.85 is gone from it. A journey checks opacity 0 at rest, 1 scrolled, 0
+again at the top. Screenshots in Midnight show both states. The harness draws no blur
+(above), so the scrolled shot shows page text sharp under the title; the app blurs it.
+
 **2026-11-19 · Dependabot**
 The user asked how to have dependencies updated automatically. `.github/dependabot.yml`
 asks for weekly updates of npm, Cargo and GitHub Actions. Minor and patch bumps come as one
