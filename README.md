@@ -25,21 +25,24 @@ in a folder you choose. Nothing leaves your Mac.
 > [What works today](#what-works-today) and [Not built yet](#not-built-yet) for an honest
 > picture.
 
-![Nexus, "Read on the left. Write on the right.": a document with highlights on the left and its notes on the right, with a citation, to-dos, code and a formula, in the Lagoon theme](docs/screenshots/workspace.jpg)
+![Nexus, "Read on the left. Write on the right.": a distributed systems lecture deck with highlights on the left, and its notes on the right with a citation, a diagram and a formula, in the Lagoon theme](docs/screenshots/workspace.jpg)
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/highlights.jpg" alt="Nexus, &quot;Every highlight, in one place.&quot;: the highlights page, with filters by kind and by folder"></td>
-    <td><img src="docs/screenshots/themes.jpg" alt="Nexus, &quot;Twenty-five themes. Make it yours.&quot;: Settings open, showing every theme, the fonts and the page tones"></td>
+    <td><img src="docs/screenshots/paper.jpg" alt="Nexus, &quot;Papers, taken apart properly.&quot;: a two-column research paper with its claim, a definition and a doubt highlighted, beside notes with a citation and a chart"></td>
+    <td><img src="docs/screenshots/highlights.jpg" alt="Nexus, &quot;Every highlight, in one place.&quot;: the highlights page gathering a lecture's and a paper's highlights by kind"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/search.jpg" alt="Nexus, &quot;⌘P finds anything.&quot;: the search window over the workspace"></td>
-    <td><img src="docs/screenshots/notes.jpg" alt="Nexus, &quot;Notes that look the part.&quot;: notes on their own, with coloured words, a highlight, a Tip callout and a table"></td>
+    <td><img src="docs/screenshots/search.jpg" alt="Nexus, &quot;⌘P finds anything.&quot;: the search window finding a paper, a line of notes and a highlight"></td>
+    <td><img src="docs/screenshots/notes.jpg" alt="Nexus, &quot;Notes that look the part.&quot;: lecture notes on their own, with a citation, a diagram, a formula and a callout"></td>
   </tr>
 </table>
 
-The screenshots use the test suite's sample vault, not real notes, in the Native layout and
-the Lagoon theme. They are retaken, posters and all, with
+![Nexus, "Twenty-five themes. Make it yours.": Settings open over the workspace, showing every theme, the fonts and the page tones](docs/screenshots/themes.jpg)
+
+The pictures show a made-up term of study (the course, lecturer, paper and its authors are
+all invented), drawn through the test suite's harness, never anyone's real notes, in the
+Native layout and the Lagoon theme. They are retaken, posters and all, with
 `npx playwright test -c scripts/screenshots/screenshots.config.ts`.
 
 ---

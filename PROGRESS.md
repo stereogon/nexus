@@ -7629,3 +7629,31 @@ JPEG about 0.5 MB, with text crisp at full size. `workspace-light.png` and
 `workspace-dark.png` (the Paper and Midnight shots) are removed; they stay in history.
 
 Verified: gate green; the five posters drawn and looked at, one cropped at full resolution.
+
+**2026-12-19 · The posters show a believable term of study**
+The user, of the first posters: "i wanted you to use an example of like, maybe some actual
+dummy lecture pdf, which people can related with, second image can be some dummy reserach
+paper ... our notes should also show interesting things happening ... it should look like
+the peak user". The test suite's "Page 1 heading" deck sold nothing.
+
+Now `scripts/screenshots/sample*.ts` draw an invented term: a distributed systems lecture on
+Raft (slides with a title bar, bullets, a state diagram of boxes and arrows, a log table) and
+a two-column research paper ("Lazy Quorums", fictional authors at a fictional university,
+with an abstract, sections and a drawn bar chart), served through the harness by a route
+added after the suite's own, so the suite's fixture and `e2e/pdf.ts` are untouched.
+`samplePdf.ts` writes them with the standard fonts, boxes, lines and arrowheads, and refuses
+non-ASCII rather than write wrong offsets. Highlights are placed by measuring: the script
+opens each document, finds each phrase in the text layer with a DOM range, and reopens the
+vault with highlights at those fractions of the page, so none is guessed. Each highlighted
+phrase ends its line, because a highlight's letter badge sits at its end and otherwise
+covered the next word; the paper's lines are set by hand for that reason. The deck starts on
+its content slides: the screenshot harness cannot blur the glass header, so a slide
+scrolled under it looked broken. The notes are a keen student's: a citation, a Mermaid
+diagram, display maths, a tip callout, coloured words, to-dos and a table for the lecture; a
+claim, a citation, a chart, a warning with a question highlight and to-dos for the paper.
+Notes lines that ⌘P shows as snippets are kept free of raw Markdown, so the search poster
+reads cleanly. Six posters now, the paper new among them; README says the material is
+invented.
+
+Verified: gate green; all six posters drawn and looked at, the three that needed changes
+redrawn and looked at again.
