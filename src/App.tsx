@@ -24,6 +24,7 @@ import { EmptyPane } from "./ui/EmptyPane";
 import { Failure } from "./ui/Failure";
 import { PaneDivider } from "./ui/PaneDivider";
 import { Notice } from "./ui/Notice";
+import { ConverterNotice } from "./ui/ConverterNotice";
 import { EditorPanel } from "./ui/EditorPanel";
 import { HighlightsLibrary } from "./ui/HighlightsLibrary";
 import { ErrorPanel } from "./ui/ErrorPanel";
@@ -267,6 +268,7 @@ export function App() {
         />
       )}
       {notice.text !== null && <Notice onDismiss={notice.dismiss} text={notice.text} />}
+      <ConverterNotice against={against} vault={summary.root} waiting={summary.lectures.filter((item) => item.conversion === "queued").length} />
       {/* A change to the vault that could not be made, floating where a confirmation would. */}
       {failure !== null && (
         <div className="failure-float">

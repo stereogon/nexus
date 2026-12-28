@@ -10,6 +10,7 @@
 pub mod annotations;
 pub mod assets;
 pub mod clipboard;
+pub mod converter;
 pub mod document;
 pub mod dropped_image;
 pub mod edit;
@@ -62,6 +63,7 @@ pub fn run() -> Result<(), tauri::Error> {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_clipboard_manager::init())
+        .manage(std::sync::Arc::new(converter::ConverterJob::default()))
         .invoke_handler(tauri::generate_handler![
             open_vault,
             open_document,
@@ -103,6 +105,10 @@ pub fn run() -> Result<(), tauri::Error> {
             pick_document,
             import_document,
             importable_formats,
+            converter::converter_status,
+            converter::install_converter,
+            converter::cancel_converter_install,
+            converter::convert_waiting,
             edit_lecture,
             folders::create_folder,
             folders::create_note,

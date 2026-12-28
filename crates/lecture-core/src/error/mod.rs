@@ -13,8 +13,10 @@
 //! lands, so this list always describes failures that can genuinely occur.
 
 mod backup_outcome;
+mod converter_setup;
 mod core_error;
 mod guidance;
 
 pub use backup_outcome::BackupOutcome;
+pub use converter_setup::ConverterSetupFailure;
 pub use core_error::CoreError;

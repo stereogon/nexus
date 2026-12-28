@@ -62,6 +62,7 @@ impl CoreError {
             Self::InvalidOrderKey { .. } => "ERR_INVALID_ORDER_KEY",
             Self::OrderKeysNotAscending { .. } => "ERR_ORDER_KEYS_NOT_ASCENDING",
             Self::OrderSpaceExhausted { .. } => "ERR_ORDER_SPACE_EXHAUSTED",
+            Self::ConverterSetup(failure) => failure.code(),
         }
     }
 
@@ -123,6 +124,7 @@ impl CoreError {
             Self::OrderKeysNotAscending { .. } | Self::OrderSpaceExhausted { .. } => {
                 POSITION_UNAVAILABLE
             }
+            Self::ConverterSetup(failure) => failure.remediation(),
         }
     }
 }

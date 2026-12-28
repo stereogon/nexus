@@ -50,6 +50,11 @@ tracing-subscriber = { version = "0.3", default-features = false, features = ["f
 # Daily rotation, so a log kept for years cannot quietly fill someone's disk.
 tracing-appender = "0.2"
 
+# Checking the downloaded converter against the SHA-256 pinned in `lecture-convert` (approved
+# 2026-12-27). Already in the build through `tauri-codegen`, so this resolves to the same
+# version and fetches nothing. Used by `lecture-convert` alone.
+sha2 = "0.10.9"
+
 # Dev-only. Storage tests need a real directory to create, rename and symlink inside;
 # an in-memory fake cannot exercise the behaviour that matters there.
 tempfile = "3.27.0"

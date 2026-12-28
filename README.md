@@ -75,7 +75,9 @@ Native layout and the Lagoon theme. They are retaken, posters and all, with
   and words — "every exam point in Week 3".
 - Import with `Import…`, the file picker (`⌘O`) or by dropping files on the window. PDFs are
   used as they are; PPT, PPTX, DOC and DOCX are converted to PDF once, at import, by
-  LibreOffice when it is installed. The original is always kept.
+  LibreOffice. If you do not have it, Nexus offers to download it for you in one click
+  (301 MB, once, checked against a pinned checksum) and then converts what was waiting.
+  The original is always kept.
 - Each item can have a **number**, taken from a document's file name at import
   (`2. Process.pdf` is number 2, "Process") and editable; numbers order a folder's items.
 - Edit an item's title, number, tags and folder in a side panel.
@@ -197,7 +199,6 @@ Recorded in [`PROGRESS.md`](./PROGRESS.md) with the reasoning for each:
 - The "Reorganize vault" screen (the engine exists; it files by course and week, which the
   window no longer asks for).
 - The rest of the diagnostics drawer: past logs, converter output, timings.
-- Telling you when LibreOffice is missing (imports wait safely until it is installed).
 - Restyling parts of the UI from the approved design canvas.
 - From the comparison with Notion (2026-11-09), not yet built: toggle lists, links between
   items with backlinks (pages link within an item), colouring for more code languages
@@ -332,7 +333,7 @@ Optional extras:
 
 | For | Install |
 |---|---|
-| Importing PPT, PPTX, DOC and DOCX | `brew install --cask libreoffice` |
+| Importing PPT, PPTX, DOC and DOCX | Nothing: the app offers to download LibreOffice the first time. An installed `brew install --cask libreoffice` is used instead, and the converter's tests need it |
 | Running the end-to-end tests | `npx playwright install webkit` |
 
 ### Build the app and disk image

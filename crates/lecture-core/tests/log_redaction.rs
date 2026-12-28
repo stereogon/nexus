@@ -32,7 +32,7 @@
 
 use std::io;
 
-use lecture_core::{BackupOutcome, CoreError};
+use lecture_core::{BackupOutcome, ConverterSetupFailure, CoreError};
 
 /// Stands in for a lecture title, which is exactly the thing that must not be logged.
 const SENTINEL: &str = "Treatment-Resistant-Depression";
@@ -130,6 +130,7 @@ fn variants_without_free_text() -> Vec<CoreError> {
         CoreError::InvalidAnnotation {
             reason: "it is a test",
         },
+        CoreError::ConverterSetup(ConverterSetupFailure::Damaged),
     ]
 }
 

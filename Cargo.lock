@@ -1784,6 +1784,7 @@ version = "0.1.0"
 dependencies = [
  "lecture-core",
  "lecture-fs",
+ "sha2",
  "tempfile",
 ]
 

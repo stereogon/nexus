@@ -5,17 +5,13 @@
 //! new variant is a new thing that can go wrong, `guidance` is how it is *said*, and
 //! `BackupOutcome` is a fact carried alongside it.
 //!
-//! *(Moved out of `error/mod.rs` on 2026-10-29, when adding
-//! [`CoreError::InvalidExcerpt`] pushed that file past the 300-line limit in `CLAUDE.md`
-//! §4. A single `enum` cannot be split across files, so the seam was the one the sibling
-//! modules had already established: `mod.rs` is the module root, and each type lives
-//! beside it. The limit will bite here again eventually, and the answer then is layered
-//! errors — `CoreError::Highlight(HighlightError)` and friends — which is a refactor of
-//! every call site and match arm, not something to slip into a bug fix.)*
+//! *(Moved out of `error/mod.rs` on 2026-10-29, at the 300-line limit. A new family of
+//! failures is layered rather than listed here: [`CoreError::ConverterSetup`] carries its own
+//! [`ConverterSetupFailure`], so the family costs this list one variant.)*
 
 use thiserror::Error;
 
-use super::BackupOutcome;
+use super::{BackupOutcome, ConverterSetupFailure};
 
 /// Every way a domain operation can fail.
 #[derive(Debug, Error)]
@@ -286,6 +282,10 @@ pub enum CoreError {
         /// The key offered as the upper bound.
         upper: String,
     },
+
+    /// Getting the document converter onto this Mac did not work, and at which step.
+    #[error("the converter could not be set up: {0}")]
+    ConverterSetup(ConverterSetupFailure),
 
     /// The orderable range ran out at one end.
     ///

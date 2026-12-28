@@ -8,7 +8,12 @@ rather than quietly picking one.
 deeply linked to documents (PDF / PPT / PPTX / DOC / DOCX) studied beside them. *(Amended
 2026-11-06 at the user's request: this read "for studying lecture documents". Nexus is a
 general-purpose note-taker now, and the window says document, note and item rather than
-lecture. The crates and types keep their `lecture` names; nobody reads them.)* Full
+lecture. The crates and types keep their `lecture` names; nobody reads them.)* *(Amended
+2026-12-27 at the user's request: one exception to "offline", made on request and never
+in the background. The first time a slide deck or Word file needs converting, Nexus offers
+to download the converter, `LibreOffice`, once — a pinned release checked by SHA-256 —
+so nobody has to install a second app first. Nothing a person wrote or imported is ever
+sent; the window itself still cannot reach the network. Reasoning in `PROGRESS.md`.)* Full
 requirements live in
 [`claude-spec.md`](./claude-spec.md). Current state and decision history live in
 [`PROGRESS.md`](./PROGRESS.md).

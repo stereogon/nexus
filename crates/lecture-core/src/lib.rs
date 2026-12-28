@@ -39,7 +39,7 @@ pub use domain::{
     plan_renumber, plan_reorganize, position_width, positioned_name, scan_vault, split_number,
     stem_of, temporary_name,
 };
-pub use error::{BackupOutcome, CoreError};
+pub use error::{BackupOutcome, ConverterSetupFailure, CoreError};
 pub use ports::{
     Clock, DirectoryEntry, DocumentConverterPort, EntryKind, FixedClock, IdSource, SequentialIds,
     VaultDirectory, select_converter,

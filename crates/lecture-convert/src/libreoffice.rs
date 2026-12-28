@@ -30,6 +30,7 @@ use lecture_core::{ConversionRequest, CoreError, DocumentConverterPort, Document
 use lecture_fs::{AtomicFsStorage, state_base};
 
 use crate::output;
+use crate::setup::ConverterSetup;
 
 /// Where a `.dmg` install of `LibreOffice` puts its binary.
 ///
@@ -68,13 +69,21 @@ impl LibreOfficeConverter {
     /// Returns [`CoreError::HomeDirectoryUnavailable`] if this device's state directory
     /// cannot be located, since that is where the isolated profile has to live.
     pub fn discover(storage: AtomicFsStorage) -> Result<Option<Self>, CoreError> {
-        let Some(binary) = find_soffice() else {
+        let home = std::env::home_dir().ok_or(CoreError::HomeDirectoryUnavailable)?;
+        let base = state_base(&home);
+        let Some(binary) = find_soffice(&ConverterSetup::new(&base)) else {
             return Ok(None);
         };
 
-        let home = std::env::home_dir().ok_or(CoreError::HomeDirectoryUnavailable)?;
+        Self::at(binary, &base, storage).map(Some)
+    }
 
-        Self::at(binary, &state_base(&home), storage).map(Some)
+    /// Whether any `LibreOffice` is here to convert with: the person's own or Nexus's.
+    ///
+    /// What decides whether the window offers the converter's download (2026-12-27).
+    #[must_use]
+    pub fn is_available() -> bool {
+        ConverterSetup::for_this_mac().is_ok_and(|own| find_soffice(&own).is_some())
     }
 
     /// Uses the `LibreOffice` at `binary`, making its profiles under `profiles`.
@@ -137,7 +146,7 @@ impl DocumentConverterPort for LibreOfficeConverter {
             })?
             .to_owned();
 
-        let profile = self.profiles.join(unique_profile_name());
+        let profile = self.profiles.join(unique_name("libreoffice"));
         fs::create_dir_all(&profile).map_err(|error| CoreError::Io {
             operation: "create a converter profile",
             path: profile.display().to_string(),
@@ -250,19 +259,29 @@ fn percent_encoded(path: &Path) -> String {
 /// second fail. A fresh directory each time costs its first-run setup and removes the
 /// constraint entirely, which is the better trade while nothing here can measure that
 /// cost.
-fn unique_profile_name() -> String {
+///
+/// The same need, a name nothing else running will choose, gives the converter's download
+/// its disk-image mount and staging folders (2026-12-27), so the helper names the prefix.
+pub(crate) fn unique_name(prefix: &str) -> String {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |since| since.as_nanos());
 
-    format!("libreoffice-{:x}-{:x}", std::process::id(), nanos)
+    format!("{prefix}-{:x}-{:x}", std::process::id(), nanos)
 }
 
-/// Looks for `soffice` where it is installed, then on `$PATH`.
-fn find_soffice() -> Option<PathBuf> {
+/// Looks for `soffice` in Applications, then in Nexus's own copy, then on `$PATH`.
+///
+/// A `LibreOffice` the person installed comes first: they keep it up to date, and Nexus's own
+/// copy is only ever fetched when there is none (2026-12-27).
+fn find_soffice(own: &ConverterSetup) -> Option<PathBuf> {
     let bundled = PathBuf::from(SOFFICE_BUNDLE_PATH);
     if bundled.is_file() {
         return Some(bundled);
+    }
+
+    if own.is_installed() {
+        return Some(own.soffice());
     }
 
     let path = std::env::var_os("PATH")?;

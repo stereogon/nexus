@@ -21,6 +21,7 @@ import { PAGE_TONES } from "../src/ipc/pageTone";
 import { TOOLBAR_STATES } from "../src/ipc/toolbar";
 import type { LectureRow } from "../src/ipc/vault";
 import { annotationHandlers } from "./answers/annotations";
+import { converterHandlers } from "./answers/converter";
 import { folderHandlers, foldersOf, type Held } from "./answers/folders";
 import { notesHandlers } from "./answers/notes";
 import { pageShelf, pagesHandlers } from "./answers/pages";
@@ -177,6 +178,7 @@ export function backend(fixture: Fixture): (command: string, args?: InvokeArgs) 
   const answers: Handlers = {
     ...vault,
     ...folderHandlers(held),
+    ...converterHandlers(held, fixture),
     ...annotationHandlers(fixture),
     ...notesHandlers(fixture),
     ...pagesHandlers(pages),

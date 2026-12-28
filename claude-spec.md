@@ -37,6 +37,13 @@ To achieve native speed, instant startup, low RAM usage, and effortless cross-de
 
 ### 2.1 Zero-Cloud / 100% Local & Offline Guarantee
 - **Strict Offline Policy:** The application must never make outbound network requests. Configure Tauri's Content Security Policy (`csp` in `tauri.conf.json`) to block all external `http://`, `https://`, and `ws://` connections (`connect-src 'self' ipc: http://ipc.localhost`).
+
+  > *Amended 2026-12-27 at the user's request: one request, made only when asked.* The
+  > converter's one-click download (§2.2) fetches the pinned `LibreOffice` release from
+  > The Document Foundation's servers, from Rust through the Mac's own `curl`. It sends
+  > nothing of the person's, happens only when they press the button, and is checked by
+  > SHA-256 before anything opens it. The CSP is unchanged: the window still cannot reach
+  > the network.
 - **Bundled Assets Only:** All fonts (including KaTeX math fonts), PDF.js worker scripts (`pdf.worker.min.mjs`), icons (`lucide-react`), and diagram libraries must be bundled locally inside the app binary.
 - **User-Owned Local Storage:** Users choose a local folder on their Mac (e.g., `~/Documents/StudyVault`). Every update writes directly to plain, human-readable files on the local disk.
 
@@ -101,6 +108,15 @@ To achieve native speed, instant startup, low RAM usage, and effortless cross-de
       > plainly that the file was kept and the import will finish once `LibreOffice` is
       > installed — because it will: the conversion stays `Queued` and the original is
       > never discarded.
+
+      > *Amended 2026-12-27 at the user's request: no second app to install.* In place of
+      > the `brew` command, the canvas's "waiting for LibreOffice" card offers **Download
+      > converter · 301 MB**. Nexus downloads the pinned `LibreOffice` release, checks its
+      > SHA-256, and copies the app out of its disk image into
+      > `~/Library/Application Support/Nexus/LibreOffice/` — no installer, no password,
+      > nothing in Applications — then converts every waiting document. A `LibreOffice`
+      > the person installed is used first, and nothing is downloaded. The card shows the
+      > download's progress and can cancel it; a cancelled or broken download resumes.
 
 ### 2.3 Side-by-Side Comprehension Workspace & On-Document Annotations
 1. **Collapsible Vault Sidebar (`Cmd+B`):**

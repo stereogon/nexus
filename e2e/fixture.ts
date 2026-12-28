@@ -25,6 +25,8 @@ declare global {
     __NEXUS_E2E_NOTES__?: (directory: string) => string;
     /** Set by the harness: fires a Tauri event, as the native side does for a file drag. */
     __NEXUS_E2E_EMIT__?: (event: string, payload: unknown) => Promise<void>;
+    /** Set by the harness: lets a running converter download finish (2026-12-27). */
+    __NEXUS_E2E_CONVERTER__?: { readonly finish: () => void };
   }
 }
 
@@ -69,6 +71,8 @@ export interface Fixture {
   readonly pageTone?: PageTone;
   /** What the clipboard holds as text, for ⌘⇧V; absent means no text. */
   readonly clipboard?: string;
+  /** Whether this Mac has a converter (2026-12-27); absent means it does not. */
+  readonly converter?: "missing" | "installed";
 }
 
 /** A page inside an item's notes, as a journey seeds it. */

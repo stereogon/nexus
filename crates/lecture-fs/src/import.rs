@@ -33,8 +33,9 @@
 use std::path::Path;
 
 use lecture_core::{
-    Clock, Conversion, CoreError, DocumentConverterPort, DocumentFormat, Facets, ImportPlan, Label,
-    LectureNumber, Manifest, OrderKey, RelativePath, SOURCE_DIR_NAME, Slug, Source,
+    Clock, Conversion, ConversionState, CoreError, DocumentConverterPort, DocumentFormat, Facets,
+    ImportPlan, Label, LectureNumber, Manifest, OrderKey, RelativePath, SOURCE_DIR_NAME, Slug,
+    Source,
 };
 
 use crate::manifest_store::ManifestStore;
@@ -143,6 +144,44 @@ impl<C: Clock + Clone> Importer<C> {
             converter,
             imported,
         )
+    }
+
+    /// Converts a document that was imported while no converter was available (2026-12-27).
+    ///
+    /// Only a `Queued` conversion is taken up: that is the state an import without a
+    /// converter leaves, and the one the converter's download exists to finish. Anything else
+    /// — a note, a PDF, a finished or failed conversion — is returned as it is, unchanged.
+    /// The same three saves as an import, through the same [`Importer::convert`].
+    ///
+    /// # Errors
+    ///
+    /// As [`Importer::import`]'s saves, [`CoreError::UnsupportedDocumentFormat`] if the kept
+    /// original's extension is not an importable one, and a containment error if `bundle`
+    /// does not resolve safely inside the vault.
+    pub fn convert_waiting(
+        &self,
+        bundle: &RelativePath,
+        converter: &dyn DocumentConverterPort,
+    ) -> Result<ImportOutcome, CoreError> {
+        let manifest = self.manifests.load(bundle)?;
+        let waiting = manifest
+            .source()
+            .filter(|source| source.conversion().state() == ConversionState::Queued)
+            .and_then(|source| Some((source.clone(), source.original()?.clone())));
+        let Some((source, original)) = waiting else {
+            return Ok(ImportOutcome {
+                manifest,
+                conversion_error: None,
+            });
+        };
+
+        let plan = ImportPlan::new(bundle, format_of(Path::new(original.name().as_str()))?)?;
+        let imported = match source.original_fingerprint() {
+            Some(known) => *known,
+            None => self.storage().fingerprint_of(&plan.destination()?)?,
+        };
+
+        self.convert(bundle, &plan, (manifest, source), Some(converter), imported)
     }
 
     /// Runs the conversion, recording each state change before and after it happens.

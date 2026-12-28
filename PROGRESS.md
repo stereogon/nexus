@@ -7657,3 +7657,66 @@ invented.
 
 Verified: gate green; all six posters drawn and looked at, the three that needed changes
 redrawn and looked at again.
+
+**2026-12-27 · The converter in one click: Nexus downloads LibreOffice itself**
+The user: "i don't want people to install it separtely, it should come as part of our
+isntallation, and the istallation should be very very simple". Three ways were weighed:
+bundling LibreOffice inside Nexus.app (the download from 15 MB to over 300 MB for everyone,
+PDF-only users included, and every LibreOffice binary to sign and notarise on each release);
+a cut-down LibreOffice built from source (a large build to maintain); and fetching it once,
+on request. **The user chose the last.** Keynote and Pages were not reconsidered: the
+reasons they were removed on 2026-10-28 still hold.
+
+**What happens.** An import with no converter leaves the document `Queued`, as before. The
+canvas's "waiting for LibreOffice" card (small-surfaces artboard) now offers **Download
+converter · 301 MB** in place of "How to install". `lecture-convert` downloads the pinned
+release (`release.rs`: 26.8.4 for Apple silicon, 300,784,028 bytes, SHA-256 `f12ba7fd…`,
+read on 2026-12-27 from the Foundation's `.mirrorlist`; the archive server's copy and its
+`.sha256` checked to agree) through `/usr/bin/curl`, checks the SHA-256, attaches the disk
+image hidden and read-only with `hdiutil`, copies `LibreOffice.app` out with `ditto` into
+a staging folder, renames it into `~/Library/Application Support/Nexus/LibreOffice/`, and
+detaches. Then every waiting document is converted through `Importer::convert_waiting`, the
+import's own three saves, and the vault is re-read so they open. A LibreOffice the person
+installed is found first, and then nothing is downloaded.
+
+**Why `curl` and no HTTP crate.** It is on every Mac, keeps TLS current with the system,
+follows the mirror redirect, resumes, and is one process call like `soffice`; a crate would
+be a TLS stack to ship for one file. Redirects may only lead to `https`. Progress is the
+`.part` file's length read every 200 ms, not `curl`'s meter text. A cancelled or broken
+download keeps its `.part` and carries on next time; only a complete, wrong file is deleted.
+
+**Why the checksum and no signature check.** The pin names one exact file; a file that
+matches it is the one that was looked at, so `codesign` on top adds nothing the hash does
+not. Nexus's own `curl` sets no quarantine flag, so Gatekeeper does not stop the copy.
+
+**Offline.** CLAUDE.md and the spec carry dated amendments: this is the one outbound
+request, made only on the button, and nothing of the person's is sent. The webview's CSP is
+unchanged; the request is Rust's.
+
+**Errors** are a layered family, `CoreError::ConverterSetup(ConverterSetupFailure)`
+(`Unreachable`, `Damaged`, `NotSaved`, `Unpackable`), each with its own code and sentence:
+`core_error.rs` was at 299 lines and its own note named layering as the answer.
+
+**Found on the way.** On macOS 27, `hdiutil create` run several at once — parallel tests —
+leaves some images attached by `diskimages-helper` after it returns; one at a time it never
+did. Nexus never creates an image, so `tests/setup.rs` makes each of its two images once, in
+turn, in `CARGO_TARGET_TMPDIR`. The leftovers from the first runs were the tests' own and
+were detached. `hdiutil attach` also prints that it is deprecated for `diskutil image
+attach`; it still works, and `hdiutil` is kept because `diskutil image` is not on older
+macOS. To revisit when it stops working. `hdiutil` also takes no `--`, which the first
+version passed.
+
+**Not verified yet:** the real 301 MB download, attach and conversion on this Mac (asked
+for separately, as it downloads); the installed size, which the "about 1 GB free" sentence
+in `NotSaved` assumes; a Settings row for the converter.
+
+Verified: gate green. `tests/setup.rs` (9) against real disk images and real `curl` over
+`file://`; `tests/convert_waiting.rs` (5); `e2e/converter.spec.ts` (4); the card drawn in
+Native and Classic, light and dark, and looked at. Sabotage: accepting any checksum fails
+the damaged-download test; taking up non-queued documents fails "a finished conversion is
+not redone"; skipping the convert step fails two journeys.
+
+Licences: `sha2` 0.10.9 (MIT OR Apache-2.0) with `digest`, `block-buffer`, `crypto-common`,
+`cpufeatures` (MIT OR Apache-2.0) and `generic-array` 0.14.7 (MIT), all already in the build
+through `tauri-codegen`. LibreOffice (MPL-2.0) is downloaded from its publisher on request,
+not redistributed by Nexus.

@@ -58,7 +58,7 @@ function conversionNote(lecture: LectureRow): string {
     case "failed":
       return `Added "${lecture.title}", but it could not be converted to a PDF. The original is kept, so you can still take notes beside it.`;
     case "queued":
-      return `Added "${lecture.title}". It needs LibreOffice to be converted before it can be opened, and none was found.`;
+      return `Added "${lecture.title}". It is waiting for the converter, LibreOffice, to turn it into a PDF; Nexus can fetch it for you.`;
     case "converting":
       return `Added "${lecture.title}". It is still converting.`;
     case "ready":
