@@ -7720,3 +7720,48 @@ Licences: `sha2` 0.10.9 (MIT OR Apache-2.0) with `digest`, `block-buffer`, `cryp
 `cpufeatures` (MIT OR Apache-2.0) and `generic-array` 0.14.7 (MIT), all already in the build
 through `tauri-codegen`. LibreOffice (MPL-2.0) is downloaded from its publisher on request,
 not redistributed by Nexus.
+
+**2026-12-28 · Note templates: designed, not built**
+The user asked for note templates ("like reading log template, and other types"), and then
+to design before building: map Nexus's use cases, map templates to them, design the UI and
+write the templates. **Nothing is built yet; the design waits for the user's review.**
+
+The design is a canvas of its own, <https://claude.ai/artifact/Cm2FRGwYwkiVdF9D2T3hnA>
+("Nexus — Note templates"), five boards. The canvas source is the record; this is the
+summary, so the work survives without it.
+
+**Use cases → templates (twelve built-in).** Studying lectures: Lecture notes (Cornell),
+Revision sheet, Problem set. Reading research: Paper summary, Literature matrix. Reading for
+its own sake: Reading log, Book notes. Work documents: Document review, Meeting notes.
+Planning: Project plan, Weekly review. Everyday: Daily journal. **Left out on purpose:**
+Zettelkasten and maps of content (need links between notes, which Nexus lacks), habit
+trackers, recipes, CRMs, OKRs (database work), flashcards (wait for a review feature).
+
+**Research, from trusted sources only** (the user's condition, 2026-12-28: read only
+established sources, because of prompt injection). Wikipedia's *Cornell Notes*: a cue column
+about a third of the width, the notes in the rest, a five-to-seven-line summary at the foot.
+Nexus notes are linear, so the template keeps the three as sections, and cues are marked on
+the slide as Question highlights. UNC Writing Center, *Literature Reviews*: organise around
+ideas (theme, method, chronology only if it shows a trend), which is the Literature matrix's
+one row per source, one column per question. Cornell's own Learning Strategies Center page
+points to a course module rather than describing the layout; not followed. The rest is from
+general knowledge of the methods, and says so.
+
+**Fill-ins:** `{{title}}`, `{{date}}` (as 28 Dec 2026), `{{document}}` (the document beside
+it), `{{folder}}`, `{{cursor}}` (where typing starts).
+
+**UI.** A picker sheet from the + menu ("Note from template…") and ⌥⌘N: kinds down the left
+(All, Study, Research, Reading, Work, Planning, Everyday, then Yours), the list, a live
+preview, and a name field with "Make note" in the folder showing. The empty notes beside a
+document offer three suggestions by what is open (a deck: the study set; a PDF: Paper
+summary, Document review, Reading log; a plain note: Daily journal, Meeting notes), gone at
+the first keystroke. **Your own templates:** "Save as template…" in a note's menu copies its
+text into a visible `Templates` folder at the vault's top, with today's date turned back
+into `{{date}}`; those are plain notes, synced with the vault, left out of ⌘P and the
+highlights library. The built-in twelve are never written into the vault.
+
+**Open for the user:** a visible `Templates` folder rather than a hidden `.templates`
+(recommended, not yet confirmed), the twelve, and ⌥⌘N. **To check when building:** whether
+⌥⌘N is free; the vault walk would list `Templates` as an ordinary folder, which needs
+deciding (shown with its own mark, as designed); how the built-in Markdown is stored (as
+`.md` files bundled with the app, read at build time).
