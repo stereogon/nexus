@@ -7765,3 +7765,43 @@ highlights library. The built-in twelve are never written into the vault.
 ⌥⌘N is free; the vault walk would list `Templates` as an ordinary folder, which needs
 deciding (shown with its own mark, as designed); how the built-in Markdown is stored (as
 `.md` files bundled with the app, read at build time).
+
+**2026-12-28 · The real converter download, run for the first time: the pin broke**
+The first real run of `ConverterSetup::install`, which the user asked for (a throwaway test
+copying `tests/end_to_end.rs`, pointed at a copy installed into the session scratchpad;
+`/Applications` untouched), **failed with `ERR_CONVERTER_DOWNLOAD_DAMAGED`** on all four
+conversions. Measured cause: The Document Foundation **replaced the 26.8.4 disk image in
+place** on 28 Dec 2026 at 10:53 GMT, the day after it was pinned. Both pinned addresses —
+`stable/26.8.4/` *and* the archive's `old/26.8.4.1/`, which names the exact build — now
+serve 301,958,954 bytes with SHA-256 `1629464e…dcf5d`, not the pinned 300,784,028 bytes and
+`f12ba7fd…0c5ae`. TDF's own published `.sha256` (beside the `stable/` file; the archive
+publishes none) agrees with the new file. The new image's app is signed **Developer ID
+Application: The Document Foundation (7P5S3ZLCN7)**, `codesign --verify --deep --strict`
+passes, and `spctl` says "accepted, source=Notarized Developer ID" — the same team as the
+copy in `/Applications`.
+
+So the checksum did exactly its job, refusing bytes it did not expect, but **a byte pin
+cannot survive a publisher who re-issues a build under the same name**, and it broke within
+a day. Two smaller faults found on the way: `fetch` gives up at the first address whose
+file mismatches instead of trying the next; and since every address now serves the new
+file, trying the next would not have helped. **Not yet fixed — the trust model is the
+user's decision** (the CLAUDE.md amendment says "a pinned release checked by SHA-256").
+Options put to them: re-pin the new bytes (breaks again at the next re-issue), or pin the
+*version* and trust TDF's signature — the download's SHA-256 against TDF's published
+`.sha256` from TDF's own server (catches a bad mirror), then, before the app is moved into
+place, `codesign --verify --deep --strict` with team `7P5S3ZLCN7` and `spctl` notarisation.
+
+**Homebrew, read 2026-12-28 from Homebrew's own pages only** (docs.brew.sh *Acceptable
+Casks*, *Cask Cookbook*, *Homebrew Security and Supply Chain*; the 5.0.0, 6.0.0 and 7.0.0
+release posts on brew.sh). Homebrew 5.0.0 (12 Nov 2025): "Casks without codesigning are
+deprecated", "We will disable all Homebrew/homebrew-cask casks that fail Gatekeeper checks
+in September 2026", and `--no-quarantine` is deprecated because Homebrew "does not wish to
+easily provide circumvention to macOS security features". 6.0.0 (11 Jun 2026) repeats the
+September 2026 date and adds **tap trust**: a third-party tap must be explicitly trusted
+before its code runs. 7.0.0 (13 Sep 2026) says nothing more on Gatekeeper. Homebrew applies
+quarantine to cask downloads "so Gatekeeper performs these checks". **What follows:** an
+un-notarised Nexus cannot be in the official `homebrew/cask`. In a tap of our own the
+Gatekeeper audit is not stated to apply, but the download is still quarantined, so a
+first launch meets Gatekeeper and needs System Settings → Privacy & Security → Open Anyway
+(from general knowledge of macOS 15+, not from these pages). Notarisation (an Apple
+Developer membership) is what makes `brew install` open cleanly.
