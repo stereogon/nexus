@@ -7849,3 +7849,18 @@ meets its signature after `ditto`); the stand-in app is now a real bundle signed
 and the tests' requirement names its identifier. Sabotage, each caught and restored:
 accepting any signature failed 2; never restarting failed 2; treating a missing checksum
 as a match failed 1.
+
+**2026-12-29 · Templates: your own are shared by every vault, in Application Support**
+Decided by the user, replacing the vault `Templates` folder in the 2026-12-28 design entry.
+The user wanted templates shared across vaults and first proposed `~/.nexus`; raised
+against that and accepted instead: **`~/Library/Application Support/Nexus/Templates/`**,
+one `.md` per template. Why not `~/.nexus`: a vault's `.nexus/` is by rule derived data,
+deletable without warning, and templates are written by the person — the same name for
+both invites someone to delete them; a dot folder is hidden in Finder; and Application
+Support is the macOS place and already where Nexus keeps its cross-vault data (state, the
+downloaded converter). The cost, stated to the user: they stay on this Mac, so the Phase 2
+iPad will not see them; a vault's own syncing `Templates` folder can be added later beside
+them without moving anything. Consequences for the build: "Save as template…" writes there
+through the atomic path; the picker's "Yours" lists it and offers "Show templates in
+Finder"; templates are never in a vault, so the vault walk, ⌘P and the highlights library
+need no exclusion. The canvas's Picker and Surfaces boards are updated to match.
