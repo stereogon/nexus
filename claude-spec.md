@@ -44,6 +44,11 @@ To achieve native speed, instant startup, low RAM usage, and effortless cross-de
   > nothing of the person's, happens only when they press the button, and is checked by
   > SHA-256 before anything opens it. The CSP is unchanged: the window still cannot reach
   > the network.
+  >
+  > *Amended 2026-12-29 at the user's request:* "pinned" now means the version, not the
+  > bytes. The Foundation re-issued the 26.8.4 image in place on 2026-12-28, so the
+  > download is checked against the SHA-256 the Foundation publishes beside it, and the app
+  > is installed only if it is signed by the Foundation (team `7P5S3ZLCN7`) and notarised.
 - **Bundled Assets Only:** All fonts (including KaTeX math fonts), PDF.js worker scripts (`pdf.worker.min.mjs`), icons (`lucide-react`), and diagram libraries must be bundled locally inside the app binary.
 - **User-Owned Local Storage:** Users choose a local folder on their Mac (e.g., `~/Documents/StudyVault`). Every update writes directly to plain, human-readable files on the local disk.
 
@@ -117,6 +122,10 @@ To achieve native speed, instant startup, low RAM usage, and effortless cross-de
       > nothing in Applications — then converts every waiting document. A `LibreOffice`
       > the person installed is used first, and nothing is downloaded. The card shows the
       > download's progress and can cancel it; a cancelled or broken download resumes.
+
+      > *Amended 2026-12-29:* the button now reads **302 MB**, the re-issued file's size,
+      > and the check is the published SHA-256 plus the Foundation's signature, as §2.1's
+      > note of the same date says.
 
 ### 2.3 Side-by-Side Comprehension Workspace & On-Document Annotations
 1. **Collapsible Vault Sidebar (`Cmd+B`):**

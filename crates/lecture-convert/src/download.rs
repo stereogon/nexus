@@ -11,16 +11,24 @@
 //! # Progress is the file's length
 //!
 //! `curl` writes straight into the `.part` file, so how much has arrived is that file's
-//! length, read a few times a second against the size the release pins. Parsing `curl`'s own
+//! length, read a few times a second against the size the release gives. Parsing `curl`'s own
 //! progress meter would tie the bar to a text format nobody promises.
 //!
 //! # A half download is kept
 //!
 //! Cancelling, a lost connection, or quitting leaves the `.part` file where it is, and the
-//! next attempt carries on from its end. Only a file that is complete and wrong is deleted:
-//! carrying on from that would only add to something already broken.
+//! next attempt carries on from its end. A file that is complete and wrong is deleted:
+//! carrying on from that would only add to something already broken. So is one the server
+//! will not carry on from, and the download starts again from nothing.
+//!
+//! # Checked against what the publisher says (amended 2026-12-29)
+//!
+//! A finished download is compared with the SHA-256 published beside it, not with one built
+//! into Nexus, because the publisher re-issued this version in place within a day of its
+//! being pinned. That says the file arrived whole; whether it is genuine is the signature's
+//! question, asked of the app itself (see `release.rs`).
 
-use std::fs::{self, File};
+use std::fs;
 use std::io;
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -29,8 +37,8 @@ use std::thread;
 use std::time::Duration;
 
 use lecture_core::{ConverterSetupFailure, CoreError};
-use sha2::{Digest, Sha256};
 
+use crate::checksum::{matches, published_checksum};
 use crate::release::ConverterRelease;
 
 /// How often the progress is read while `curl` runs.
@@ -38,6 +46,11 @@ const PROGRESS_INTERVAL: Duration = Duration::from_millis(200);
 
 /// `curl`'s exit code for a file it could not write, almost always a full disk.
 const CURL_WRITE_ERROR: i32 = 23;
+
+/// `curl`'s exit codes when a server answers with an error — over HTTP, a range past the
+/// file's end is `416` — or a `file://` source cannot carry on from the offset asked for.
+const CURL_HTTP_ERROR: i32 = 22;
+const CURL_BAD_RESUME: i32 = 36;
 
 /// How a download ended, when it did not fail.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,52 +63,106 @@ pub(crate) enum Fetched {
 
 /// Downloads `release` into `part`, reporting bytes received to `progress`.
 ///
-/// Each address is tried in turn until one gives the whole file. A `part` that is already
-/// complete is checked without downloading anything.
+/// Each address in turn: its published checksum is read first, and an address without one is
+/// passed over, since a file nothing vouches for cannot be told from a broken one. A file at
+/// `part` that already matches is used as it is.
 ///
 /// # Errors
 ///
 /// [`ConverterSetupFailure::Unreachable`] when no address gave the file,
 /// [`ConverterSetupFailure::NotSaved`] when it could not be written, and
-/// [`ConverterSetupFailure::Damaged`] when the whole file arrived and is not the release.
+/// [`ConverterSetupFailure::Damaged`] when files arrived and none was the one published.
 pub(crate) fn fetch(
     release: &ConverterRelease<'_>,
     part: &Path,
     progress: &mut dyn FnMut(u64),
     cancel: &AtomicBool,
 ) -> Result<Fetched, CoreError> {
-    if length_of(part) > release.bytes {
-        remove(part)?;
-    }
-
+    let mut damaged = false;
     for address in release.addresses {
-        if length_of(part) < release.bytes {
-            match run_curl(address, part, progress, cancel)? {
-                Attempt::Cancelled => return Ok(Fetched::Cancelled),
-                Attempt::Failed => continue,
-                Attempt::Finished => {}
-            }
+        if cancel.load(Ordering::SeqCst) {
+            return Ok(Fetched::Cancelled);
         }
-
-        progress(length_of(part));
-        return if matches(part, release.sha256)? {
-            Ok(Fetched::Complete)
-        } else {
-            remove(part)?;
-            Err(CoreError::ConverterSetup(ConverterSetupFailure::Damaged))
+        let Some(published) = published_checksum(address) else {
+            continue;
         };
+        match fetch_from(address, &published, part, progress, cancel)? {
+            Attempt::Finished => return Ok(Fetched::Complete),
+            Attempt::Cancelled => return Ok(Fetched::Cancelled),
+            Attempt::Damaged => damaged = true,
+            Attempt::Failed | Attempt::ResumeRefused => {}
+        }
     }
 
-    Err(CoreError::ConverterSetup(
-        ConverterSetupFailure::Unreachable,
-    ))
+    Err(CoreError::ConverterSetup(if damaged {
+        ConverterSetupFailure::Damaged
+    } else {
+        ConverterSetupFailure::Unreachable
+    }))
 }
 
-/// What one `curl` run came to.
+/// What one try at an address came to.
 enum Attempt {
+    /// The file at `part` is the published one.
     Finished,
+    /// It broke off; what arrived is kept to carry on from.
     Failed,
+    /// The server would not carry on from what is at `part`.
+    ResumeRefused,
+    /// The whole file arrived and is not the published one; it has been deleted.
+    Damaged,
     Cancelled,
+}
+
+/// One address: the file already at `part` if it is the published one, otherwise a download
+/// carrying on from it.
+///
+/// What is at `part` may be the start of a different file — one the publisher has since
+/// re-issued — or longer than the file now is. Either way it cannot be finished, so a
+/// download that carried on from something and did not end in the published file is
+/// started once more from nothing.
+fn fetch_from(
+    address: &str,
+    published: &str,
+    part: &Path,
+    progress: &mut dyn FnMut(u64),
+    cancel: &AtomicBool,
+) -> Result<Attempt, CoreError> {
+    if matches(part, published)? {
+        progress(length_of(part));
+        return Ok(Attempt::Finished);
+    }
+
+    let carried_on = length_of(part) > 0;
+    let attempt = download_checked(address, published, part, progress, cancel)?;
+    if carried_on && matches!(attempt, Attempt::ResumeRefused | Attempt::Damaged) {
+        remove(part)?;
+        return download_checked(address, published, part, progress, cancel);
+    }
+
+    Ok(attempt)
+}
+
+/// Runs the download, and checks a finished one against `published`.
+fn download_checked(
+    address: &str,
+    published: &str,
+    part: &Path,
+    progress: &mut dyn FnMut(u64),
+    cancel: &AtomicBool,
+) -> Result<Attempt, CoreError> {
+    let attempt = run_curl(address, part, progress, cancel)?;
+    if !matches!(attempt, Attempt::Finished) {
+        return Ok(attempt);
+    }
+
+    progress(length_of(part));
+    if matches(part, published)? {
+        Ok(Attempt::Finished)
+    } else {
+        remove(part)?;
+        Ok(Attempt::Damaged)
+    }
 }
 
 /// Runs `curl` for one address, appending to `part`, until it ends or is cancelled.
@@ -149,6 +216,7 @@ fn run_curl(
                 Some(CURL_WRITE_ERROR) => {
                     Err(CoreError::ConverterSetup(ConverterSetupFailure::NotSaved))
                 }
+                Some(CURL_HTTP_ERROR | CURL_BAD_RESUME) => Ok(Attempt::ResumeRefused),
                 _ => Ok(Attempt::Failed),
             };
         }
@@ -164,16 +232,6 @@ fn reap(child: &mut std::process::Child, part: &Path) -> Result<(), CoreError> {
         .wait()
         .map(drop)
         .map_err(|source| io_error("stop the download", part, source))
-}
-
-/// Whether the file at `path` has the SHA-256 `expected`.
-fn matches(path: &Path, expected: &str) -> Result<bool, CoreError> {
-    let as_io = |source| io_error("check the download", path, source);
-    let mut file = File::open(path).map_err(as_io)?;
-    let mut hasher = Sha256::new();
-    io::copy(&mut file, &mut hasher).map_err(as_io)?;
-
-    Ok(format!("{:x}", hasher.finalize()) == expected)
 }
 
 /// How many bytes are at `path`; nothing there is none.

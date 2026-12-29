@@ -251,3 +251,39 @@ fn discovery_finds_the_installed_libreoffice() {
 
     assert!(found.supports(DocumentFormat::Docx));
 }
+
+/// The requirement Nexus holds a downloaded copy to, asked of a real one (2026-12-29).
+///
+/// No test can sign as The Document Foundation, so this is the one place the exact
+/// requirement string in `release.rs` — their team, Apple's anchor, notarised — is shown to
+/// accept the real app rather than only to refuse stand-ins.
+///
+/// `--ignore-resources`, where Nexus's own check is `--deep --strict`, and on purpose: an
+/// installed `LibreOffice` that has run has broken its own seal, by writing Python bytecode
+/// caches (`__pycache__/*.pyc`) into its bundle — measured on 2026-12-29 against the copy in
+/// `/Applications`. Nexus checks its copy before it has ever run, so the seal holds there.
+/// What this test asks is only whether the requirement names the real signer.
+#[test]
+#[ignore = "requires LibreOffice; run with --ignored, or let scripts/gate.sh run it"]
+fn the_installed_libreoffice_is_signed_as_nexus_requires() {
+    let app = PathBuf::from(SOFFICE_BUNDLE_PATH)
+        .ancestors()
+        .nth(3)
+        .unwrap()
+        .to_path_buf();
+    assert!(app.ends_with("LibreOffice.app"), "{}", app.display());
+
+    let verified = std::process::Command::new("/usr/bin/codesign")
+        .args(["--verify", "--ignore-resources"])
+        .arg(format!("-R={}", lecture_convert::LIBREOFFICE.signer))
+        .arg("--")
+        .arg(&app)
+        .status()
+        .unwrap();
+
+    assert!(
+        verified.success(),
+        "{} does not meet the signer",
+        app.display()
+    );
+}

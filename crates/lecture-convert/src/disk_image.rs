@@ -6,6 +6,12 @@
 //! extended attributes a plain copy can lose, into a staging folder; only a complete copy is
 //! then renamed into place, so a copy cut short never looks installed.
 //!
+//! The copy must meet the release's signer before it is moved into place (amended
+//! 2026-12-29): `codesign --verify --deep --strict` checks the signature of every file in the
+//! bundle against the code requirement, so an app that is unsigned, signed by someone else,
+//! or altered after signing never becomes the converter. It is the copy that is checked, not
+//! the image, because the copy is what Nexus will run.
+//!
 //! The image is detached however the copy ends: [`Mounted`] detaches when it is dropped, on
 //! the error paths as much as the successful one.
 
@@ -22,7 +28,8 @@ use crate::libreoffice::unique_name;
 /// The app's folder name, at the image's root and once installed.
 pub(crate) const APP_NAME: &str = "LibreOffice.app";
 
-/// Copies [`APP_NAME`] from the disk image at `image` to `destination`, working in `beside`.
+/// Copies [`APP_NAME`] from the disk image at `image` to `destination`, working in `beside`,
+/// if the copy meets the code requirement `signer`.
 ///
 /// `destination` is replaced if something is already there: it is Nexus's own copy, and
 /// reaching this means that copy could not be run.
@@ -30,12 +37,14 @@ pub(crate) const APP_NAME: &str = "LibreOffice.app";
 /// # Errors
 ///
 /// [`ConverterSetupFailure::Unpackable`] if the image cannot be attached or holds no app,
-/// [`ConverterSetupFailure::NotSaved`] if the copy cannot be written, and
+/// [`ConverterSetupFailure::NotSaved`] if the copy cannot be written,
+/// [`ConverterSetupFailure::NotGenuine`] if it does not meet `signer`, and
 /// [`CoreError::Io`] if a working folder cannot be made or moved.
 pub(crate) fn install_app(
     image: &Path,
     beside: &Path,
     destination: &Path,
+    signer: &str,
 ) -> Result<(), CoreError> {
     let mounted = Mounted::attach(image, &beside.join(unique_name("mount")))?;
     let app = mounted.point.join(APP_NAME);
@@ -60,6 +69,10 @@ pub(crate) fn install_app(
         remove_dir(&staging)?;
         return Err(CoreError::ConverterSetup(ConverterSetupFailure::NotSaved));
     }
+    if !meets(&copied, signer)? {
+        remove_dir(&staging)?;
+        return Err(CoreError::ConverterSetup(ConverterSetupFailure::NotGenuine));
+    }
 
     if destination.exists() {
         let replaced = beside.join(unique_name("replaced"));
@@ -71,6 +84,21 @@ pub(crate) fn install_app(
         .map_err(|source| io_error("install the converter", destination, source))?;
 
     remove_dir(&staging)
+}
+
+/// Whether the app at `app` is signed, intact, and meets the code requirement `signer`.
+fn meets(app: &Path, signer: &str) -> Result<bool, CoreError> {
+    Command::new("/usr/bin/codesign")
+        .args(["--verify", "--deep", "--strict"])
+        .arg(format!("-R={signer}"))
+        .arg("--")
+        .arg(app)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map(|status| status.success())
+        .map_err(|source| io_error("check the converter's signature", app, source))
 }
 
 /// An attached disk image, detached when this is dropped.

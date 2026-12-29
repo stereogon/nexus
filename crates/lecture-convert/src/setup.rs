@@ -2,7 +2,7 @@
 //!
 //! A person who imports a slide deck should not first have to go and install another
 //! program. So the first time one needs converting, Nexus offers to fetch `LibreOffice`
-//! itself: the pinned [`ConverterRelease`] is downloaded, checked, and copied into Nexus's own
+//! itself: the [`ConverterRelease`] is downloaded, checked, and copied into Nexus's own
 //! folder in Application Support. No installer runs, no password is asked for, and nothing
 //! is added to Applications. A `LibreOffice` already installed is used instead, and nothing
 //! is downloaded at all.
@@ -10,13 +10,13 @@
 //! Everything happens in `~/Library/Application Support/Nexus/LibreOffice/`, a folder Nexus
 //! alone writes in: the download as a `.part` file until it is complete and checked, then
 //! the app itself, and briefly the image's mount and a staging copy. The download is deleted
-//! once the app is in place, so the 287 MB is not kept twice.
+//! once the app is in place, so the 302 MB is not kept twice.
 
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 
-use lecture_core::CoreError;
+use lecture_core::{ConverterSetupFailure, CoreError};
 use lecture_fs::state_base;
 
 use crate::disk_image::{self, APP_NAME};
@@ -102,7 +102,16 @@ impl ConverterSetup {
             return Ok(SetupOutcome::Cancelled);
         }
 
-        disk_image::install_app(&part, &self.home, &self.home.join(APP_NAME))?;
+        let installed =
+            disk_image::install_app(&part, &self.home, &self.home.join(APP_NAME), release.signer);
+        if let Err(CoreError::ConverterSetup(ConverterSetupFailure::NotGenuine)) = installed {
+            // Matching its published checksum, so it would only be refused again; a fresh
+            // download is the one chance of a different answer.
+            fs::remove_file(&part).map_err(|source| {
+                io_error("remove a download that is not genuine", &part, source)
+            })?;
+        }
+        installed?;
         fs::remove_file(&part)
             .map_err(|source| io_error("remove the finished download", &part, source))?;
 

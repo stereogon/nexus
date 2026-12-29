@@ -13,7 +13,12 @@ lecture. The crates and types keep their `lecture` names; nobody reads them.)* *
 in the background. The first time a slide deck or Word file needs converting, Nexus offers
 to download the converter, `LibreOffice`, once — a pinned release checked by SHA-256 —
 so nobody has to install a second app first. Nothing a person wrote or imported is ever
-sent; the window itself still cannot reach the network. Reasoning in `PROGRESS.md`.)* Full
+sent; the window itself still cannot reach the network. Reasoning in `PROGRESS.md`.)*
+*(Amended 2026-12-29 at the user's request: not a byte pin. The Document Foundation
+re-issued the pinned build in place a day after it was pinned, so Nexus pins the version
+and checks the download against the SHA-256 published beside it, then installs the app
+only if `codesign` finds it signed by the Foundation's Developer ID, team `7P5S3ZLCN7`,
+and notarised by Apple.)* Full
 requirements live in
 [`claude-spec.md`](./claude-spec.md). Current state and decision history live in
 [`PROGRESS.md`](./PROGRESS.md).

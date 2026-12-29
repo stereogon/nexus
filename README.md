@@ -76,7 +76,7 @@ Native layout and the Lagoon theme. They are retaken, posters and all, with
 - Import with `Import…`, the file picker (`⌘O`) or by dropping files on the window. PDFs are
   used as they are; PPT, PPTX, DOC and DOCX are converted to PDF once, at import, by
   LibreOffice. If you do not have it, Nexus offers to download it for you in one click
-  (301 MB, once, checked against a pinned checksum) and then converts what was waiting.
+  (302 MB, once, and installed only if it is LibreOffice's own signed, notarised copy) and then converts what was waiting.
   The original is always kept.
 - Each item can have a **number**, taken from a document's file name at import
   (`2. Process.pdf` is number 2, "Process") and editable; numbers order a folder's items.

@@ -26,8 +26,9 @@
 //! # Fetched on request, never required
 //!
 //! *(2026-12-27, at the user's request.)* A person should not have to install another
-//! program before a slide deck imports. [`ConverterSetup`] downloads the pinned
-//! [`LIBREOFFICE`] release once, when asked, into Nexus's own Application Support folder.
+//! program before a slide deck imports. [`ConverterSetup`] downloads the [`LIBREOFFICE`]
+//! version once, when asked, into Nexus's own Application Support folder, and installs it
+//! only if it is signed by its publisher and notarised by Apple (amended 2026-12-29).
 //! The converter stays optional: without it a PDF still imports, and anything else waits.
 //!
 //! # What is not here
@@ -37,6 +38,7 @@
 //! `lecture_core::select_converter`, so the iPad — which can run no converter at all — gets
 //! the same state machine without a single `#[cfg]`.
 
+mod checksum;
 mod disk_image;
 mod download;
 pub mod libreoffice;

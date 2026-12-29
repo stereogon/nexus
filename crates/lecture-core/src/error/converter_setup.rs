@@ -18,8 +18,8 @@ pub enum ConverterSetupFailure {
     /// No download address answered, or every one broke off.
     #[error("no download address could be reached")]
     Unreachable,
-    /// The file that arrived is not the one Nexus expects, byte for byte.
-    #[error("the download did not match the expected file")]
+    /// The file that arrived is not the one its publisher says it is.
+    #[error("the download did not match its published checksum")]
     Damaged,
     /// The download could not be written to this Mac.
     #[error("the download could not be saved")]
@@ -27,6 +27,9 @@ pub enum ConverterSetupFailure {
     /// The download was right, but its disk image could not be opened or copied from.
     #[error("the converter could not be unpacked")]
     Unpackable,
+    /// The app unpacked, but is not signed by its publisher and notarised by Apple.
+    #[error("the converter is not signed by its publisher")]
+    NotGenuine,
 }
 
 impl ConverterSetupFailure {
@@ -38,6 +41,7 @@ impl ConverterSetupFailure {
             Self::Damaged => "ERR_CONVERTER_DOWNLOAD_DAMAGED",
             Self::NotSaved => "ERR_CONVERTER_NOT_SAVED",
             Self::Unpackable => "ERR_CONVERTER_UNPACKABLE",
+            Self::NotGenuine => "ERR_CONVERTER_NOT_GENUINE",
         }
     }
 
@@ -51,19 +55,25 @@ impl ConverterSetupFailure {
                  what had already arrived is kept, so it carries on from there."
             }
             Self::Damaged => {
-                "The converter that arrived was not the file Nexus expects, so it was \
-                 thrown away rather than run. Nothing was installed, and your documents are \
+                "The converter did not arrive intact, so it was thrown away rather than \
+                 run. Nothing was installed, and your documents are \
                  kept and waiting. Try again; a fresh copy is downloaded."
             }
             Self::NotSaved => {
                 "The converter could not be saved on this Mac, so nothing was installed. \
-                 It needs about 1 GB free. Your documents are kept and waiting; free some \
+                 It needs about 1.2 GB free. Your documents are kept and waiting; free some \
                  space, then try again."
             }
             Self::Unpackable => {
                 "The converter downloaded, but could not be unpacked, so nothing was \
                  installed. Your documents are kept and waiting. Try again, or install \
                  LibreOffice from libreoffice.org, which Nexus uses as well."
+            }
+            Self::NotGenuine => {
+                "The converter that arrived is not signed by The Document Foundation, who \
+                 make LibreOffice, so it was thrown away rather than run. Nothing was \
+                 installed, and your documents are kept and waiting. Try again later, or \
+                 install LibreOffice from libreoffice.org, which Nexus uses as well."
             }
         }
     }

@@ -7805,3 +7805,47 @@ Gatekeeper audit is not stated to apply, but the download is still quarantined, 
 first launch meets Gatekeeper and needs System Settings → Privacy & Security → Open Anyway
 (from general knowledge of macOS 15+, not from these pages). Notarisation (an Apple
 Developer membership) is what makes `brew install` open cleanly.
+
+**2026-12-29 · The converter checks the publisher's word and signature, not a byte pin**
+The user chose, of the two options above, to **pin the version and trust the signature**.
+Built and run for real:
+
+- **Checksum per address** (`checksum.rs`). Each address's SHA-256 is read from beside it
+  (`<address>.sha256`, The Document Foundation's convention, served by their own server on
+  both `download.` and `downloadarchive.`) with redirects refused, so a mirror never vouches
+  for its own file. An address with no readable checksum is passed over, not trusted.
+- **The loop** (`download.rs`). A file at the `.part` path that matches is used as it is. A
+  download that carried on from something and then failed to resume (curl 22, `416`; or 36
+  for `file://`) or ended in the wrong file is started once more from nothing — the case of
+  a re-issue part-way through. A wrong whole file is deleted and the **next address tried**
+  (it used to stop at the first). Damaged only if files arrived and none matched.
+- **The signature** (`disk_image.rs`). Before the staged copy is renamed into place,
+  `codesign --verify --deep --strict -R='anchor apple generic and certificate
+  leaf[subject.OU] = "7P5S3ZLCN7" and notarized'`. New failure
+  `ERR_CONVERTER_NOT_GENUINE`; the download is deleted too, since it would only be refused
+  again. The requirement was measured: it accepts the real image, refuses another team
+  (exit 3), an unsigned bundle, an ad-hoc one and a tampered one.
+- **`bytes` is now "about"**, 301,958,954, for the offer and the bar (the UI already caps).
+
+**Verified for real, 2026-12-29:** a throwaway copy of `tests/end_to_end.rs` pointed at a
+scratchpad install downloaded the re-issued image in **30 s**, passed checksum and
+signature, installed **806 MB**, and all four real conversions (docx, pptx, the state
+machine, the lenient case) passed using it; then deleted. So the peak space is about
+1.1 GB — the download beside the staged copy — and `ERR_CONVERTER_NOT_SAVED` now says
+"about 1.2 GB free" (it said 1 GB, unmeasured).
+
+**Found on the way: a `LibreOffice` that has run breaks its own seal.** The copy in
+`/Applications` (26.8.1.1, Homebrew, user-owned) fails `--deep --strict` because running it
+wrote `__pycache__/*.pyc` into `LibreOfficePython.framework`. Nexus checks its copy before
+it ever runs, so this does not touch the install check — but it is why the new gate test,
+`the_installed_libreoffice_is_signed_as_nexus_requires`, uses `--ignore-resources`: it
+asks only whether the requirement string names the real signer. And it is why a copy is
+never re-verified later.
+
+Tests: `tests/setup.rs` (12, three new: next address after a mismatch, an address with no
+checksum passed over, a part from a re-issued file restarted) and `tests/genuine.rs` (3:
+unsigned refused with nothing kept, another signer refused, the installed copy still
+meets its signature after `ditto`); the stand-in app is now a real bundle signed ad hoc,
+and the tests' requirement names its identifier. Sabotage, each caught and restored:
+accepting any signature failed 2; never restarting failed 2; treating a missing checksum
+as a match failed 1.

@@ -2,45 +2,24 @@
 //!
 //! Each test builds a small `.dmg` with the Mac's own `hdiutil`, holding a stand-in
 //! `LibreOffice.app`, and serves it to the real `curl` from a `file://` address. So the
-//! download, the checksum, the attach, the copy and the detach are all the real ones; only
-//! the 287 MB file and the internet are not.
+//! download, the published checksum, the attach, the copy and the detach are all the real
+//! ones; only the 302 MB file and the internet are not. The signature check has its own file,
+//! `genuine.rs`.
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 #[path = "support/disk_image.rs"]
 mod disk_image;
+#[path = "support/setup_folder.rs"]
+mod setup_folder;
 
 use std::fs;
-use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 
-use lecture_convert::{ConverterRelease, ConverterSetup, SetupOutcome};
-use tempfile::TempDir;
+use lecture_convert::{ConverterSetup, SetupOutcome};
 
 use disk_image::Image;
-
-/// Where the download goes, standing in for Application Support.
-fn base() -> TempDir {
-    TempDir::new().unwrap()
-}
-
-fn home(base: &TempDir) -> PathBuf {
-    base.path().join("LibreOffice")
-}
-
-fn part(base: &TempDir) -> PathBuf {
-    home(base).join("LibreOffice-0.0-test.dmg.part")
-}
-
-/// Everything left in the converter's folder, by name.
-fn left_in(folder: &Path) -> Vec<String> {
-    let mut names: Vec<String> = fs::read_dir(folder)
-        .unwrap()
-        .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
-        .collect();
-    names.sort();
-    names
-}
+use setup_folder::{base, home, left_in, part};
 
 const NOWHERE: &str = "file:///nonexistent/nexus-test/LibreOffice.dmg";
 
@@ -72,18 +51,19 @@ fn it_installs_from_the_next_address_when_the_first_does_not_answer() {
 }
 
 #[test]
-fn a_download_that_is_not_the_pinned_file_is_thrown_away_and_nothing_installed() {
+fn a_download_that_is_not_the_published_file_is_thrown_away_and_nothing_installed() {
     let image = Image::new();
     let base = base();
     let setup = ConverterSetup::new(base.path());
-    let addresses = [image.address.as_str()];
-    let wrong = ConverterRelease {
-        sha256: "0000000000000000000000000000000000000000000000000000000000000000",
-        ..image.release(&addresses)
-    };
+    let wrong = image.served_from(&base.path().join("served"), &"0".repeat(64));
+    let addresses = [wrong.as_str()];
 
     let error = setup
-        .install(&wrong, &mut |_| {}, &AtomicBool::new(false))
+        .install(
+            &image.release(&addresses),
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
         .unwrap_err();
 
     assert_eq!(error.code(), "ERR_CONVERTER_DOWNLOAD_DAMAGED");
@@ -92,6 +72,50 @@ fn a_download_that_is_not_the_pinned_file_is_thrown_away_and_nothing_installed()
         !part(&base).exists(),
         "a wrong file is not kept to resume from"
     );
+}
+
+#[test]
+fn a_file_that_does_not_match_is_followed_by_the_next_address() {
+    let image = Image::new();
+    let base = base();
+    let setup = ConverterSetup::new(base.path());
+    let wrong = image.served_from(&base.path().join("served"), &"0".repeat(64));
+    let addresses = [wrong.as_str(), image.address.as_str()];
+
+    let outcome = setup
+        .install(
+            &image.release(&addresses),
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+
+    assert_eq!(outcome, SetupOutcome::Installed);
+}
+
+#[test]
+fn an_address_with_no_published_checksum_is_passed_over() {
+    let image = Image::new();
+    let base = base();
+    let setup = ConverterSetup::new(base.path());
+    let served = image.served_from(&base.path().join("served"), &image.sha256);
+    fs::remove_file(base.path().join("served/LibreOffice.dmg.sha256")).unwrap();
+    let addresses = [served.as_str()];
+
+    let error = setup
+        .install(
+            &image.release(&addresses),
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap_err();
+
+    assert_eq!(
+        error.code(),
+        "ERR_CONVERTER_UNREACHABLE",
+        "a file nothing vouches for is not fetched, let alone installed"
+    );
+    assert!(!setup.is_installed());
 }
 
 #[test]
@@ -161,8 +185,10 @@ fn a_finished_download_is_installed_without_fetching_again() {
     let setup = ConverterSetup::new(base.path());
     fs::create_dir_all(home(&base)).unwrap();
     fs::copy(&image.dmg, part(&base)).unwrap();
-    // No address can answer, so installing proves the file already there was used.
-    let addresses = [NOWHERE];
+    // The checksum is published but the image is not, so installing proves the file
+    // already there was used.
+    let only_checksum = image.only_checksum_in(&base.path().join("served"));
+    let addresses = [only_checksum.as_str()];
 
     let outcome = setup
         .install(
@@ -176,7 +202,7 @@ fn a_finished_download_is_installed_without_fetching_again() {
 }
 
 #[test]
-fn a_download_longer_than_the_release_is_started_again() {
+fn a_download_longer_than_the_file_is_started_again() {
     let image = Image::new();
     let base = base();
     let setup = ConverterSetup::new(base.path());
@@ -184,6 +210,33 @@ fn a_download_longer_than_the_release_is_started_again() {
     let mut overlong = fs::read(&image.dmg).unwrap();
     overlong.extend_from_slice(b"more than the release has");
     fs::write(part(&base), overlong).unwrap();
+    let addresses = [image.address.as_str()];
+
+    let outcome = setup
+        .install(
+            &image.release(&addresses),
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+
+    assert_eq!(outcome, SetupOutcome::Installed);
+}
+
+#[test]
+fn a_download_left_from_a_file_since_reissued_is_started_again() {
+    let image = Image::new();
+    let base = base();
+    let setup = ConverterSetup::new(base.path());
+    fs::create_dir_all(home(&base)).unwrap();
+    // The start of a different file: carrying on from it ends in something that matches
+    // nothing, as when the publisher re-issued the build part-way through.
+    let length = fs::metadata(&image.dmg).unwrap().len();
+    fs::write(
+        part(&base),
+        vec![0x5a; usize::try_from(length / 2).unwrap()],
+    )
+    .unwrap();
     let addresses = [image.address.as_str()];
 
     let outcome = setup
