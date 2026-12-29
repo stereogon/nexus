@@ -22,6 +22,12 @@ export function useMetaShortcut(
   action: () => void,
   /** Whether ⇧ is part of the chord: ⌘N and ⇧⌘N are different shortcuts (2026-11-09). */
   shift = false,
+  /**
+   * Whether ⌥ is part of the chord, as in ⌥⌘N (2026-12-29). Matched on the physical key
+   * (`event.code`), not the character: on a Mac ⌥ turns a letter into another character or
+   * a dead key, so `event.key` for ⌥⌘N is never `n`. Letters only.
+   */
+  alt = false,
 ): void {
   useEffect(() => {
     if (!enabled) {
@@ -31,7 +37,7 @@ export function useMetaShortcut(
     const onKeyDown = (event: KeyboardEvent) => {
       // `ctrlKey` is excluded rather than ignored: ⌘⌃O is a different chord, and treating
       // it as this one would fire on a shortcut someone meant for something else.
-      if (!event.metaKey || event.ctrlKey || event.altKey || event.shiftKey !== shift) {
+      if (!event.metaKey || event.ctrlKey || event.altKey !== alt || event.shiftKey !== shift) {
         return;
       }
 
@@ -41,7 +47,8 @@ export function useMetaShortcut(
         return;
       }
 
-      if (event.key.toLowerCase() !== key.toLowerCase()) {
+      const pressed = alt ? event.code === `Key${key.toUpperCase()}` : event.key.toLowerCase() === key.toLowerCase();
+      if (!pressed) {
         return;
       }
 
@@ -55,5 +62,5 @@ export function useMetaShortcut(
     return () => {
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [action, enabled, key, shift]);
+  }, [action, alt, enabled, key, shift]);
 }

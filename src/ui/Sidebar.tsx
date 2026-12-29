@@ -15,9 +15,11 @@
 import { useRef, useState } from "react";
 
 import type { LectureRow, ProblemRow } from "../ipc/vault";
+import type { Template } from "../templates/catalogue";
 import { nameOf, trail, vaultNameOf } from "./folders";
 import { SidebarFoot } from "./SidebarFoot";
 import { SidebarHead } from "./SidebarHead";
+import { TemplatePicker } from "./TemplatePicker";
 import { useMetaShortcut } from "./useMetaShortcut";
 import { useSidebarDrag, type Dragged } from "./useSidebarDrag";
 import { Folder, Lecture, NameField, Problems } from "./SidebarLecture";
@@ -95,6 +97,7 @@ export function Sidebar({
   onOpen,
   onEdit,
   onMake,
+  onMakeFromTemplate,
   onImport,
   onChooseVault,
   foot,
@@ -114,6 +117,8 @@ export function Sidebar({
   readonly onEdit: (lecture: LectureRow) => void;
   /** Makes a note or folder of that name in the folder showing. */
   readonly onMake: (making: Making, name: string) => void;
+  /** Makes a note of that name in the folder showing, started from a template (2026-12-29). */
+  readonly onMakeFromTemplate: (template: Template, name: string) => void;
   /** Picks documents to import into the folder showing. */
   readonly onImport: () => void;
   readonly onChooseVault: () => void;
@@ -125,6 +130,8 @@ export function Sidebar({
   readonly onMove: (dragged: Dragged, into: string) => void;
 }) {
   const [making, setMaking] = useState<Making | null>(null);
+  const [picking, setPicking] = useState(false);
+  const place = folder === "" ? vaultNameOf(root) : nameOf(folder);
   const box = useRef<HTMLElement | null>(null);
   const ghost = useSidebarDrag(box, onMove);
 
@@ -135,6 +142,9 @@ export function Sidebar({
   useMetaShortcut("n", !busy, () => {
     setMaking("folder");
   }, true);
+  useMetaShortcut("n", !busy, () => {
+    setPicking(true);
+  }, false, true);
 
   return (
     // A dragged width replaces the stylesheet's; `useSidebarWidth` has held it to the window.
@@ -148,8 +158,11 @@ export function Sidebar({
         busy={busy}
         onChooseVault={onChooseVault}
         onImport={onImport}
+        onFromTemplate={() => {
+          setPicking(true);
+        }}
         onMake={setMaking}
-        place={folder === "" ? vaultNameOf(root) : nameOf(folder)}
+        place={place}
         root={root}
       />
 
@@ -207,6 +220,21 @@ export function Sidebar({
       </div>
 
       <SidebarFoot root={root} {...foot} />
+
+      {picking && (
+        <TemplatePicker
+          fillIns={(name) => ({ title: name, today: new Date(), document: "", folder: folder === "" ? "" : nameOf(folder) })}
+          label="New note from a template"
+          naming={{ place }}
+          onChoose={(template, name) => {
+            setPicking(false);
+            onMakeFromTemplate(template, name);
+          }}
+          onClose={() => {
+            setPicking(false);
+          }}
+        />
+      )}
     </aside>
   );
 }

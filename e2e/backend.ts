@@ -26,6 +26,7 @@ import { folderHandlers, foldersOf, type Held } from "./answers/folders";
 import { notesHandlers } from "./answers/notes";
 import { pageShelf, pagesHandlers } from "./answers/pages";
 import { searchHandlers } from "./answers/search";
+import { templateHandlers } from "./answers/templates";
 import { CommandFailure, InLecture, type Handlers } from "./answers/shared";
 import type { Fixture } from "./fixture";
 
@@ -183,6 +184,7 @@ export function backend(fixture: Fixture): (command: string, args?: InvokeArgs) 
     ...notesHandlers(fixture),
     ...pagesHandlers(pages),
     ...searchHandlers(fixture, pages),
+    ...templateHandlers(fixture),
   };
 
   return (command, args) => {

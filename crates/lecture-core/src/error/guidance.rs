@@ -188,8 +188,8 @@ mod wording {
     pub(super) const NAME_UNUSABLE: &str = "That name cannot be used for a folder on disk. Nothing was created or renamed. \
          Try a shorter name, or one without punctuation such as slashes or colons.";
 
-    pub(super) const NAME_TAKEN: &str = "Something already has the name this folder needed, so it was left where it is \
-         rather than replacing it. Nothing was changed or deleted.";
+    pub(super) const NAME_TAKEN: &str = "Something already has the name this needed, so it was left as it is rather than \
+         replaced. Nothing was changed or deleted; choose another name and try again.";
 
     pub(super) const LOCATION_UNUSABLE: &str = "That location cannot be used inside your vault. Nothing was created or moved. \
          Choose a folder inside the vault and try again.";

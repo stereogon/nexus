@@ -13,8 +13,8 @@ import type { Fixture } from "../fixture";
 import type { Held } from "./folders";
 import type { Handlers } from "./shared";
 
-/** The pinned release's size, as `lecture_convert::LIBREOFFICE` gives it. */
-const DOWNLOAD_BYTES = 300_784_028;
+/** The release's size, as `lecture_convert::LIBREOFFICE` gives it (re-issued 2026-12-28). */
+const DOWNLOAD_BYTES = 301_958_954;
 
 /** What `install_converter` is sent: a channel the harness can post progress to. */
 const ProgressArgs = z.object({

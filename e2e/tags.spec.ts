@@ -33,7 +33,7 @@ test("several tags are typed with commas and Enter, the panel stays, and they ar
     await expect(panel(page).getByRole("button", { name: `Remove the tag ${tag}` })).toBeVisible();
   }
 
-  await panel(page).getByRole("button", { name: "Save" }).click();
+  await panel(page).getByRole("button", { name: "Save", exact: true }).click();
   await expect(panel(page)).toHaveCount(0);
 
   await edit(page);

@@ -31,9 +31,9 @@ test("a deck waiting for the converter downloads it in one click, converts, and 
   await openNexus(page, waitingFixture());
 
   await expect(card(page)).toContainText("One document is waiting for the converter.");
-  await card(page).getByRole("button", { name: "Download converter · 301 MB" }).click();
+  await card(page).getByRole("button", { name: "Download converter · 302 MB" }).click();
 
-  await expect(card(page)).toContainText("Downloading the converter… 150 MB of 301 MB");
+  await expect(card(page)).toContainText("Downloading the converter… 151 MB of 302 MB");
   await expect(card(page).getByRole("progressbar", { name: "Converter download" })).toBeVisible();
 
   await page.evaluate(() => {

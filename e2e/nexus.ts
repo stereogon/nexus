@@ -54,6 +54,15 @@ export async function openNexus(page: Page, fixture: Fixture = standardFixture()
 }
 
 /**
+ * The line in empty notes that says "Start writing…", where a person clicks to begin. Not the
+ * middle of the editor: since 2026-12-29 that is where empty notes offer their templates, so
+ * a click there chooses one.
+ */
+export function startOfEmptyNotes(notes: Locator): Locator {
+  return notes.locator(".cm-line:has(.cm-placeholder)");
+}
+
+/**
  * Steps the sidebar into the folder holding the item titled `title`, as a person would:
  * from the top of the vault, one folder at a time.
  */

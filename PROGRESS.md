@@ -7864,3 +7864,61 @@ them without moving anything. Consequences for the build: "Save as template…" 
 through the atomic path; the picker's "Yours" lists it and offers "Show templates in
 Finder"; templates are never in a vault, so the vault walk, ⌘P and the highlights library
 need no exclusion. The canvas's Picker and Surfaces boards are updated to match.
+
+**2026-12-29 · Note templates, built**
+From the canvas "Nexus — Note templates" (`Cm2FRGwYwkiVdF9D2T3hnA`), with the twelve
+built-ins and ⌥⌘N it proposed, confirmed by the user ("yeps lets do that").
+
+- **Where it lives.** The built-ins (`src/templates/built-in/*.md`, read at build time with
+  `import.meta.glob`) and the fill-ins (`templateFill.ts`) are TypeScript, not `lecture-core`:
+  a template only ever enters through the notes editor, as one edit, so undo and saving work
+  as they do for typing, and nothing new is written to disk by Rust. The person's own
+  templates are Rust's, `lecture_fs::templates` in Application Support (the entry above):
+  human file names (`Lab write-up.md`) checked by `Slug::parse`, a taken name numbered
+  " 2"… up to 999, written atomically; reading is forgiving, so hidden, non-`.md`, over
+  256 KB and unreadable files are skipped, the last logged by code only.
+- **Fill-ins:** `{{title}}`, `{{date}}` (en-GB, "29 Dec 2026"), `{{document}}`, `{{folder}}`,
+  `{{cursor}}`; an unknown name stays as written. **Changed from the canvas:** no
+  `# {{title}}` or date at the top of the built-ins, because the notes pane already draws
+  the title and "Created …" above the notes, so they would have shown twice.
+- **Three ways in.** The + menu's "Note from template…" and ⌥⌘N open the picker (shelves,
+  find, preview, a name field; a journal is named for the day, a weekly review for its
+  week); "Make note" creates the note in the folder showing and starts it from the
+  template. Empty notes beside a document offer three that suit it (a deck: Cornell,
+  revision, problem set; a PDF: paper summary, document review, book notes; Word and plain
+  notes have their own) and "All templates…". An item's edit panel has "Save notes as a
+  template": today's date becomes `{{date}}` again, and lines that point into that item —
+  `cite://` citations, `page://` links, pictures from its own `assets/` — are left out,
+  since in another note they would point at nothing. Rows now carry `from: "slides"|"word"`
+  (from the original's extension) so the offer can tell a converted deck from a PDF.
+- **Two bugs found while testing, both fixed at the cause.** (1) The hand-off from the picker
+  to the new note's editor took the template on first look; React's StrictMode runs effects
+  twice, so it went into an editor that was then thrown away, and the note opened with the
+  template but without focus, losing the first typing. Now it is looked at, and let go only
+  once the notes hold something (`startingNotes.ts`). (2) The offer sat at a fixed offset,
+  on top of the editor's placeholder, and a title wrapping onto two lines would have put it
+  over the heading; it is now placed under the placeholder by measuring it
+  (`useBelowPlaceholder.ts`), since CodeMirror draws the placeholder `aria-hidden` and
+  ignoring the pointer, so the buttons cannot live inside it. A journey checks it is below.
+- **What the full suite found.** Eighteen older journeys broke, for two reasons, neither a
+  weakened test. Playwright matches names by substring, so `Save` now also found "Save notes
+  as a template" and `Note` "Note from template…"; those locators are `exact` now. And the
+  middle of empty notes, where journeys clicked to start typing, is now where the offered
+  templates sit, so the click chose one — true for a person too. The offer now lets the
+  pointer through everywhere but its buttons, and journeys start writing by clicking the
+  "Start writing…" line (`startOfEmptyNotes` in `e2e/nexus.ts`), where a person begins. The
+  save button sits under the item's meta line, above the form, because Native pins Delete
+  level with Save at the sheet's foot and a button below the form pushed them apart.
+- **Not built, from the canvas:** ⌘1–⌘3 for the three offered templates; ⌘1–3 already mean
+  other things in places, and clicking or tabbing to them is enough for now. Templates in a
+  vault folder that would sync to the iPad remain the later addition the entry above names.
+- **Visually checked** in Classic and Native, light and Neon dark, by a throwaway journey
+  (deleted). Native's picker uses the shared `search-window` glass; headless WebKit does not
+  draw backdrop blur, so the screenshots show the page through it sharply, as they do for
+  ⌘P — the computed style has the blur.
+
+Tests: vitest `src/templates` (31: fill-ins, saving back, the catalogue, the list rules, the
+hand-off); `crates/lecture-fs/tests/templates.rs` (6) and `crates/src-tauri/tests/converted_from.rs`
+(1); `e2e/templates.spec.ts` (7 journeys). Sabotage: ⌥ ignored again by the shortcut hook
+failed the ⌥⌘N journey; the hand-off taken on first look failed the + menu journey (that is
+how bug 1 was found).

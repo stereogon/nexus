@@ -100,7 +100,7 @@ test("the editor opens beside the document rather than instead of it", async ({ 
 test("renaming the open lecture renames it on screen", async ({ page }) => {
   await page.getByRole("button", { name: `Edit ${READING.title}` }).click();
   await page.getByLabel("Title").fill("2. The Requirements Engineering Process");
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
 
   await expect(page.locator(".viewer-bar")).toContainText("2. The Requirements Engineering Process");
   await expect(page.locator(".viewer-title")).toHaveText("week-2 /2. The Requirements Engineering Process");

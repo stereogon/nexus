@@ -168,6 +168,7 @@ export function App() {
             onChooseVault={choose}
             foot={foot}
             onMake={actions.make}
+            onMakeFromTemplate={actions.makeFromTemplate}
             onOpen={(lecture) => {
               reading.open(summary.root, lecture);
             }}
@@ -202,6 +203,7 @@ export function App() {
         ) : open !== null ? (
           <Reading
             arrival={finding.arrival}
+            beside={open.document === null ? "nothing" : (open.lecture.from ?? "pdf")}
             directory={open.lecture.directory}
             document={open.document}
             onClose={reading.close}
@@ -239,6 +241,10 @@ export function App() {
             onDelete={() => {
               setEditing(null);
               actions.remove(editing);
+            }}
+            onKeepAsTemplate={() => {
+              setEditing(null);
+              actions.keepAsTemplate(editing);
             }}
             vaultName={vaultNameOf(summary.root)}
           />

@@ -10,6 +10,7 @@
       "createdAt": "2026-10-27T16:00:00Z",
       "directory": "cs454/01-raft",
       "documentReady": true,
+      "from": "slides",
       "kind": "document",
       "module": "Consensus",
       "number": null,

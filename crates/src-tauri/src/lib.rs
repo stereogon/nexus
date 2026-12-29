@@ -25,6 +25,7 @@ pub mod picker;
 pub mod position;
 pub mod reorganize;
 pub mod search;
+pub mod templates;
 pub mod theme;
 pub mod trash;
 pub mod vault;
@@ -110,6 +111,9 @@ pub fn run() -> Result<(), tauri::Error> {
             converter::cancel_converter_install,
             converter::convert_waiting,
             edit_lecture,
+            templates::own_templates,
+            templates::save_template,
+            templates::show_templates,
             folders::create_folder,
             folders::create_note,
             folders::move_item,

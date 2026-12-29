@@ -5,7 +5,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { READING, standardFixture } from "./fixture";
-import { openLecture, openNexus, saved } from "./nexus";
+import { openLecture, openNexus, saved, startOfEmptyNotes } from "./nexus";
 
 const notes = (page: Page) => page.getByRole("complementary", { name: "Notes" });
 
@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 /** Pastes a file into the editor, as the clipboard would deliver it. */
 async function paste(page: Page, bytes: number[], type: string): Promise<void> {
-  await notes(page).locator(".cm-content").click();
+  await notes(page).locator(".cm-content").focus();
   await notes(page)
     .locator(".cm-content")
     .evaluate(
@@ -55,7 +55,7 @@ test("pasting something that only claims to be an image is refused, with a reaso
 });
 
 test("an image path outside the lecture is not loaded", async ({ page }) => {
-  await notes(page).locator(".cm-content").click();
+  await startOfEmptyNotes(notes(page)).click();
   await page.keyboard.type("![x](../../secret.png)");
   await page.keyboard.press("Enter");
 

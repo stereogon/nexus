@@ -1,0 +1,273 @@
+/**
+ * Note templates (2026-12-29), from the canvas "Nexus — Note templates": the picker (board 2)
+ * and the offer in empty notes (board 3). The picker is ⌘P's window wider — it carries the
+ * `search-window` class for the scrim, the frame and Native's glass — with three columns.
+ */
+
+.template-picker {
+  width: min(1040px, calc(100vw - 48px));
+  height: min(640px, 80vh);
+  max-height: none;
+}
+
+.template-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.template-head h2 {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.template-head input {
+  margin-left: auto;
+  width: 280px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.template-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 180px 320px minmax(0, 1fr);
+}
+
+.template-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-right: 1px solid var(--border);
+}
+
+.template-shelf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.template-shelf:hover:not(:disabled) {
+  background: var(--accent-wash);
+}
+
+.template-shelf[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.template-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-meta);
+}
+
+.template-shelf[aria-pressed="true"] .template-count {
+  color: var(--accent);
+}
+
+.template-finder {
+  margin-top: auto;
+  font-size: 12px;
+  text-align: left;
+}
+
+.template-list {
+  margin: 0;
+  padding: 10px;
+  overflow-y: auto;
+  list-style: none;
+  border-right: 1px solid var(--border);
+}
+
+.template-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: default;
+}
+
+.template-option:hover {
+  background: var(--accent-wash);
+}
+
+.template-option[aria-selected="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-soft);
+}
+
+.template-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.template-description,
+.template-empty {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-meta);
+}
+
+.template-empty {
+  padding: 10px 12px;
+}
+
+.template-preview {
+  min-width: 0;
+  overflow: auto;
+  padding: 20px 24px;
+  background: var(--chrome);
+}
+
+.template-preview pre {
+  margin: 0;
+  padding: 18px 22px;
+  min-height: calc(100% - 36px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.template-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.template-naming {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.template-naming input {
+  width: 280px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.template-place {
+  font-weight: 400;
+  color: var(--text-meta);
+}
+
+.template-keys {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-meta);
+}
+
+/* ---- The offer in empty notes ---------------------------------------------------- */
+
+.notes-pane {
+  position: relative;
+}
+
+/* Placed under the editor's placeholder by `useBelowPlaceholder`. It lies over the editor,
+   so only its buttons take the pointer: a click between them still lands in the notes. */
+.template-start {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: min(340px, calc(100% - 64px));
+}
+
+.template-start button {
+  pointer-events: auto;
+}
+
+.template-start p {
+  margin: 0 0 4px;
+  font-family: var(--font-prose);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-meta);
+}
+
+.template-suggestion {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.template-suggestion:first-of-type {
+  border-color: var(--accent-soft);
+  background: var(--accent-wash);
+}
+
+.template-suggestion:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+/* ---- Save notes as a template, in an item's edit panel --------------------------- */
+
+/* A small action under the item's "Document · in week-2" line, not a full-width bar. */
+button.editor-template {
+  align-self: flex-start;
+  width: auto;
+  height: auto;
+  margin: -4px 0 14px;
+  padding: 2px 0;
+  background: none;
+  font-size: 13px;
+  color: var(--accent);
+}

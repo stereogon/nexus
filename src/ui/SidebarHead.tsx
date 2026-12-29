@@ -16,6 +16,7 @@ export function SidebarHead({
   root,
   busy,
   onMake,
+  onFromTemplate,
   onImport,
   onChooseVault,
   place,
@@ -23,6 +24,8 @@ export function SidebarHead({
   readonly root: string;
   readonly busy: boolean;
   readonly onMake: (making: Making) => void;
+  /** Opens the template picker for a new note (2026-12-29). */
+  readonly onFromTemplate: () => void;
   readonly onImport: () => void;
   readonly onChooseVault: () => void;
   /** The name of the folder showing, which the + menu says new things go into. */
@@ -80,6 +83,7 @@ export function SidebarHead({
           at={open.at}
           items={[
             { label: "Note", icon: <NoteIcon />, keys: "⌘N", onSelect: () => { onMake("note"); } },
+            { label: "Note from template…", icon: <NoteIcon />, keys: "⌥⌘N", onSelect: onFromTemplate },
             { label: "Folder", icon: <FolderIcon />, keys: "⇧⌘N", onSelect: () => { onMake("folder"); } },
             { label: "Import document…", icon: <ImportIcon />, keys: "⌘O", onSelect: onImport },
           ]}

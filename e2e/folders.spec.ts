@@ -5,7 +5,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { OTHER, READING } from "./fixture";
-import { openLecture, openNexus, showFolderOf } from "./nexus";
+import { openLecture, openNexus, showFolderOf, startOfEmptyNotes } from "./nexus";
 
 const sidebar = (page: Page) => page.locator(".sidebar");
 const crumbs = (page: Page) => page.getByRole("navigation", { name: "Folder" });
@@ -38,7 +38,7 @@ test("a folder made here is stepped into, and a note made there opens to be writ
   await expect(sidebar(page).getByText(/Nothing in .* yet/)).toBeVisible();
 
   await page.getByRole("button", { name: "New note, folder or import" }).click();
-  await page.getByRole("menuitem", { name: "Note" }).click();
+  await page.getByRole("menuitem", { name: "Note", exact: true }).click();
   await page.getByLabel("Name of the new note").fill("Monday plans");
   await page.getByLabel("Name of the new note").press("Enter");
 
@@ -63,7 +63,7 @@ test("a folder made here is stepped into, and a note made there opens to be writ
   await expect(sidebar(page).getByRole("button", { name: "Monday plans", exact: true })).toBeVisible();
   await expect(notes.locator(".notes-bar")).toContainText("Journal /");
 
-  await notes.locator(".cm-content").click();
+  await startOfEmptyNotes(notes).click();
   await page.keyboard.type("Call the library");
   await expect(notes.locator(".notes-status")).toHaveText("Saved");
 
@@ -73,7 +73,7 @@ test("a folder made here is stepped into, and a note made there opens to be writ
 
 test("a blank name makes nothing", async ({ page }) => {
   await page.getByRole("button", { name: "New note, folder or import" }).click();
-  await page.getByRole("menuitem", { name: "Note" }).click();
+  await page.getByRole("menuitem", { name: "Note", exact: true }).click();
   await page.getByLabel("Name of the new note").press("Enter");
 
   await expect(page.getByLabel("Name of the new note")).toHaveCount(0);
@@ -88,7 +88,7 @@ test("moving the open document takes it, and the sidebar, to its new folder", as
   // Filed by where it is now, so none of the old fields are asked for.
   await expect(panel.getByLabel("Course")).toHaveCount(0);
   await panel.getByLabel("Folder").selectOption("week-1");
-  await panel.getByRole("button", { name: "Save" }).click();
+  await panel.getByRole("button", { name: "Save", exact: true }).click();
 
   // Confirmed with the document still open: the message floats over whatever is open.
   await expect(page.getByRole("status").filter({ hasText: `Moved "${READING.title}" to week-1.` })).toBeVisible();

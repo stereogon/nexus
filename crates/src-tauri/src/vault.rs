@@ -93,6 +93,11 @@ pub struct LectureRow {
     /// Sent rather than derived in the UI, so the rule for "openable" lives in one place —
     /// the domain — instead of being reimplemented in TypeScript against a state name.
     pub document_ready: bool,
+    /// What a converted document was before it became a PDF: `slides` or `word`, so the
+    /// notes beside it can suggest templates that suit it (2026-12-29). Absent for a PDF
+    /// imported as one, and for a note.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<&'static str>,
 }
 
 /// Something the walk could not use, with a reason to show.
@@ -198,6 +203,24 @@ pub(crate) fn row(bundle: &lecture_core::LectureBundle) -> LectureRow {
         // A note has nothing to convert and nothing to render, which is what these say.
         conversion: source.map_or("notRequired", |held| name_of(held.conversion().state())),
         document_ready: source.is_some_and(lecture_core::Source::document_is_ready),
+        from: source.and_then(converted_from),
+    }
+}
+
+/// `slides` or `word` for a document converted from one, read from its kept original.
+fn converted_from(source: &lecture_core::Source) -> Option<&'static str> {
+    let extension = source
+        .original()?
+        .name()
+        .as_str()
+        .rsplit_once('.')?
+        .1
+        .to_owned();
+
+    match lecture_core::DocumentFormat::from_extension(&extension).ok()? {
+        lecture_core::DocumentFormat::Pptx | lecture_core::DocumentFormat::Ppt => Some("slides"),
+        lecture_core::DocumentFormat::Docx | lecture_core::DocumentFormat::Doc => Some("word"),
+        lecture_core::DocumentFormat::Pdf => None,
     }
 }
 

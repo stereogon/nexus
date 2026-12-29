@@ -51,6 +51,7 @@ function panel() {
       lecture={LECTURE}
       onCancel={onCancel}
       onDelete={onDelete}
+      onKeepAsTemplate={vi.fn()}
       onSave={onSave}
       vaultName="StudyVault"
     />,

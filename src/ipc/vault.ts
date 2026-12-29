@@ -58,6 +58,8 @@ export const LectureRowSchema = z.object({
   tags: z.array(z.string()),
   conversion: ConversionStateSchema,
   documentReady: z.boolean(),
+  /** What a converted document was: slides or Word. Absent for a PDF and for a note (2026-12-29). */
+  from: z.enum(["slides", "word"]).optional(),
 });
 
 /** Something the vault walk could not use, with a reason to show. */

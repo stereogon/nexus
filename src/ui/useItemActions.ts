@@ -16,6 +16,11 @@ import {
   type LectureRow,
 } from "../ipc/vault";
 import { moveFolder, moveItem } from "../ipc/moves";
+import { loadNotes } from "../ipc/notes";
+import { saveTemplate } from "../ipc/templates";
+import type { Template } from "../templates/catalogue";
+import { startNotesWith } from "../templates/startingNotes";
+import { asTemplate, fillTemplate } from "../templates/templateFill";
 import { nameOf, parentOf, spoken } from "./folders";
 import type { Making } from "./sidebarRows";
 import type { Opening } from "./useOpenLecture";
@@ -35,6 +40,10 @@ export function useItemActions({
   readonly onFolder: (path: string) => void;
 }): {
   readonly make: (making: Making, name: string) => void;
+  /** Makes a note called `name` in the folder showing, started from `template` (2026-12-29). */
+  readonly makeFromTemplate: (template: Template, name: string) => void;
+  /** Saves an item's notes as one of the person's templates, named after it (2026-12-29). */
+  readonly keepAsTemplate: (item: LectureRow) => void;
   readonly save: (item: LectureRow, edit: LectureEdit, folder: string) => void;
   /** Moves an item into the vault's `.trash`, closing it first if it is open. */
   readonly remove: (item: LectureRow) => void;
@@ -62,6 +71,46 @@ export function useItemActions({
       });
     },
     [against, folder, onFolder, reading, vault],
+  );
+
+  const makeFromTemplate = useCallback(
+    (template: Template, name: string) => {
+      if (vault === null) {
+        return;
+      }
+
+      against(vault, async () => {
+        const made = await createNote(vault, folder, name);
+        // Waiting for the note's editor, which exists only once the note has opened.
+        startNotesWith(
+          made.directory,
+          fillTemplate(template.body, { title: made.title, today: new Date(), document: "", folder: nameOf(folder) }),
+        );
+        reading.open(vault, made);
+        return null;
+      });
+    },
+    [against, folder, reading, vault],
+  );
+
+  const keepAsTemplate = useCallback(
+    (item: LectureRow) => {
+      if (vault === null) {
+        return;
+      }
+
+      against(vault, async () => {
+        // What is saved on disk: notes save as they are typed, a moment behind the keys.
+        const { text } = await loadNotes(vault, item.directory);
+        if (text.trim() === "") {
+          return `"${item.title}" has no notes yet, so there was nothing to save as a template.`;
+        }
+        const saved = await saveTemplate(item.title, asTemplate(text, new Date()));
+
+        return `Saved "${saved}" as a template. It is in every vault's Note from template… list.`;
+      });
+    },
+    [against, vault],
   );
 
   const save = useCallback(
@@ -176,5 +225,5 @@ export function useItemActions({
 
   return {
     relocate,
-    relocateFolder, make, save, remove };
+    relocateFolder, make, makeFromTemplate, keepAsTemplate, save, remove };
 }

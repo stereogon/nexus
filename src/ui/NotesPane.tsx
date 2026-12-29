@@ -15,12 +15,15 @@ import { asCommandError, type CommandError } from "../ipc/vault";
 
 import { assetUrl } from "../notes/assets";
 import type { PageHeading } from "../notes/pageHeading";
+import type { NotesBeside } from "../templates/catalogue";
 import { Failure } from "./Failure";
+import { nameOf, parentOf } from "./folders";
 import { NotesEditor, type NotesHandle } from "./NotesEditor";
 import { acceptNotesDrops } from "./notesDrop";
 import { NotesConflict } from "./NotesConflict";
 import { NotesHeader, type Alone } from "./NotesHeader";
 import { PagesControl } from "./PagesPanel";
+import { TemplateStart } from "./TemplateStart";
 import type { ItemPages } from "./useItemPages";
 import { useNotePages } from "./useNotePages";
 import { useNotes } from "./useNotes";
@@ -55,6 +58,7 @@ export function NotesPane({
   heading,
   item,
   itemTitle,
+  beside,
 }: {
   readonly vault: string;
   readonly directory: string;
@@ -82,6 +86,8 @@ export function NotesPane({
   readonly item: ItemPages;
   /** The item's name, the first step of a page's path. */
   readonly itemTitle: string;
+  /** What is open beside the notes, for the templates offered while they are empty. */
+  readonly beside: NotesBeside;
 }) {
   const notes = useNotes(vault, directory, item.open);
   const { open: note, noteCited } = item;
@@ -99,6 +105,12 @@ export function NotesPane({
   const pane = useRef<HTMLElement | null>(null);
   const editor = useRef<NotesHandle | null>(null);
   const pages = useNotePages({ vault, directory, item, itemTitle, linked: notes.linked, editor });
+  // Whether anything is written, for the templates offered in empty notes. Set only when it
+  // changes, so typing does not re-render the pane.
+  const [empty, setEmpty] = useState(true);
+  useEffect(() => {
+    setEmpty((notes.loaded?.text ?? "").trim() === "");
+  }, [notes.loaded]);
 
   // The editor's handle, kept here for drops as well as handed up to `Reading`.
   const handles = useCallback(
@@ -214,7 +226,10 @@ export function NotesPane({
         <NotesEditor
           generation={notes.generation}
           handle={handles}
-          onChange={notes.change}
+          onChange={(text) => {
+            notes.change(text);
+            setEmpty(text.trim() === "");
+          }}
           onCite={onCite}
           imageUrl={(src) => assetUrl(vault, directory, src)}
           onPasteImage={pasteImage}
@@ -232,6 +247,21 @@ export function NotesPane({
             item.openNote(pages.trail.at(-2)?.note ?? null);
           }}
           text={notes.loaded.text}
+        />
+      )}
+      {notes.loaded !== null && item.open === null && (
+        <TemplateStart
+          beside={beside}
+          directory={directory}
+          editor={editor}
+          empty={empty}
+          fillIns={() => ({
+            title: itemTitle,
+            today: new Date(),
+            document: alone === null ? itemTitle : "",
+            folder: nameOf(parentOf(directory)),
+          })}
+          generation={notes.generation}
         />
       )}
       {pages.dialog}

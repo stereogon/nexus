@@ -20,6 +20,7 @@ import type { Annotation } from "../ipc/annotations";
 import type { OpenedDocument } from "../ipc/document";
 import { citationBlock } from "../notes/citation";
 import { headingMeta, type PageHeading } from "../notes/pageHeading";
+import type { NotesBeside } from "../templates/catalogue";
 import { parentOf, spoken } from "./folders";
 import { PaneDivider } from "./PaneDivider";
 import type { NotesHandle } from "./NotesEditor";
@@ -40,6 +41,7 @@ export function Reading({
   directory,
   onClose,
   arrival,
+  beside,
 }: {
   /** `null` for a plain note: its notes are then the whole pane. */
   readonly document: OpenedDocument | null;
@@ -51,6 +53,8 @@ export function Reading({
   readonly onClose: () => void;
   /** A place to go in this lecture, from a search result or the highlights library. */
   readonly arrival: Arrival | null;
+  /** What is open beside the notes, for the templates their empty state offers. */
+  readonly beside: NotesBeside;
 }) {
   const notes = useRef<NotesHandle | null>(null);
   const area = useRef<HTMLDivElement | null>(null);
@@ -213,6 +217,7 @@ export function Reading({
           heading={noteHeading}
           item={item}
           itemTitle={title}
+          beside={beside}
           alone={{ title, place: spoken(parentOf(directory)), onClose }}
           directory={directory}
           handle={notes}
@@ -249,6 +254,7 @@ export function Reading({
         heading={noteHeading}
         item={item}
         itemTitle={title}
+        beside={beside}
         directory={directory}
         handle={notes}
         hidden={documentShown && !notesOpen}

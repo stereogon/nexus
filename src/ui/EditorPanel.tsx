@@ -43,6 +43,7 @@ export function EditorPanel({
   onCancel,
   onSave,
   onDelete,
+  onKeepAsTemplate,
 }: {
   readonly busy: boolean;
   readonly lecture: LectureRow;
@@ -51,6 +52,8 @@ export function EditorPanel({
   readonly onCancel: () => void;
   readonly onSave: (edit: LectureEdit, folder: string) => void;
   readonly onDelete: () => void;
+  /** Saves this item's notes as a template, for every vault (2026-12-29). */
+  readonly onKeepAsTemplate: () => void;
 }) {
   const panel = useRef<HTMLElement | null>(null);
   const place = spoken(parentOf(lecture.directory));
@@ -118,6 +121,11 @@ export function EditorPanel({
         {lecture.kind === "note" ? "Note" : "Document"}
         {place === "" ? " · at the top of the vault" : ` · in ${place}`}
       </p>
+
+      {/* Above the form, not under it: Native pins Delete level with Save at the sheet's foot. */}
+      <button className="quiet editor-template" disabled={busy} onClick={onKeepAsTemplate} type="button">
+        Save notes as a template
+      </button>
 
       <LectureEditor
         busy={busy}

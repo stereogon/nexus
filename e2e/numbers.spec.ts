@@ -25,7 +25,7 @@ test("an older lecture's number can be taken out of its title in one click", asy
   await expect(panel(page).getByLabel("Number")).toHaveValue("2");
   await expect(panel(page).getByLabel("Title")).toHaveValue("ProcessOverview");
 
-  await panel(page).getByRole("button", { name: "Save" }).click();
+  await panel(page).getByRole("button", { name: "Save", exact: true }).click();
 
   const row = page.getByRole("button", { name: "ProcessOverview", exact: true });
   await expect(row).toBeVisible();
@@ -36,7 +36,7 @@ test("a number typed in the panel is the one the sidebar shows", async ({ page }
   await edit(page, READING.title);
 
   await panel(page).getByLabel("Number").fill("4b");
-  await panel(page).getByRole("button", { name: "Save" }).click();
+  await panel(page).getByRole("button", { name: "Save", exact: true }).click();
 
   await expect(page.getByRole("button", { name: READING.title, exact: true }).locator(".row-num")).toHaveText("4b");
 });

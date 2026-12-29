@@ -27,6 +27,11 @@ declare global {
     __NEXUS_E2E_EMIT__?: (event: string, payload: unknown) => Promise<void>;
     /** Set by the harness: lets a running converter download finish (2026-12-27). */
     __NEXUS_E2E_CONVERTER__?: { readonly finish: () => void };
+    /** Set by the harness: the person's templates as saved, and Finder openings (2026-12-29). */
+    __NEXUS_E2E_TEMPLATES__?: {
+      readonly saved: (name: string) => string | null;
+      readonly shownInFinder: () => number;
+    };
   }
 }
 
@@ -73,6 +78,8 @@ export interface Fixture {
   readonly clipboard?: string;
   /** Whether this Mac has a converter (2026-12-27); absent means it does not. */
   readonly converter?: "missing" | "installed";
+  /** The person's own templates, name to Markdown (2026-12-29); absent means none. */
+  readonly templates?: Readonly<Record<string, string>>;
 }
 
 /** A page inside an item's notes, as a journey seeds it. */

@@ -77,6 +77,7 @@ function show(
     onOpen: vi.fn(),
     onEdit: vi.fn(),
     onMake: vi.fn(),
+    onMakeFromTemplate: vi.fn(),
     onImport: vi.fn(),
     onChooseVault: vi.fn(),
     foot: footing(),

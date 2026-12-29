@@ -4,7 +4,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { READING } from "./fixture";
-import { bed, dragAcross, openLecture, openNexus, pageField, settleOn, textOn, saved } from "./nexus";
+import { bed, dragAcross, openLecture, openNexus, pageField, saved, settleOn, startOfEmptyNotes, textOn } from "./nexus";
 
 const MENU = { name: "Highlight as" } as const;
 
@@ -35,7 +35,7 @@ test("the notes sit beside the document, not over it", async ({ page }) => {
 });
 
 test("what is typed is saved, and is there when the lecture is opened again", async ({ page }) => {
-  await editor(page).click();
+  await startOfEmptyNotes(notes(page)).click();
   await page.keyboard.type("Raft elects a leader.");
   await expect(notes(page).getByText("Saved", { exact: true })).toBeVisible();
 
@@ -100,7 +100,7 @@ test("the notes can be hidden and shown, and the document widens", async ({ page
 });
 
 test("hiding the notes keeps what was typed and where the cursor was", async ({ page }) => {
-  await editor(page).click();
+  await startOfEmptyNotes(notes(page)).click();
   await page.keyboard.type("Before. After.");
   for (let step = 0; step < 6; step += 1) {
     await page.keyboard.press("ArrowLeft");

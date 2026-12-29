@@ -31,7 +31,7 @@ test("the notes begin with the item's title and when it was made", async ({ page
 test("renaming the item renames the notes' title in place", async ({ page }) => {
   await page.getByRole("button", { name: `Edit ${READING.title}` }).click();
   await page.getByRole("complementary", { name: "Edit document" }).getByLabel("Title").fill("Raft, revised");
-  await page.getByRole("complementary", { name: "Edit document" }).getByRole("button", { name: "Save" }).click();
+  await page.getByRole("complementary", { name: "Edit document" }).getByRole("button", { name: "Save", exact: true }).click();
 
   await expect(notes(page).locator(".md-page-title")).toHaveText("Raft, revised");
 });

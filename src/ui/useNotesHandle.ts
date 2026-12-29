@@ -1,6 +1,6 @@
 /**
  * What the notes pane can ask of the editor: insert a citation, a page link or images, take
- * out deleted pages' links, show a line.
+ * out deleted pages' links, show a line, start empty notes from a template.
  * Moved out of `NotesEditor` on 2026-11-08, unchanged, to keep that file to its job of
  * building and hosting the view.
  */
@@ -9,6 +9,7 @@ import { useImperativeHandle, type Ref, type RefObject } from "react";
 
 import { citationAt } from "../notes/insert";
 import { removePageLinks } from "../notes/pageLinks";
+import type { Filled } from "../templates/templateFill";
 import type { Point } from "./notesDrop";
 
 /** What the pane can ask of the editor. */
@@ -24,6 +25,12 @@ export interface NotesHandle {
   readonly showLine: (line: number) => void;
   /** Links images where they were dropped — `at` in window CSS pixels — or at the cursor. */
   readonly insertImages: (paths: readonly string[], at: Point) => void;
+  /**
+   * Starts empty notes from a filled-in template, with the cursor where it says typing
+   * starts (2026-12-29). One ordinary edit, so ⌘Z takes it out again. Does nothing, and says
+   * so, if anything at all has been written: a template never replaces typing.
+   */
+  readonly startFrom: (filled: Filled) => boolean;
 }
 
 export function useNotesHandle(handle: Ref<NotesHandle>, view: RefObject<EditorView | null>): void {
@@ -67,6 +74,23 @@ export function useNotesHandle(handle: Ref<NotesHandle>, view: RefObject<EditorV
 
         editor.dispatch({ changes: { from, insert }, selection: { anchor: from + insert.length }, scrollIntoView: true });
         editor.focus();
+      },
+      startFrom: (filled: Filled) => {
+        const editor = view.current;
+
+        if (editor === null || editor.state.doc.toString().trim() !== "") {
+          return false;
+        }
+
+        editor.dispatch({
+          changes: { from: 0, to: editor.state.doc.length, insert: filled.text },
+          selection: { anchor: Math.min(filled.cursor, filled.text.length) },
+          scrollIntoView: true,
+          userEvent: "input.template",
+        });
+        editor.focus();
+
+        return true;
       },
       showLine: (line: number) => {
         const editor = view.current;

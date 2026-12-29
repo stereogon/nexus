@@ -39,6 +39,7 @@ mod reorganize_store;
 mod versioned;
 
 pub mod storage;
+pub mod templates;
 pub mod theme;
 pub mod toolbar;
 pub mod vault;

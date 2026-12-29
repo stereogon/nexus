@@ -41,7 +41,7 @@ test("Details is the canvas's centred sheet in Native, over the panes rather tha
   expect(Math.abs((sheet?.x ?? 0) + (sheet?.width ?? 0) / 2 - (window?.width ?? 0) / 2)).toBeLessThan(1);
   // Delete… on the buttons' row, at its left.
   const remove = await page.getByRole("button", { name: /^Delete this/u }).boundingBox();
-  const save = await page.getByRole("button", { name: "Save" }).boundingBox();
+  const save = await page.getByRole("button", { name: "Save", exact: true }).boundingBox();
 
   expect(Math.abs((remove?.y ?? 0) - (save?.y ?? 0))).toBeLessThan(1);
   expect(remove?.x ?? 0).toBeLessThan((sheet?.x ?? 0) + 60);
@@ -232,7 +232,7 @@ test("in Native Details is a grouped list: each label beside its value, no box r
   await expect(title.locator("input")).toHaveCSS("text-align", "right");
   // Cancel before Save, as the Mac orders a sheet's buttons.
   const cancel = await page.getByRole("button", { name: "Cancel" }).boundingBox();
-  const save = await page.getByRole("button", { name: "Save" }).boundingBox();
+  const save = await page.getByRole("button", { name: "Save", exact: true }).boundingBox();
 
   expect(cancel?.x ?? 0).toBeLessThan(save?.x ?? 0);
 });

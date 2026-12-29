@@ -4,7 +4,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { READING } from "./fixture";
-import { dragAcross, openLecture, openNexus, textOn } from "./nexus";
+import { dragAcross, openLecture, openNexus, startOfEmptyNotes, textOn } from "./nexus";
 
 const MENU = { name: "Highlight as" } as const;
 
@@ -69,7 +69,7 @@ test("taking back a Remove brings the same highlight back, so its citations stil
 test("⌘Z in the notes undoes the typing, never a highlight", async ({ page }) => {
   await highlightHeading(page);
 
-  await notes(page).locator(".cm-content").click();
+  await startOfEmptyNotes(notes(page)).click();
   await page.keyboard.type("abc");
 
   // More presses than there is typing: once the notes' own history is empty, the key must

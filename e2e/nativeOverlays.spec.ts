@@ -6,7 +6,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { OTHER, READING, standardFixture } from "./fixture";
-import { openLecture, openNexus } from "./nexus";
+import { openLecture, openNexus, startOfEmptyNotes } from "./nexus";
 
 const LAUNCH = { code: "LAUNCHES_A_PROGRAM", severity: "notable", explanation: "It asks to run a program. Nexus never runs one." } as const;
 const notes = (page: Page) => page.getByRole("complementary", { name: "Notes" });
@@ -52,7 +52,7 @@ async function channels(page: Page, colour: string): Promise<number[]> {
 
 test("the table dialog the notes open is drawn over the document's header and notice", async ({ page }) => {
   await openWithNotice(page);
-  await notes(page).locator(".cm-content").click();
+  await startOfEmptyNotes(notes(page)).click();
   await notes(page).getByRole("button", { name: "Add a line below" }).click();
   await page.getByRole("menu", { name: "Turn into" }).getByRole("menuitem", { name: "Table" }).click();
 
@@ -95,7 +95,7 @@ test("Settings, the errors panel and a menu are the theme's own colour, and the 
   await near(panel);
   await page.getByRole("button", { name: "Close the error panel" }).click();
 
-  await notes(page).locator(".cm-content").click();
+  await startOfEmptyNotes(notes(page)).click();
   await notes(page).getByRole("button", { name: "Add a line below" }).click();
   await near(page.getByRole("menu", { name: "Turn into" }));
 });
