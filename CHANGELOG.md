@@ -13,6 +13,8 @@ refuses a tag that disagrees with any of them (`scripts/release-check.sh`).
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-02
+
 The first release.
 
 ### Notes
