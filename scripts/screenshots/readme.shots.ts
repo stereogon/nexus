@@ -96,3 +96,20 @@ test("themes", async ({ page }) => {
     line: "Each in its own colours, light and dark, with fonts and page tones from Printed to Night.",
   });
 });
+
+test("templates", async ({ page }) => {
+  await open(page, LECTURE.title);
+  // Headless WebKit draws no backdrop blur, so Native's glass showed the lecture behind the
+  // picker as sharp as the picker itself. The app blurs it by 40px, nearly to one colour;
+  // the theme's own surface stands in for that here, in the picture only.
+  await page.addStyleTag({ content: ".search-window { background: var(--surface) !important; }" });
+  await page.keyboard.press("Alt+Meta+KeyN");
+  const picker = page.getByRole("dialog", { name: "New note from a template" });
+  await picker.getByRole("button", { name: /^Study/u }).click();
+  await picker.getByRole("option", { name: /Lecture notes \(Cornell\)/u }).click();
+  await rest(page);
+  await poster(page, `${OUT}/templates.jpg`, {
+    headline: "Start from a template.",
+    line: "Twelve for study, research, reading, work and planning, or save your own. Each fills in the date and the document, and puts you where to start typing.",
+  });
+});

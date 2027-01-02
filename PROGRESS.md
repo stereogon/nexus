@@ -7969,3 +7969,16 @@ once in the repository's settings, source "GitHub Actions"; the site is public f
 (3) The agent-files split sajilo uses (a tool-neutral `AGENTS.md`, a short `CLAUDE.md`, a
 handoff with a status board at the top) is proposed, not done: it reorganises the binding
 rules, so the user sees the diff first.
+
+**2027-01-02 · Templates on the website and in the README**
+The user: "what about the different usecases we built for the templates, we didn't even
+mention templates in the website". The site had them in one caption and the README not at
+all. Now: a templates section on the site (the six shelves as cards, every template with
+the catalogue's own description, the three ways in, and your own), a poster
+`docs/screenshots/templates.jpg` made by the poster journey like the others, and a
+**Templates** list in the README's "What works today". The poster's journey stands in for
+Native's glass with the theme's surface, because headless WebKit draws no backdrop blur and
+left the lecture behind the picker sharp; the app blurs it 40px, nearly to one colour.
+Found on the way: the site's stylesheet had reached 343 lines unnoticed, because
+`check-line-limits.sh` did not look in `website/`; it does now (CSS and HTML), and the
+templates styles are their own sheet. On a phone the bar keeps Templates and GitHub only.

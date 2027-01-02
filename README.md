@@ -55,6 +55,8 @@ On an Intel Mac, [build it from source](#set-up-locally-from-source).
 
 ![Nexus, "Twenty-five themes. Make it yours.": Settings open over the workspace, showing every theme, the fonts and the page tones](docs/screenshots/themes.jpg)
 
+![Nexus, "Start from a template.": the template picker open on its Study shelf, previewing Cornell lecture notes](docs/screenshots/templates.jpg)
+
 The pictures show a made-up term of study (the course, lecturer, paper and its authors are
 all invented), drawn through the test suite's harness, never anyone's real notes, in the
 Native layout and the Lagoon theme. They are retaken, posters and all, with
@@ -110,6 +112,23 @@ Native layout and the Lagoon theme. They are retaken, posters and all, with
 - Area highlights around diagrams and equations: hold **Option** and drag, or use the box tool.
 - Sticky notes on a slide, which can be dragged, resized, reworded and cited.
 - Undo and redo for all of the above (`⌘Z` / `⌘⇧Z`).
+
+**Templates**
+- Twelve built in, on six shelves: **Study** (lecture notes in the Cornell layout, revision
+  sheet, problem set), **Research** (paper summary, literature matrix), **Reading** (reading
+  log, book notes), **Work** (document review, meeting notes), **Planning** (project plan,
+  weekly review) and **Everyday** (daily journal).
+- `⌥⌘N` or **Note from template…** in the `+` menu opens the picker: find, a preview, and a
+  name, which for a journal is the day. **Make note** puts the note in the folder showing.
+- Empty notes offer the three that suit what is open — a slide deck offers lecture notes, a
+  PDF a paper summary — and **All templates…**. They go the moment you type; `⌘Z` takes a
+  template out again.
+- A template fills in `{{title}}`, `{{date}}`, `{{document}}` and `{{folder}}`, and puts the
+  cursor at `{{cursor}}`.
+- **Save notes as a template** in an item's edit panel keeps your own, shared by every vault,
+  in `~/Library/Application Support/Nexus/Templates/` as Markdown files. Citations, page links
+  and pictures that belong to that one note are left out, and today's date becomes
+  `{{date}}` again.
 
 **Notes**
 - A Markdown editor (CodeMirror 6) with live preview in the same view: headings, lists,

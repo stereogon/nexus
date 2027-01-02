@@ -35,9 +35,11 @@ while IFS= read -r file; do
         over_limit+="  ${lines}	${file}"$'\n'
     fi
 done < <(
-    find crates src e2e \
+    # `website/` since it was added (2027-01-02): its stylesheet reached 343 lines before
+    # anything noticed, because this search did not look there.
+    find crates src e2e website \
         -type d \( -name target -o -name node_modules \) -prune -o \
-        -type f \( -name '*.rs' -o -name '*.ts' -o -name '*.tsx' -o -name '*.css' \) -print 2>/dev/null
+        -type f \( -name '*.rs' -o -name '*.ts' -o -name '*.tsx' -o -name '*.css' -o -name '*.html' \) -print 2>/dev/null
 )
 
 if [ -n "$over_limit" ]; then

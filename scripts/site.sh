@@ -21,7 +21,7 @@ fi
 root=$(cd "$(dirname "$0")/.." && pwd)
 
 mkdir -p "$out/fonts" "$out/screenshots"
-cp "$root/website/index.html" "$root/website/style.css" "$out/"
+cp "$root"/website/*.html "$root"/website/*.css "$out/"
 cp "$root/src/ui/fonts.css" "$out/fonts.css"
 cp "$root"/src/ui/fonts/*.woff2 "$out/fonts/"
 cp "$root"/docs/screenshots/*.jpg "$out/screenshots/"

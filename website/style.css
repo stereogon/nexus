@@ -133,6 +133,14 @@ kbd {
   color: var(--accent);
 }
 
+/* A phone has room for two: the section people come for, and the source. */
+@media (max-width: 520px) {
+  .bar nav a[href="#features"],
+  .bar nav a[href="#private"] {
+    display: none;
+  }
+}
+
 /* ---- Sections ------------------------------------------------------------------ */
 
 main > section {
