@@ -15,6 +15,8 @@
 
 **A local-first macOS app for Markdown notes — on their own, or beside the documents they are about.**
 
+**[Website](https://stereogon.github.io/nexus/)** · **[Download](https://github.com/stereogon/nexus/releases/latest)** · [What's new](./CHANGELOG.md) · [Privacy](./PRIVACY.md)
+
 Keep plain notes in folders, or open a PDF, slide deck or handout on the left with its notes
 on the right, tied together: highlight a sentence on a page, press **Link to notes**, and a
 citation lands in your notes that jumps back to that exact spot. Everything is plain files
@@ -221,6 +223,30 @@ Native layout and the Lagoon theme. They are retaken, posters and all, with
   launch, each with a code and a plain sentence saying what to do. The Settings gear
   shows a dot when there have been any.
 
+## Install the app
+
+Nexus comes as a standard macOS disk image (`.dmg`), from
+[Releases](https://github.com/stereogon/nexus/releases/latest) or built yourself with
+`npm run app:build` (see below).
+
+1. Open `Nexus_0.1.0_aarch64.dmg` and drag **Nexus** into **Applications**.
+2. Open Nexus from Applications. The first time, macOS will refuse, saying it cannot check
+   the app for malicious software. Go to **System Settings → Privacy & Security**, scroll to
+   the message about Nexus, and choose **Open Anyway**. macOS remembers the choice.
+3. Choose **Open a vault** and pick a folder for your notes. An empty folder is fine.
+
+The disk image is built for **Apple silicon** (M1 and later). On an Intel Mac, build from
+source instead.
+
+### Why macOS warns about it
+
+Apple trusts an app without asking when it is signed with a **Developer ID certificate** (part
+of the paid Apple Developer Program) and **notarized**, meaning Apple has scanned it. Nexus is
+built with a free *ad-hoc* signature instead. That keeps the app intact and identifiable, but
+does not tell Gatekeeper who made it, so macOS asks you to confirm once. Removing the
+prompt for everyone would need a Developer ID and notarization added to the build. See
+[Releasing](#releasing).
+
 ## Not built yet
 
 Recorded in [`PROGRESS.md`](./PROGRESS.md) with the reasoning for each:
@@ -309,30 +335,6 @@ The stack is Tauri 2, Rust 1.97, React 19, TypeScript 6 (strict), Vite, CodeMirr
 pdf.js. Desktop-only capabilities are ports (traits) in `lecture-core` with adapters
 elsewhere. That keeps the domain portable to the planned iPadOS companion app.
 
-## Install the app
-
-Nexus comes as a standard macOS disk image (`.dmg`), from
-[Releases](https://github.com/stereogon/nexus/releases/latest) or built yourself with
-`npm run app:build` (see below).
-
-1. Open `Nexus_0.1.0_aarch64.dmg` and drag **Nexus** into **Applications**.
-2. Open Nexus from Applications. The first time, macOS will refuse, saying it cannot check
-   the app for malicious software. Go to **System Settings → Privacy & Security**, scroll to
-   the message about Nexus, and choose **Open Anyway**. macOS remembers the choice.
-3. Choose **Open a vault** and pick a folder for your notes. An empty folder is fine.
-
-The disk image is built for **Apple silicon** (M1 and later). On an Intel Mac, build from
-source instead.
-
-### Why macOS warns about it
-
-Apple trusts an app without asking when it is signed with a **Developer ID certificate** (part
-of the paid Apple Developer Program) and **notarized**, meaning Apple has scanned it. Nexus is
-built with a free *ad-hoc* signature instead. That keeps the app intact and identifiable, but
-does not tell Gatekeeper who made it, so macOS asks you to confirm once. Removing the
-prompt for everyone would need a Developer ID and notarization added to the build. See
-[Releasing](#releasing).
-
 ## Set up locally (from source)
 
 You need a Mac. These steps take a fresh machine to a running development build.
@@ -404,10 +406,14 @@ Every step runs even if one fails, so you see everything that is broken at once.
 1. In [`CHANGELOG.md`](./CHANGELOG.md), rename `## [Unreleased]` to the version and today's
    date, `## [0.1.0] - 2027-01-02`, and set that version in `Cargo.toml`, `package.json` and
    `crates/src-tauri/tauri.conf.json`.
+   If any dependency changed since the last release, refresh the licence notices with
+   `npm run build && npm run notices` (it needs
+   `cargo install cargo-about --locked --features cli --version 0.9.3`) and commit
+   `THIRD_PARTY_NOTICES.md`; the release refuses notices that do not match what it ships.
 2. Commit on `main`, then tag and push: `git tag -a v0.1.0 -m "Nexus 0.1.0" && git push origin main v0.1.0`.
 3. [The release workflow](.github/workflows/release.yml) checks the tag against the
    manifests and the changelog (`scripts/release-check.sh`, which can be run first
-   locally), runs the full gate, builds the disk image and its `.sha256`, and drafts a
+   locally), runs the full gate, checks the notices, builds the disk image and its `.sha256`, and drafts a
    release with the changelog entry as its notes.
 4. Read the draft on GitHub and press **Publish**. Only then does the Download link above
    point to it.
@@ -427,6 +433,7 @@ Nexus needs to read the vault folder you choose and to run LibreOffice.
 | [`PROGRESS.md`](./PROGRESS.md) | Milestones, the decision log, known gaps, and every dependency's licence |
 | [`CLAUDE.md`](./CLAUDE.md) | The binding rules for AI assistants working in this repository |
 | [`PRIVACY.md`](./PRIVACY.md) | What Nexus connects to (one download, only when asked), and what it keeps where |
+| [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) | The licence of every font, crate and package inside the app, generated from what ships |
 | [`LICENSE`](./LICENSE) | The terms: source-available, use it freely, only the author distributes it |
 
 ## Licence
@@ -437,5 +444,7 @@ see exactly what the app does with their files. You may download Nexus from
 build it from source for yourself, and send changes as pull requests; only its author may
 distribute it. The full terms are in [`LICENSE`](./LICENSE).
 
-Every bundled font, crate and package keeps its own licence, recorded in
-[`PROGRESS.md`](./PROGRESS.md#5-licences). All fonts are under the SIL Open Font License.
+Every bundled font, crate and package keeps its own licence. Their texts are in
+[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md), which also ships inside the app, and
+the reasoning for each in [`PROGRESS.md`](./PROGRESS.md#5-licences). All fonts are under the
+SIL Open Font License.

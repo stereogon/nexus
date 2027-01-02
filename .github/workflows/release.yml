@@ -62,6 +62,17 @@ jobs:
       - name: Run the gate
         run: ./scripts/gate.sh
 
+      # The disk image is a copy of every bundled font, crate and package, so their notices
+      # ship inside it (Contents/Resources). A release whose notices do not match what it
+      # contains is refused, before anything is built.
+      - name: Install cargo-about
+        run: cargo install cargo-about --locked --features cli --version 0.9.3
+
+      - name: Check the third-party notices
+        run: |
+          npm run build
+          node scripts/notices.mjs --check
+
       - name: Build the app and its disk image
         run: npm run app:build
 

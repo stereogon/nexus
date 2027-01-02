@@ -5,6 +5,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
+publish.workspace = true
 
 # The Dock shows a dev run's binary file name, because `cargo run` launches the bare
 # executable with no `Info.plist` to read a display name from. Naming the target "Nexus"

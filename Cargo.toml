@@ -18,6 +18,8 @@ edition = "2024"
 rust-version = "1.90"
 # Source-available, not open source: see LICENSE (decided 2027-01-02).
 license-file = "LICENSE"
+# Never published to crates.io: only the author distributes Nexus (LICENSE).
+publish = false
 
 # Dependency versions are declared here once and inherited by every member, so two
 # crates can never disagree about a version. Exact resolution is pinned by the

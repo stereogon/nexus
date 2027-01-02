@@ -7,7 +7,8 @@ What changed in each release of Nexus, for the people using it. The format follo
 
 To release: rename `[Unreleased]` to the version and today's date, for example
 `## [0.1.0] - 2027-01-02`, set that version in `Cargo.toml`, `package.json` and
-`crates/src-tauri/tauri.conf.json`, commit, then push a tag `v0.1.0`. The release workflow
+`crates/src-tauri/tauri.conf.json`, refresh `THIRD_PARTY_NOTICES.md` if a dependency
+changed (`npm run build && npm run notices`), commit, then push a tag `v0.1.0`. The release workflow
 refuses a tag that disagrees with any of them (`scripts/release-check.sh`).
 
 ## [Unreleased]

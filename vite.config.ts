@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { configDefaults, defineConfig } from "vitest/config";
 
+import { bundledPackages } from "./vite/bundled-packages";
 import { pdfjsAssets } from "./vite/pdfjs-assets";
 
 /**
@@ -12,7 +13,7 @@ import { pdfjsAssets } from "./vite/pdfjs-assets";
  * bundled, never fetched from a CDN.
  */
 export default defineConfig({
-  plugins: [react(), pdfjsAssets()],
+  plugins: [react(), pdfjsAssets(), bundledPackages()],
 
   // Tauri's `devUrl` points at this exact port. `strictPort` makes a clash a loud failure
   // rather than Vite quietly moving to 1421 and the window loading nothing.

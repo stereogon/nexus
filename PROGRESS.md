@@ -7982,3 +7982,39 @@ left the lecture behind the picker sharp; the app blurs it 40px, nearly to one c
 Found on the way: the site's stylesheet had reached 343 lines unnoticed, because
 `check-line-limits.sh` did not look in `website/`; it does now (CSS and HTML), and the
 templates styles are their own sheet. On a phone the bar keeps Templates and GitHub only.
+
+**2027-01-02 · Third-party notices ship inside the app**
+The blocker on the first release, with the user's permission to install `cargo-about`
+(0.9.3, `--locked --features cli`: its command line is behind a feature now). A release is
+a copy of every bundled font, crate and package, and their licences ask for their notices
+to go with it; PROGRESS §5 listed licences but no text shipped. Now `scripts/notices.mjs`
+writes `THIRD_PARTY_NOTICES.md` from three sources of truth, and Tauri copies it, with
+`LICENSE`, into `Nexus.app/Contents/Resources` — checked byte for byte inside a built `.dmg`.
+
+- **Fonts**: the five bundled families' OFL 1.1 texts, with their copyright lines, taken from
+  Google's own `google/fonts` repository (where the files came from), in `licences/fonts/`.
+- **Rust**: `cargo about` over `nexus-app`, Apple silicon only, no dev or build-only crates,
+  not our own (now `publish = false`, which they should be anyway under this licence): 236
+  crates, all MIT, Apache-2.0, BSD-3-Clause, Zlib, Unicode-3.0 or MPL-2.0. The five MPL
+  crates (cssparser, cssparser-macros, dtoa-short, option-ext, selectors, via Tauri's HTML
+  handling) say where their source is, as MPL asks.
+- **npm**: which packages ship is a fact about the bundle, not `package.json` —
+  `@tauri-apps/api` is a dev dependency and ships, and Mermaid brings 60-odd packages no
+  manifest of ours names. So a build plugin (`vite/bundled-packages.ts`) writes the
+  packages Rollup actually bundled; 95 of them. Choices made where a licence is offered
+  either way: dompurify under Apache-2.0 (of MPL-2.0 or Apache-2.0), elkjs under EPL-2.0
+  (of EPL-2.0 or GPL-3.0; its source location is stated, as EPL asks). khroma's manifest
+  names no licence; its licence file is MIT, recorded by name in the script.
+- Apache's `NOTICE` files are included where a component has one (one does).
+- **Refusals, each seen:** a package under a licence not accepted, a missing licence file,
+  and notices out of date with what ships (`--check`, which the release workflow runs
+  before building). Not in the gate: CI would need cargo-about built on every push, and the
+  notices only matter at a release, where they are checked.
+
+**Found on the way: the disk image step failed twice, then passed.** `tauri build` reported
+only the script's first line, an `hdiutil` deprecation warning, which is not the cause. Run
+by hand, the script succeeded, including the AppleScript that asks Finder to lay out the
+window; the likeliest reading is macOS's one-time prompt for this terminal to control
+Finder, unanswered during the first runs. Not proven. Each failed run left its working image
+mounted; those were detached. If a release run fails at the disk image, that is the place
+to look first.
