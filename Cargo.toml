@@ -16,7 +16,8 @@ members = [
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.90"
-license = "MIT"
+# Source-available, not open source: see LICENSE (decided 2027-01-02).
+license-file = "LICENSE"
 
 # Dependency versions are declared here once and inherited by every member, so two
 # crates can never disagree about a version. Exact resolution is pinned by the

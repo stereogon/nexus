@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Offline-first macOS app for studying lecture documents beside linked Markdown notes",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

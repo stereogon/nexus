@@ -4,10 +4,14 @@ Thank you for your interest. Nexus is a personal study tool built to a professio
 and this guide explains that standard. It covers how to get set up, what a change must meet,
 and how to propose one.
 
-Nexus is built for one person's use and is not a shipped product. That removes some
-*requirements*: there is no telemetry, no accounts and no App Store work. It removes no
-*standards*. "It's only a personal app" is never a reason for a weaker test or a
-swallowed error.
+Nexus is shipped for others to use, as source-available software: the code is public, and
+only its author distributes it ([`LICENSE`](./LICENSE)). There is no telemetry, no accounts
+and no App Store work, and none of that lowers the *standard*: nothing is ever a reason for
+a weaker test or a swallowed error.
+
+**What a contribution grants.** By opening a pull request you confirm the work is yours to
+give, and grant the author the right to use, change and distribute it, under the licence or
+any other terms. The `LICENSE` says this in full.
 
 **Before starting anything non-trivial, open an issue to discuss it.** A short conversation
 up front is cheaper than a pull request built on a different reading of the problem.

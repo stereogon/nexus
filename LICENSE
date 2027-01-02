@@ -1,0 +1,40 @@
+Nexus — source-available licence
+
+Copyright (c) 2026–2027 Chandan Gupta. All rights reserved.
+
+Nexus's source code is published so that anyone can read it, learn from it, and see exactly
+what the app does with their files. It is not open source: you may use Nexus, but only its
+author may distribute it.
+
+You may:
+
+1. Read and study the source code.
+2. Download official builds of Nexus from this repository's GitHub Releases, and install and
+   use them, on as many of your own devices as you like.
+3. Build Nexus from this source code, with or without changes of your own, for your own use
+   on your own devices.
+4. Fork this repository on GitHub, as GitHub's Terms of Service allow, and propose changes
+   to it through pull requests. A fork grants no rights beyond this licence.
+
+You may not, without the author's written permission:
+
+1. Distribute, publish, sell, rent, lend or sublicense Nexus, in source or built form,
+   whether changed or not. This includes offering builds for download, in a package
+   manager, or in an app store.
+2. Distribute software derived from Nexus's source code.
+3. Remove or change this licence or the copyright notice.
+
+Contributions. By submitting a contribution to this repository (for example, a pull
+request), you confirm that you have the right to submit it, and you grant the author a
+perpetual, worldwide, irrevocable, royalty-free licence to use, change, and distribute it
+under this licence or any other terms.
+
+Other people's work. Nexus includes fonts, libraries and other components written by other
+people. Each keeps its own licence, and nothing here changes those terms. They are listed,
+with their licences, in PROGRESS.md under "5. Licences".
+
+No warranty. Nexus is provided "as is", without warranty of any kind, express or implied,
+including the warranties of merchantability, fitness for a particular purpose and
+non-infringement. In no event shall the author be liable for any claim, damages or other
+liability, whether in contract, tort or otherwise, arising from, out of, or in connection
+with Nexus or its use. Keep your own backups of anything that matters to you.

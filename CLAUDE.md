@@ -30,7 +30,15 @@ real decisions today. See **Locked decisions**.
 as a shipped product. That narrows what is *required* — there is no telemetry, no
 accounts, no multi-user concurrency, no App Store compliance work, and no obligation to
 support data written by a stranger's older copy. It does not narrow the quality bar by
-one inch; see **1.11 Responsible**.
+one inch; see **1.11 Responsible**. *(Amended 2027-01-02 at the user's request: Nexus is
+now to be **shipped for others to use**, as source-available software — the code public,
+downloads from GitHub Releases, redistribution by anyone else not allowed; terms in
+`LICENSE`. Two things above no longer hold. Other people's vaults now exist, so a
+`schemaVersion` change must migrate data written by any released version, not only this
+machine's. And a release redistributes every bundled dependency, so each licence's notice
+obligations must be met in what ships, not just recorded. What stays: no telemetry, no
+accounts, no App Store. Releases are unsigned until the user decides otherwise; signing
+and notarisation stay the person's call, at US$99 a year.)*
 
 ---
 
