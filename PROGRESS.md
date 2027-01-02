@@ -8018,3 +8018,12 @@ window; the likeliest reading is macOS's one-time prompt for this terminal to co
 Finder, unanswered during the first runs. Not proven. Each failed run left its working image
 mounted; those were detached. If a release run fails at the disk image, that is the place
 to look first.
+
+**2027-01-02 · The template picker shows each template rendered**
+The user: "in the template window, the templates should be rendered not raw md text". The
+preview was a `<pre>` of the Markdown. It is now `TemplatePreview`: the notes editor's own
+language, appearance and live preview in a read-only CodeMirror view, rather than a second
+renderer to keep in step — so the preview is what "Use template" gives. A change filter
+refuses every edit, including those widgets dispatch themselves (ticking a task, a callout's
+kind); a new template replaces the state. The templates journey now checks for a rendered
+heading and callout and for no `## ` or `[!TIP]` on show; put back, the `<pre>` fails it.

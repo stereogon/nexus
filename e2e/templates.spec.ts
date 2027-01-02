@@ -25,7 +25,13 @@ test("the + menu makes a note from a template, named, and typing starts where it
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: /^Study/u }).click();
   await dialog.getByRole("option", { name: /Lecture notes \(Cornell\)/u }).click();
-  await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("## Cues and questions");
+  // Drawn as the note will look, not as its Markdown (2027-01-02): the heading is a heading,
+  // the tip a callout, and no mark is shown.
+  const preview = dialog.getByRole("region", { name: "Preview" });
+  await expect(preview.locator(".md-h2", { hasText: "Cues and questions" })).toBeVisible();
+  await expect(preview.locator(".md-callout-head")).toBeVisible();
+  await expect(preview).not.toContainText("## ");
+  await expect(preview).not.toContainText("[!TIP]");
   await dialog.getByLabel("Name").fill("Consensus and Raft");
   await dialog.getByRole("button", { name: "Make note" }).click();
 

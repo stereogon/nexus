@@ -15,6 +15,7 @@ import type { Template } from "../templates/catalogue";
 import { everyTemplate, listed, SHELVES, shelfCounts, type Shelf } from "../templates/pickerList";
 import { fillTemplate, noteDate, type FillIns } from "../templates/templateFill";
 import { Failure } from "./Failure";
+import { TemplatePreview } from "./TemplatePreview";
 
 /** The name a new note gets if none is typed: the day for a journal, else the template's. */
 export function nameFor(template: Template, today: Date): string {
@@ -196,7 +197,7 @@ export function TemplatePicker({
           </ul>
 
           <section aria-label="Preview" className="template-preview">
-            <pre>{preview}</pre>
+            <TemplatePreview text={preview} />
           </section>
         </div>
 

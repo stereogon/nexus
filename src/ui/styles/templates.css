@@ -146,19 +146,13 @@
   background: var(--chrome);
 }
 
-.template-preview pre {
-  margin: 0;
-  padding: 18px 22px;
-  min-height: calc(100% - 36px);
+/* The note as it will look: the notes editor's rendering, on a page of its own. */
+.template-page {
+  min-height: calc(100% - 2px);
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow: hidden;
 }
 
 .template-foot {
