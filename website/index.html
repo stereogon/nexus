@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Nexus's website (2027-01-02), published to GitHub Pages by .github/workflows/pages.yml.
+  Plain HTML and CSS, no script, and nothing fetched from anywhere else: the fonts, icon and
+  screenshots are the app's own, copied in by scripts/site.sh. Preview it locally with
+  `scripts/site.sh <folder>` and open <folder>/index.html.
+-->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Nexus — notes beside the documents they are about</title>
+    <meta name="description" content="A local-first macOS app for Markdown notes, on their own or beside the PDFs, slides and handouts they are about. Plain files in a folder you choose; nothing leaves your Mac.">
+    <meta property="og:title" content="Nexus">
+    <meta property="og:description" content="Read on the left. Write on the right. A local-first notes app for macOS.">
+    <meta property="og:image" content="screenshots/workspace.jpg">
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="#top"><img src="icon.png" alt="" width="28" height="28">Nexus</a>
+      <nav aria-label="On this page">
+        <a href="#features">Features</a>
+        <a href="#private">Private</a>
+        <a href="https://github.com/stereogon/nexus">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-icon" src="icon.png" alt="The Nexus icon: a hand-drawn paper creature with a folded corner and a smile" width="96" height="96">
+        <h1>Notes beside the documents<br>they are about.</h1>
+        <p class="lede">
+          Nexus is a notes app for the Mac. Keep Markdown notes in folders, or open a PDF, slide
+          deck or handout beside its notes: highlight a sentence, press <strong>Link to
+          notes</strong>, and a citation lands in your notes that jumps back to that spot.
+        </p>
+        <p class="actions">
+          <a class="button" href="https://github.com/stereogon/nexus/releases/latest">Download for Mac</a>
+          <a class="button quiet" href="https://github.com/stereogon/nexus">Read the source</a>
+        </p>
+        <p class="small">Free. For Macs with Apple silicon (M1 and later).</p>
+        <img class="shot wide" src="screenshots/workspace.jpg" alt="Nexus with a lecture deck and its highlights on the left, and its notes on the right with a citation, a diagram and a formula" width="3200" height="2000">
+      </section>
+
+      <section id="features" class="features">
+        <h2>Everything a page of notes needs</h2>
+        <div class="grid">
+          <figure>
+            <img class="shot" src="screenshots/paper.jpg" alt="A two-column research paper with its claim, a definition and a doubt highlighted, beside notes with a citation and a chart" width="3200" height="2000" loading="lazy">
+            <figcaption><strong>Papers, taken apart properly.</strong> Highlights in four meanings — key concept, definition, exam, question — each with its letter as well as its colour.</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="screenshots/notes.jpg" alt="Lecture notes on their own, with a citation, a diagram, a formula and a callout" width="3200" height="2000" loading="lazy">
+            <figcaption><strong>Notes that look the part.</strong> Tables you type straight into, LaTeX, Mermaid diagrams, charts, callouts, and twelve templates to start from.</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="screenshots/search.jpg" alt="The search window finding a paper, a line of notes and a highlight" width="3200" height="2000" loading="lazy">
+            <figcaption><strong>⌘P finds anything.</strong> Names, lines of notes and highlights, across every folder, opened at the place they are.</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="screenshots/highlights.jpg" alt="The highlights page gathering a lecture's and a paper's highlights by kind" width="3200" height="2000" loading="lazy">
+            <figcaption><strong>Every highlight, in one place.</strong> "Every exam point in Week 3" is one filter away.</figcaption>
+          </figure>
+        </div>
+        <ul class="more">
+          <li>Slide decks and Word files become PDFs once, when they arrive. The original is always kept.</li>
+          <li>Notion's handles and keys: <kbd>/</kbd> for blocks, <kbd>Tab</kbd> to nest, <kbd>⌘D</kbd> to duplicate.</li>
+          <li>Paste from the web or Google Docs, and the formatting comes as Markdown.</li>
+          <li>Each document and note reopens where you left it.</li>
+        </ul>
+      </section>
+
+      <section class="themes">
+        <h2>Twenty-five themes, light and dark</h2>
+        <p>Each one measured for contrast. The page stays printed white unless you choose Sepia, Dusk or Night for reading late.</p>
+        <img class="shot wide" src="screenshots/themes.jpg" alt="Nexus in several of its themes" width="3200" height="2000" loading="lazy">
+      </section>
+
+      <section id="private" class="private">
+        <h2>Your notes are files, and they stay on your Mac</h2>
+        <div class="columns">
+          <p><strong>Plain files in a folder you choose.</strong> Notes are Markdown, documents are kept as they came, highlights are small JSON files beside them. Nothing is locked in a database; Finder, Git or any sync service can hold them.</p>
+          <p><strong>Nothing leaves your Mac.</strong> No account, no telemetry, no analytics — on this page either. The one download Nexus ever makes is LibreOffice, once, when you ask it to convert a slide deck, checked before it is installed.</p>
+        </div>
+      </section>
+
+      <section class="get">
+        <h2>Get Nexus</h2>
+        <ol>
+          <li>Download <code>Nexus_…_aarch64.dmg</code> from <a href="https://github.com/stereogon/nexus/releases/latest">Releases</a>, open it, and drag Nexus to Applications.</li>
+          <li>The first time you open it, macOS says it cannot check Nexus, because it is not yet signed by Apple. Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and choose <strong>Open Anyway</strong>. macOS remembers.</li>
+          <li>Choose a folder for your notes. An empty one is fine.</li>
+        </ol>
+        <p class="actions"><a class="button" href="https://github.com/stereogon/nexus/releases/latest">Download for Mac</a></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Nexus is source-available: the code is public so you can see exactly what it does, and you may use it freely; only its author distributes it. <a href="https://github.com/stereogon/nexus/blob/main/LICENSE">Licence</a> · <a href="https://github.com/stereogon/nexus/blob/main/CHANGELOG.md">What's new</a> · <a href="https://github.com/stereogon/nexus">Source</a></p>
+    </footer>
+  </body>
+</html>

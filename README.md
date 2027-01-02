@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&amp;logoColor=white" alt="Tauri 2">
   <img src="https://img.shields.io/badge/Rust-1.97-B7410E?logo=rust" alt="Rust 1.97">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript, strict">
-  <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey" alt="Licence: all rights reserved">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/licence-source--available-lightgrey" alt="Licence: source-available"></a>
 </p>
 
 **A local-first macOS app for Markdown notes — on their own, or beside the documents they are about.**
@@ -20,10 +20,25 @@ on the right, tied together: highlight a sentence on a page, press **Link to not
 citation lands in your notes that jumps back to that exact spot. Everything is plain files
 in a folder you choose. Nothing leaves your Mac.
 
-> **Status:** in active development (version 0.1.0). It was built for its author's own use
-> and is shared as it is: there is no published download, and no support is promised. See
-> [What works today](#what-works-today) and [Not built yet](#not-built-yet) for an honest
-> picture.
+> **Status:** in active development (version 0.1.0). What is new in each release is in
+> [`CHANGELOG.md`](./CHANGELOG.md); [What works today](#what-works-today) and
+> [Not built yet](#not-built-yet) give an honest picture of the rest.
+
+## Download
+
+Get the disk image from **[Releases](https://github.com/stereogon/nexus/releases/latest)**:
+
+| Mac | Download | Install |
+|---|---|---|
+| Apple silicon (M1 and later) | `Nexus_*_aarch64.dmg` | Open it and drag **Nexus** to **Applications**. |
+
+**The first time you open it,** macOS says it cannot check Nexus for malicious software,
+because Nexus is not yet signed by Apple. Open **System Settings → Privacy & Security**,
+scroll down and choose **Open Anyway**; macOS remembers the choice. [Why it
+asks](#why-macos-warns-about-it). Each release has a `.sha256` file beside the disk image,
+so `shasum -a 256 -c Nexus_*_aarch64.dmg.sha256` checks the download.
+
+On an Intel Mac, [build it from source](#set-up-locally-from-source).
 
 ![Nexus, "Read on the left. Write on the right.": a distributed systems lecture deck with highlights on the left, and its notes on the right with a citation, a diagram and a formula, in the Lagoon theme](docs/screenshots/workspace.jpg)
 
@@ -277,8 +292,9 @@ elsewhere. That keeps the domain portable to the planned iPadOS companion app.
 
 ## Install the app
 
-Nexus builds to a standard macOS disk image (`.dmg`). There is no published download yet;
-build one yourself with `npm run app:build` (see below), or get one from whoever built it.
+Nexus comes as a standard macOS disk image (`.dmg`), from
+[Releases](https://github.com/stereogon/nexus/releases/latest) or built yourself with
+`npm run app:build` (see below).
 
 1. Open `Nexus_0.1.0_aarch64.dmg` and drag **Nexus** into **Applications**.
 2. Open Nexus from Applications. The first time, macOS will refuse, saying it cannot check
@@ -296,7 +312,7 @@ of the paid Apple Developer Program) and **notarized**, meaning Apple has scanne
 built with a free *ad-hoc* signature instead. That keeps the app intact and identifiable, but
 does not tell Gatekeeper who made it, so macOS asks you to confirm once. Removing the
 prompt for everyone would need a Developer ID and notarization added to the build. See
-[Distributing](#distributing).
+[Releasing](#releasing).
 
 ## Set up locally (from source)
 
@@ -364,33 +380,43 @@ The gate is the project's definition of done, and CI runs the same script. It ru
 
 Every step runs even if one fails, so you see everything that is broken at once.
 
-## Distributing
+## Releasing
 
-There are three ways to get Nexus to someone else:
+1. In [`CHANGELOG.md`](./CHANGELOG.md), rename `## [Unreleased]` to the version and today's
+   date, `## [0.1.0] - 2027-01-02`, and set that version in `Cargo.toml`, `package.json` and
+   `crates/src-tauri/tauri.conf.json`.
+2. Commit on `main`, then tag and push: `git tag -a v0.1.0 -m "Nexus 0.1.0" && git push origin main v0.1.0`.
+3. [The release workflow](.github/workflows/release.yml) checks the tag against the
+   manifests and the changelog (`scripts/release-check.sh`, which can be run first
+   locally), runs the full gate, builds the disk image and its `.sha256`, and drafts a
+   release with the changelog entry as its notes.
+4. Read the draft on GitHub and press **Publish**. Only then does the Download link above
+   point to it.
 
-| Way | What they need to do | Cost |
-|---|---|---|
-| **Source** | Follow [Set up locally](#set-up-locally-from-source) | None |
-| **The `.dmg`, as built today** | Install, then approve it once under Privacy & Security | None |
-| **A signed and notarized `.dmg`** | Install and open, with no warning | Apple Developer Program, US$99 a year |
-
-A `.dmg` belongs on a **GitHub Release**, not in the repository, because a binary in git
-history bloats every clone forever. The Mac App Store is not planned: it requires
-sandboxing, and Nexus needs to read the vault folder you choose and to run LibreOffice.
+Releases are unsigned for now: people approve Nexus once under Privacy & Security.
+Signing with a Developer ID and notarising would remove that, and needs the Apple Developer
+Program (US$99 a year). The Mac App Store is not planned: it requires sandboxing, and
+Nexus needs to read the vault folder you choose and to run LibreOffice.
 
 ## Documentation
 
 | File | What it holds |
 |---|---|
+| [`CHANGELOG.md`](./CHANGELOG.md) | What changed in each release |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to work on Nexus: setup, standards, the definition of done |
 | [`claude-spec.md`](./claude-spec.md) | The product specification, with dated amendments where it changed |
 | [`PROGRESS.md`](./PROGRESS.md) | Milestones, the decision log, known gaps, and every dependency's licence |
 | [`CLAUDE.md`](./CLAUDE.md) | The binding rules for AI assistants working in this repository |
+| [`PRIVACY.md`](./PRIVACY.md) | What Nexus connects to (one download, only when asked), and what it keeps where |
+| [`LICENSE`](./LICENSE) | The terms: source-available, use it freely, only the author distributes it |
 
 ## Licence
 
-Nexus is published without a licence, so all rights are reserved. GitHub's terms let you
-view the code and fork it on GitHub; copying, redistributing or reusing it beyond that
-needs the author's permission. Every bundled
-font, crate and package has its licence recorded in [`PROGRESS.md`](./PROGRESS.md#5-licences).
-All fonts are under the SIL Open Font License.
+Nexus is **source-available, not open source.** The code is public so anyone can read it and
+see exactly what the app does with their files. You may download Nexus from
+[Releases](https://github.com/stereogon/nexus/releases/latest) and use it on your own Macs,
+build it from source for yourself, and send changes as pull requests; only its author may
+distribute it. The full terms are in [`LICENSE`](./LICENSE).
+
+Every bundled font, crate and package keeps its own licence, recorded in
+[`PROGRESS.md`](./PROGRESS.md#5-licences). All fonts are under the SIL Open Font License.

@@ -1,0 +1,57 @@
+# Publishes Nexus's website to GitHub Pages (2027-01-02), at stereogon.github.io/nexus.
+#
+# The site is assembled by scripts/site.sh — website/ plus the app's fonts, its icon and
+# the README's screenshots — the same script used to preview it locally, so what goes live
+# is what was looked at. Runs when anything the site is made from changes on main.
+#
+# Needs Pages turned on once, with "GitHub Actions" as the source (Settings → Pages).
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "docs/screenshots/**"
+      - "src/ui/fonts.css"
+      - "src/ui/fonts/**"
+      - "crates/src-tauri/icons/128x128@2x.png"
+      - "scripts/site.sh"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+# Reading the repository, and the two Pages permissions deploying needs; nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push replaces one still in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and publish the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the site
+        run: scripts/site.sh "$RUNNER_TEMP/site"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

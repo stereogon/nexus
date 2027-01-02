@@ -7922,3 +7922,50 @@ hand-off); `crates/lecture-fs/tests/templates.rs` (6) and `crates/src-tauri/test
 (1); `e2e/templates.spec.ts` (7 journeys). Sabotage: ⌥ ignored again by the shortcut hook
 failed the ⌥⌘N journey; the hand-off taken on first look failed the + menu journey (that is
 how bug 1 was found).
+
+**2027-01-02 · Shipping: source-available, releases, a website**
+Decided by the user, after reading how sajilo-player's repository is arranged: "we want to
+ship this and make it open source for others to use as well", then "i don't want anyone
+else to redistribute it". Raised with the user: open source by definition allows
+redistribution, so those two cannot both hold. The user chose **source-available**: the
+code public, use free, distribution by the author only.
+
+- **`LICENSE`** in plain words, our own, not a standard licence (no lawyer has read it):
+  read the source, use official builds on your own devices, build it for yourself, fork on
+  GitHub and send pull requests (GitHub's terms allow forking, and a licence cannot take
+  that away); no distributing, in any form. Contributions grant the author the right to use
+  them under any terms, so the author can keep shipping. The manifests had said `MIT`
+  (Cargo, npm) with no licence file and a README saying "all rights reserved" — three
+  answers to one question; now `license-file = "LICENSE"` and `SEE LICENSE IN LICENSE`.
+- **CLAUDE.md's scope line** amended with a dated note, not deleted: other people's vaults
+  now exist, so migrations must serve any released version's data; and a release
+  redistributes its bundled dependencies, so their notices must ship.
+- **Releases** (`.github/workflows/release.yml`): a `v*` tag runs `scripts/release-check.sh`
+  (tag, three manifests and a dated CHANGELOG entry must agree; the entry becomes the
+  notes), then the full gate, then `tauri build`, then a **draft** release with the `.dmg`
+  and its `.sha256` — the person releasing presses Publish. Unsigned, at the user's choice:
+  people approve it once under Privacy & Security, as the README and the notes say.
+  Considered and not copied from sajilo: a `curl … | sh` installer, which works by skipping
+  macOS's quarantine check — the same bypass Homebrew deprecated `--no-quarantine` for —
+  and teaches people to pipe scripts from the web into a shell.
+- **`CHANGELOG.md`** (Keep a Changelog), written for users; PROGRESS stays the decision log.
+- **The website** (`website/`, published by `.github/workflows/pages.yml`): plain HTML and
+  CSS in Paper's colours and the app's own fonts, no script, nothing loaded from elsewhere,
+  a CSP to hold it to that. `scripts/site.sh` assembles it — adding the app's fonts, icon
+  and the README's screenshots, so no binary is kept twice in git — and the workflow runs
+  the same script, so a preview is what goes live. Checked in WebKit at 1280 and 390 wide:
+  all four fonts load, no failed request. The first draft said fifteen themes; there are
+  twenty-five, and the CHANGELOG had copied the same slip — both fixed, counted from
+  `src/ui/themes/`.
+- **`PRIVACY.md`**: the one network use (the LibreOffice download, only when asked, from
+  The Document Foundation, checked before install), and every place Nexus keeps anything,
+  each checked against the code.
+
+**Owed before the first tag — not done.** (1) Third-party notices: MIT and Apache require
+their copyright and licence text to travel with a copy, and the `.dmg` is a copy. §5 lists
+licences but the texts do not ship. Generating them needs a tool installed (`cargo-about`)
+or reading crates in `~/.cargo/registry`; both are ask-first. (2) Pages must be turned on
+once in the repository's settings, source "GitHub Actions"; the site is public from then.
+(3) The agent-files split sajilo uses (a tool-neutral `AGENTS.md`, a short `CLAUDE.md`, a
+handoff with a status board at the top) is proposed, not done: it reorganises the binding
+rules, so the user sees the diff first.

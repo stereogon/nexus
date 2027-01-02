@@ -1,0 +1,104 @@
+# Pushing a version tag (v0.1.0, …) builds Nexus for Apple silicon Macs and puts the disk
+# image, with its SHA-256 beside it, on a GitHub Release (2027-01-02).
+#
+# The release is made as a **draft**: the person releasing reads it on GitHub and presses
+# Publish. Only then does it become "latest", which the README's download link points to.
+# Nothing reaches anyone's Mac by a tag alone.
+#
+# Unsigned, by the user's choice: the app carries Tauri's ad-hoc signature, so macOS asks
+# once, under Privacy & Security, whether to open it. Signing with a Developer ID and
+# notarising needs the Apple Developer Program (US$99 a year) and would be added here.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+# Writing releases is the only thing this workflow does beyond reading.
+permissions:
+  contents: write
+
+# Two pushes of one tag must not race to make two releases.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and draft the release
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Before anything is built: the tag, the three manifests and CHANGELOG.md agree, and
+      # that version's entry becomes the notes. A mismatch fails here, in seconds.
+      - name: Check the tag against the repository
+        run: scripts/release-check.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/changes.md"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+
+      - name: Install node dependencies
+        run: npm ci
+
+      # The same definition of done as every commit (CLAUDE.md §5): a tag on a red tree
+      # never becomes a download.
+      - name: Run the gate
+        run: ./scripts/gate.sh
+
+      - name: Build the app and its disk image
+        run: npm run app:build
+
+      - name: Checksum the disk image
+        id: image
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          image="target/release/bundle/dmg/Nexus_${version}_aarch64.dmg"
+          if [ ! -f "$image" ]; then
+            echo "The build made no disk image at $image." >&2
+            ls -la target/release/bundle/dmg >&2 || true
+            exit 1
+          fi
+          # The same "<hex>  <name>" form LibreOffice publishes, so `shasum -a 256 -c` checks it.
+          (cd "$(dirname "$image")" && shasum -a 256 "$(basename "$image")") > "$image.sha256"
+          echo "path=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Write the notes
+        run: |
+          {
+            echo "**Download** \`Nexus_${GITHUB_REF_NAME#v}_aarch64.dmg\` below, open it and drag **Nexus** to **Applications**. For Macs with Apple silicon (M1 and later)."
+            echo
+            echo "**The first time you open it,** macOS says it cannot check Nexus for malicious software, because Nexus is not yet signed by Apple. Open **System Settings → Privacy & Security**, scroll down, and choose **Open Anyway**. macOS remembers the choice."
+            echo
+            echo "To check the download: \`shasum -a 256 -c Nexus_${GITHUB_REF_NAME#v}_aarch64.dmg.sha256\` in the folder holding both files."
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+          } > "$RUNNER_TEMP/notes.md"
+
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "${{ steps.image.outputs.path }}" \
+            "${{ steps.image.outputs.path }}.sha256" \
+            --draft \
+            --verify-tag \
+            --title "Nexus ${GITHUB_REF_NAME#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md"
