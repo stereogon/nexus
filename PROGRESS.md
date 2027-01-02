@@ -8027,3 +8027,18 @@ renderer to keep in step — so the preview is what "Use template" gives. A chan
 refuses every edit, including those widgets dispatch themselves (ticking a task, a callout's
 kind); a new template replaces the state. The templates journey now checks for a rendered
 heading and callout and for no `## ` or `[!TIP]` on show; put back, the `<pre>` fails it.
+
+**2027-01-02 · `/template`: templates in notes already written**
+The user: "i don't see any way to add a template to the side by side note … the idea was
+to give people templates for lecture notes", and "i was actually initially searching for
+template option using /template". Templates were offered beside a document, but only while
+the notes were wholly empty; one character in and there was no way to one. Now **Template**
+is in `turnInto` — so in the "/" menu and a line's `+` menu — opening the picker ("Insert a
+template", in `NotesPane`, which holds the fill-ins) through a facet, as the table picker is
+opened (`notes/templateInsert.ts`). The template goes on the line the menu was opened from
+(a fresh one if it had words), apart from written lines by a blank line, as one edit so ⌘Z
+takes it out; if that line changed meanwhile it goes after the cursor's line, never over
+text. In sub-pages too, which the empty-notes offer is not shown in. Unit tests for the
+spacing; a journey for `/template` under written notes, undone by ⌘Z, which fails with the
+menu entry disconnected. The site's template poster was taken again, since its preview was
+the old Markdown one.

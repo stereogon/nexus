@@ -1,6 +1,6 @@
 /**
  * What the notes pane can ask of the editor: insert a citation, a page link or images, take
- * out deleted pages' links, show a line, start empty notes from a template.
+ * out deleted pages' links, show a line, start empty notes from a template or put one in.
  * Moved out of `NotesEditor` on 2026-11-08, unchanged, to keep that file to its job of
  * building and hosting the view.
  */
@@ -9,6 +9,7 @@ import { useImperativeHandle, type Ref, type RefObject } from "react";
 
 import { citationAt } from "../notes/insert";
 import { removePageLinks } from "../notes/pageLinks";
+import { insertTemplate, type TemplateLine } from "../notes/templateInsert";
 import type { Filled } from "../templates/templateFill";
 import type { Point } from "./notesDrop";
 
@@ -31,6 +32,8 @@ export interface NotesHandle {
    * so, if anything at all has been written: a template never replaces typing.
    */
   readonly startFrom: (filled: Filled) => boolean;
+  /** Puts a filled-in template on the line `/template` was chosen on (2027-01-02). */
+  readonly insertTemplate: (line: TemplateLine, filled: Filled) => void;
 }
 
 export function useNotesHandle(handle: Ref<NotesHandle>, view: RefObject<EditorView | null>): void {
@@ -74,6 +77,11 @@ export function useNotesHandle(handle: Ref<NotesHandle>, view: RefObject<EditorV
 
         editor.dispatch({ changes: { from, insert }, selection: { anchor: from + insert.length }, scrollIntoView: true });
         editor.focus();
+      },
+      insertTemplate: (line: TemplateLine, filled: Filled) => {
+        if (view.current !== null) {
+          insertTemplate(view.current, line, filled);
+        }
       },
       startFrom: (filled: Filled) => {
         const editor = view.current;

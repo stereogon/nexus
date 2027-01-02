@@ -26,6 +26,7 @@ import { clipboardText } from "../ipc/clipboard";
 import { slashCommands } from "../notes/slash";
 import { livePreview } from "../notes/preview/field";
 import { tablePicker, type TableLine } from "../notes/tableInsert";
+import { templatePicker, type TemplateLine } from "../notes/templateInsert";
 import { notePage, notesAppearance } from "../notes/theme";
 import { turnInto } from "./blockMenus";
 
@@ -55,6 +56,8 @@ export interface NotesSetup {
   readonly keepImage: () => (file: File) => Promise<string | null>;
   readonly onChart: (at: ChartAt) => void;
   readonly onTable: (line: TableLine) => void;
+  /** `/template` was chosen: open the template picker, for this line. */
+  readonly onTemplate: (line: TemplateLine) => void;
   readonly onUpdate: (update: ViewUpdate) => void;
 }
 
@@ -84,6 +87,7 @@ export function notesExtensions(setup: NotesSetup): Extension {
     plainPaste(clipboardText),
     chartOpener.of(setup.onChart),
     tablePicker.of(setup.onTable),
+    templatePicker.of(setup.onTemplate),
     pageMaker.of(setup.onNewPage),
     // The "/" menu offers what `+`'s does. Ahead of the editing keys, so its Enter takes a
     // choice before Enter in formatted words (`enterKeys.ts`) is asked.

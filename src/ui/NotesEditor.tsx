@@ -35,6 +35,7 @@ import { flashLine } from "../notes/flash";
 import { slashSession, type SlashSession } from "../notes/slash";
 import type { PageLine } from "../notes/pageLinks";
 import type { TableLine } from "../notes/tableInsert";
+import type { TemplateLine } from "../notes/templateInsert";
 import { cellFormatting } from "../notes/preview/tableCellFormat";
 import { setHeading, type PageHeading } from "../notes/pageHeading";
 
@@ -56,6 +57,7 @@ export function NotesEditor({
   onPage,
   onUp,
   onNewPage,
+  onTemplate,
 }: {
   /** The text to start from, taken afresh only when `generation` changes. */
   readonly text: string;
@@ -86,6 +88,8 @@ export function NotesEditor({
   readonly onUp: () => void;
   /** Makes a page named `title` inside these notes, resolving to the line that links it. */
   readonly onNewPage: (title: string) => Promise<string>;
+  /** `/template` was chosen on `line`: the pane opens the picker, which needs its context. */
+  readonly onTemplate: (line: TemplateLine) => void;
 }) {
   const host = useRef<HTMLDivElement | null>(null);
   const body = useRef<HTMLDivElement | null>(null);
@@ -125,6 +129,8 @@ export function NotesEditor({
   const pasted = useRef(onPasteImage);
   const paged = useRef(onPage);
   const upped = useRef(onUp);
+  const templated = useRef(onTemplate);
+  templated.current = onTemplate;
   paged.current = onPage;
   upped.current = onUp;
   images.current = imageUrl;
@@ -169,6 +175,9 @@ export function NotesEditor({
             setChart({ at, failure: null });
           },
           onTable: setTableLine,
+          onTemplate: (line) => {
+            templated.current(line);
+          },
           onUpdate: (update) => {
             setSlash(update.state.field(slashSession, false) ?? null);
             setFinding(update.state.field(notesFind, false) ?? null);

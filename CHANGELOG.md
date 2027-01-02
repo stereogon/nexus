@@ -13,6 +13,17 @@ refuses a tag that disagrees with any of them (`scripts/release-check.sh`).
 
 ## [Unreleased]
 
+### Added
+
+- `/template` puts a template into notes already written, beside a document or on their
+  own, where templates had been offered only while notes were empty. Also **Template** in
+  a line's `+` menu.
+
+### Changed
+
+- The template picker's preview is drawn as the note will look — headings, lists, callouts
+  — rather than as Markdown.
+
 ## [0.1.0] - 2027-01-02
 
 The first release.

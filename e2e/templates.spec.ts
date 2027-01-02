@@ -109,6 +109,34 @@ test("notes with anything in them are offered nothing", async ({ page }) => {
   await expect(offer(page)).toHaveCount(0);
 });
 
+test("/template puts a template into notes already written, under them, and ⌘Z takes it out", async ({ page }) => {
+  // The user had looked for it as /template (2027-01-02); it was offered only in empty notes.
+  await openNexus(page, { ...standardFixture(), notes: { [READING.directory]: "Already started.\n" } });
+  await openLecture(page, READING.title);
+
+  await page.getByText("Already started.").click();
+  await page.keyboard.press("Meta+ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("/template");
+  await page.keyboard.press("Enter");
+
+  const dialog = picker(page, "Insert a template");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: /^Study/u }).click();
+  await dialog.getByRole("option", { name: /Lecture notes \(Cornell\)/u }).click();
+  await dialog.getByRole("button", { name: "Use template" }).click();
+  await expect(dialog).toBeHidden();
+
+  await page.keyboard.type("Leaders are elected by majority");
+  await expect.poll(async () => saved(page)).toMatch(/^Already started\.\n\n## Notes\n- Leaders are elected by majority\n/u);
+  await expect.poll(async () => saved(page)).not.toContain("/template");
+
+  await page.keyboard.press("Meta+KeyZ");
+  await page.keyboard.press("Meta+KeyZ");
+  await expect.poll(async () => saved(page)).not.toContain("## Notes");
+  await expect.poll(async () => saved(page)).toContain("Already started.");
+});
+
 test("your own templates are listed under Yours, and All templates… uses one here", async ({ page }) => {
   await openNexus(page, { ...standardFixture(), templates: { "Lab write-up": "## Aim\n{{cursor}}\n\n## Method\n" } });
   await openLecture(page, READING.title);

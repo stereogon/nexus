@@ -120,11 +120,14 @@ Native layout and the Lagoon theme. They are retaken, posters and all, with
   sheet, problem set), **Research** (paper summary, literature matrix), **Reading** (reading
   log, book notes), **Work** (document review, meeting notes), **Planning** (project plan,
   weekly review) and **Everyday** (daily journal).
-- `⌥⌘N` or **Note from template…** in the `+` menu opens the picker: find, a preview, and a
-  name, which for a journal is the day. **Make note** puts the note in the folder showing.
+- `⌥⌘N` or **Note from template…** in the `+` menu opens the picker: find, a preview drawn
+  as the note will look, and a name, which for a journal is the day. **Make note** puts the
+  note in the folder showing.
 - Empty notes offer the three that suit what is open — a slide deck offers lecture notes, a
   PDF a paper summary — and **All templates…**. They go the moment you type; `⌘Z` takes a
   template out again.
+- In notes already written, beside a document or not, `/template` (or **Template** in a
+  line's `+` menu) opens the picker and puts the template on that line.
 - A template fills in `{{title}}`, `{{date}}`, `{{document}}` and `{{folder}}`, and puts the
   cursor at `{{cursor}}`.
 - **Save notes as a template** in an item's edit panel keeps your own, shared by every vault,

@@ -15,7 +15,9 @@ import { asCommandError, type CommandError } from "../ipc/vault";
 
 import { assetUrl } from "../notes/assets";
 import type { PageHeading } from "../notes/pageHeading";
+import type { TemplateLine } from "../notes/templateInsert";
 import type { NotesBeside } from "../templates/catalogue";
+import { fillTemplate, type FillIns } from "../templates/templateFill";
 import { Failure } from "./Failure";
 import { nameOf, parentOf } from "./folders";
 import { NotesEditor, type NotesHandle } from "./NotesEditor";
@@ -23,6 +25,7 @@ import { acceptNotesDrops } from "./notesDrop";
 import { NotesConflict } from "./NotesConflict";
 import { NotesHeader, type Alone } from "./NotesHeader";
 import { PagesControl } from "./PagesPanel";
+import { TemplatePicker } from "./TemplatePicker";
 import { TemplateStart } from "./TemplateStart";
 import type { ItemPages } from "./useItemPages";
 import { useNotePages } from "./useNotePages";
@@ -108,6 +111,14 @@ export function NotesPane({
   // Whether anything is written, for the templates offered in empty notes. Set only when it
   // changes, so typing does not re-render the pane.
   const [empty, setEmpty] = useState(true);
+  // The line `/template` was chosen on, while the picker is open for it.
+  const [templateLine, setTemplateLine] = useState<TemplateLine | null>(null);
+  const fillIns = (): FillIns => ({
+    title: itemTitle,
+    today: new Date(),
+    document: alone === null ? itemTitle : "",
+    folder: nameOf(parentOf(directory)),
+  });
   useEffect(() => {
     setEmpty((notes.loaded?.text ?? "").trim() === "");
   }, [notes.loaded]);
@@ -242,6 +253,7 @@ export function NotesPane({
           page={alone !== null}
           heading={heading}
           onNewPage={pages.makePage}
+          onTemplate={setTemplateLine}
           onPage={item.openNote}
           onUp={() => {
             item.openNote(pages.trail.at(-2)?.note ?? null);
@@ -255,13 +267,22 @@ export function NotesPane({
           directory={directory}
           editor={editor}
           empty={empty}
-          fillIns={() => ({
-            title: itemTitle,
-            today: new Date(),
-            document: alone === null ? itemTitle : "",
-            folder: nameOf(parentOf(directory)),
-          })}
+          fillIns={fillIns}
           generation={notes.generation}
+        />
+      )}
+      {templateLine !== null && (
+        <TemplatePicker
+          fillIns={fillIns}
+          label="Insert a template"
+          naming={null}
+          onChoose={(template) => {
+            setTemplateLine(null);
+            editor.current?.insertTemplate(templateLine, fillTemplate(template.body, fillIns()));
+          }}
+          onClose={() => {
+            setTemplateLine(null);
+          }}
         />
       )}
       {pages.dialog}

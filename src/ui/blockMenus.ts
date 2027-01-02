@@ -9,6 +9,7 @@ import { blockAt, type Block } from "../notes/blocks";
 import { chartOpener } from "../notes/chartEditing";
 import { pageMaker } from "../notes/pageLinks";
 import { tablePicker } from "../notes/tableInsert";
+import { templatePicker } from "../notes/templateInsert";
 import { KINDS, turnsInto, type Block as Kind } from "../notes/format";
 import { formatBlock } from "../notes/markSelection";
 import type { MenuItem } from "./PopMenu";
@@ -83,6 +84,14 @@ export function turnInto(editor: EditorView): MenuItem[] {
       label: "Page",
       onSelect: () => {
         editor.state.facet(pageMaker)?.(freshLine(editor));
+      },
+    },
+    {
+      // A template into notes already written (2027-01-02), where it had been offered only
+      // while they were empty: the picker, then the template on this line.
+      label: "Template",
+      onSelect: () => {
+        editor.state.facet(templatePicker)?.(freshLine(editor));
       },
     },
   ];
